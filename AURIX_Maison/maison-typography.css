@@ -1,0 +1,24 @@
+/* AURIX — typographic choreography + material-led film transitions */
+.ax-type-word{display:inline-block;white-space:pre;will-change:transform,opacity,filter;transform:translate3d(0,var(--ax-word-y,0),0);opacity:var(--ax-word-opacity,1);filter:blur(var(--ax-word-blur,0));transition:opacity .18s linear,transform .18s linear,filter .18s linear}
+.ax-type-heading{--ax-type-progress:0;perspective:900px}
+.hero .ax-type-word,.story h2 .ax-type-word,.closing h2 .ax-type-word{transform:translate3d(0,var(--ax-word-y,0),0) rotateX(var(--ax-word-rotate,0deg));transform-origin:50% 100%}
+.story h2 .ax-type-word{transition-duration:.22s}
+.type-composition h2 .ax-type-word{font-kerning:normal}
+.type-composition h2 .ax-type-word:nth-child(2){color:var(--ax-champagne)}
+/* A sentence resolves first; its film then grows into the next full-screen chapter. */
+.film-panel{--ax-film-progress:0;clip-path:inset(calc((1 - var(--ax-film-progress))*5.5%) 0)!important;transform:translate3d(0,calc((1 - var(--ax-film-progress))*28px),0) scale(calc(.985 + var(--ax-film-progress)*.015))!important;opacity:calc(.68 + var(--ax-film-progress)*.32)!important}
+.film-panel video{transform:scale(calc(1.12 - var(--ax-film-progress)*.105))!important;filter:saturate(calc(.72 + var(--ax-film-progress)*.12)) contrast(1.06) brightness(calc(.74 + var(--ax-film-progress)*.12))!important}
+.film-panel .film-caption{opacity:clamp(0,calc((var(--ax-film-progress) - .45)*2.2),1);transform:translateY(calc((1 - var(--ax-film-progress))*18px));transition:opacity .2s linear,transform .2s linear}
+.story h2,.hero h1,.closing h2,.type-composition h2{overflow:visible}
+.story .chapter,.type-eyebrow,.type-after{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.78,.18,1)}
+.story:has(.ax-type-heading) .chapter{transform:translateY(calc((1 - var(--ax-type-progress,0))*10px));opacity:clamp(.45,var(--ax-type-progress,0),1)}
+@media(max-width:760px){
+ .ax-type-word{filter:blur(var(--ax-word-blur,0))}
+ .film-panel{clip-path:none!important;transform:none!important;opacity:1!important}
+ .film-panel video{transform:scale(1.02)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ax-type-word{opacity:1!important;transform:none!important;filter:none!important}
+ .film-panel,.film-panel video{clip-path:none!important;transform:none!important;opacity:1!important;filter:none!important}
+ .film-panel .film-caption{opacity:1!important;transform:none!important}
+}
