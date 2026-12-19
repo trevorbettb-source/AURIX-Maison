@@ -177,6 +177,17 @@ input[type=email]{background:none;border:0;border-bottom:1px solid var(--s);colo
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 
 
+/* Homepage direction: two clear actions, no crowded navigation */
+nav .links{display:none!important}
+nav .burger{display:none!important}
+nav{justify-content:space-between}
+.aurix-home-actions{gap:1rem;margin-top:2rem}
+.aurix-home-actions .btn{min-width:10.5rem;text-align:center}
+.aurix-home-actions .btn:not(.solid){background:rgba(10,11,12,.2);border-color:rgba(243,241,236,.72)}
+.aurix-home-actions .btn:not(.solid):hover{background:var(--w);color:var(--o)}
+#sw span{display:inline-block;will-change:opacity,transform}
+@media(max-width:600px){.aurix-home-actions{gap:.7rem}.aurix-home-actions .btn{min-width:0;flex:1;padding:.9rem 1rem}}
+
 /* AURIX refinement layer — preserves the original sections and interactions */
 :root{
   --a:#c9c3b7;
@@ -634,7 +645,7 @@ body.aurix-motion-ready a:hover,body.aurix-motion-ready button:hover{transform:t
 
 <nav>
 <a class="logo" href="#top" aria-label="AURIX home"><span class="logo-signature" aria-hidden="true"></span></a>
-<div class="links"><a href="#maison">La Maison</a><a href="collection.html">Discover</a><a href="#collection">Collection</a><a href="#stories">The Stories</a><a href="#frequency">Technology</a><a href="./bespoke.html">BESPOKE</a><a href="#lookbook">The Lookbook</a><a href="#ritual">The Ritual</a><a href="#worn">Our World</a></div>
+
 <div class="right"><button class="burger" id="open">MENU</button>
 <button aria-label="Shopping bag" class="bag" id="bagBtn"><svg fill="none" stroke="currentColor" stroke-width="1.2" viewbox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span id="count">0</span></button></div>
 </nav>
@@ -661,7 +672,7 @@ body.aurix-motion-ready a:hover,body.aurix-motion-ready button:hover{transform:t
 <div class="hero-vignette"></div>
 <div class="hero-edition"><span>AURIX · ATELIER PRIVÉ</span><i></i><span>01 / 01</span></div>
 <div class="ht grand-copy maison-hero-copy"><p class="hero-kicker">THE HOUSE OF PERSONAL SOUND</p><h1>Made<br/>of <em>you.</em></h1><p class="hero-manifesto">Some objects are chosen. Others are conceived.<br/>Enter the world of AURIX Bespoke, where a personal story becomes a singular creation.</p>
-<div class="cta"><a class="btn solid" href="./bespoke.html">Begin your commission <span aria-hidden="true">↗</span></a><a class="story-scroll" href="#maison"><span class="scroll-line"></span><span>DISCOVER LA MAISON</span></a></div></div>
+<div class="cta aurix-home-actions"><a class="btn solid" href="./bespoke.html">Bespoke <span aria-hidden="true">↗</span></a><a class="btn" href="./collection.html">Collection <span aria-hidden="true">↗</span></a></div></div>
 <div class="hero-index"><span>01</span><span class="hero-index-rule"></span><span>MADE TO BE PERSONAL</span></div>
 <a class="hero-down" href="#intro-story" aria-label="Scroll to discover the AURIX story"><span>SCROLL</span><b>↓</b></a>
 </div>
@@ -747,7 +758,7 @@ ps.forEach(function(p,i){p.addEventListener('pointerenter',function(e){if(e.poin
 act(0);auto();
 /* statement lights up with scroll */
 var sw=$('#sw');sw.innerHTML=sw.textContent.trim().split(/\s+/).map(function(w){return'<span>'+w+'</span>'}).join(' ');var ws=$$('span',sw);
-function fill(){var r=sw.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.25);p=Math.max(0,Math.min(1,p));ws.forEach(function(s,i){s.style.opacity=.14+.86*Math.max(0,Math.min(1,p*ws.length*1.12-i))})}
+function fill(){var r=sw.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.25);p=Math.max(0,Math.min(1,p));ws.forEach(function(s,i){var stagger=i/ws.length*.22,fade=Math.max(0,Math.min(1,(p-stagger)*1.22));s.style.opacity=1-fade*.96;s.style.transform='translateY('+(-fade*9)+'px)'})}
 var pg=$('#pg');
 addEventListener('scroll',function(){pg.style.transform='scaleX('+(scrollY/Math.max(1,document.body.scrollHeight-innerHeight))+')';fill();rit()},{passive:true});fill();
 /* ritual */
