@@ -196,6 +196,73 @@ a{color:inherit;text-decoration:none}
 }
 </style>
 
+
+<style id="aurix-collection-cinematic-type">
+/* A more cinematic editorial pass: directional mask, controlled depth and staggered
+   scroll ranges. Every property remains tied to scroll, so the sequence reverses. */
+@supports (animation-timeline:view()) {
+  .opening-copy .kicker,.opening-copy h1,.opening-copy p,
+  .intro .kicker,.intro h2,.intro>p,
+  .archive .kicker,.archive h2,.archive>div>p,.archive-row,
+  .closing>.kicker,.closing>h2,.closing>p,.closing>a,
+  .footer>span,.footer>a{
+    animation-name:aurix-editorial-cinema!important;
+    animation-timing-function:cubic-bezier(.16,.72,.18,1)!important;
+    animation-fill-mode:both!important;
+  }
+  .opening-copy .kicker,.intro .kicker,.archive .kicker,.closing>.kicker{
+    animation-range:entry 2% exit 8%!important;
+  }
+  .opening-copy h1,.intro h2,.archive h2,.closing>h2{
+    animation-range:entry 9% exit 1%!important;
+  }
+  .opening-copy p,.intro>p,.archive>div>p,.closing>p{
+    animation-range:entry 16% exit -7%!important;
+  }
+  .archive-row:nth-child(1){animation-range:entry 13% exit 0%!important}
+  .archive-row:nth-child(2){animation-range:entry 17% exit -4%!important}
+  .archive-row:nth-child(3){animation-range:entry 21% exit -8%!important}
+  .archive-row:nth-child(4){animation-range:entry 25% exit -12%!important}
+  .closing>a{animation-range:entry 23% exit -10%!important}
+  .footer>span,.footer>a{animation-range:entry 5% exit 0%!important}
+  @keyframes aurix-editorial-cinema{
+    0%{
+      opacity:0;
+      transform:translate3d(76px,0,0) scale(.985);
+      filter:blur(10px);
+      clip-path:inset(0 0 0 100%);
+    }
+    16%{
+      opacity:1;
+      transform:translate3d(0,0,0) scale(1);
+      filter:blur(0);
+      clip-path:inset(0);
+    }
+    76%{
+      opacity:1;
+      transform:translate3d(0,0,0) scale(1);
+      filter:blur(0);
+      clip-path:inset(0);
+    }
+    100%{
+      opacity:0;
+      transform:translate3d(-92px,0,0) scale(.99);
+      filter:blur(9px);
+      clip-path:inset(0 100% 0 0);
+    }
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .opening-copy .kicker,.opening-copy h1,.opening-copy p,
+  .intro .kicker,.intro h2,.intro>p,
+  .archive .kicker,.archive h2,.archive>div>p,.archive-row,
+  .closing>.kicker,.closing>h2,.closing>p,.closing>a,
+  .footer>span,.footer>a{
+    clip-path:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
