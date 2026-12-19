@@ -220,6 +220,22 @@ html{scroll-behavior:smooth}
  .scene{filter:none;transition:none}
 }
 
+
+/* Smooth, scroll-led film playback: keep video frames crisp and transitions calm */
+.film-stage .scene{
+ transition:opacity .85s cubic-bezier(.22,.61,.36,1),filter .85s ease!important;
+ filter:none!important;
+}
+.film-stage .scene-film{
+ transform:none!important;
+ transition:opacity .85s cubic-bezier(.22,.61,.36,1)!important;
+ will-change:auto;
+}
+.film-stage .scene.active .scene-film{transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ .film-stage .scene,.film-stage .scene-film{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -297,7 +313,7 @@ html{scroll-behavior:smooth}
   const rect=chapter.getBoundingClientRect();
   const progress=clamp((innerHeight-rect.top)/(innerHeight+rect.height),0,1);
   const target=progress*Math.max(0,video.duration-.04);
-  if(Math.abs(video.currentTime-target)>.035){try{video.currentTime=target}catch(_){}}
+  if(Math.abs(video.currentTime-target)>.012){try{video.currentTime=target}catch(_){}}
  };
  const setActive=n=>{
   if(n===active)return;
