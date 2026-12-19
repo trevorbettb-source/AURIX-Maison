@@ -1639,5 +1639,73 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <style id="aurix-atelier-link-style">.aurix-atelier-link{position:fixed;z-index:9998;right:26px;bottom:24px;padding:15px 21px;background:#26231f;color:#f7f2e9;border:1px solid #a68a61;font:500 9px/1 Manrope,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px #0002;transition:transform .3s,background .3s}.aurix-atelier-link:hover{transform:translateY(-4px);background:#a68a61}.aurix-atelier-link span{margin-left:12px;font-size:13px}@media(max-width:600px){.aurix-atelier-link{right:14px;bottom:14px;padding:14px 16px;font-size:8px}}</style><a class="aurix-atelier-link" href="atelier.html">Compose your piece <span>↗</span></a>
 <script src="maison-motion.js" defer></script>
+
+<style id="aurix-collection-polish-2026">
+/* AURIX COLLECTION — final type-fit and warm editorial atmosphere */
+.collection-page .collection-hero{
+  background:
+    radial-gradient(ellipse at 78% 32%,rgba(202,174,126,.22),transparent 34%),
+    radial-gradient(ellipse at 16% 82%,rgba(131,103,66,.16),transparent 42%),
+    linear-gradient(118deg,#201b14 0%,#11120f 48%,#292116 100%)!important;
+}
+.collection-page .collection-hero:before{
+  inset:4.5% 3%;border-color:rgba(207,184,143,.17);
+  background:linear-gradient(115deg,transparent 35%,rgba(225,203,165,.035) 100%);
+}
+.collection-page .collection-hero h1{
+  width:100%;max-width:100%!important;
+  font-size:clamp(3.35rem,7.7vw,8.4rem)!important;
+  line-height:.98!important;letter-spacing:-.038em!important;
+  text-wrap:balance;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;
+  margin:clamp(1.3rem,3vh,2.4rem) 0!important;
+}
+.collection-page .collection-hero h1 br{display:block}
+.collection-page .collection-intro h2{
+  max-width:100%;font-size:clamp(2.6rem,5.2vw,5.1rem)!important;
+  line-height:1.02!important;letter-spacing:-.035em!important;
+  text-wrap:balance;word-break:normal;overflow-wrap:normal;hyphens:none;
+}
+.collection-page .piece-content h3,.collection-page .aurix-tier .piece-content h3{
+  font-size:clamp(2.45rem,4.1vw,4.1rem)!important;
+  line-height:1.02!important;letter-spacing:-.025em!important;
+  max-width:100%;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;
+}
+.collection-page .piece-content p{max-width:34rem;font-size:clamp(.82rem,.95vw,.96rem);line-height:1.85}
+.collection-page .aurix-tier-grid{
+  position:relative;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(195,163,111,.13),transparent 30%),
+    radial-gradient(ellipse at 88% 78%,rgba(117,94,63,.12),transparent 34%),
+    linear-gradient(135deg,#171812 0%,#0b0d0b 54%,#1c1710 100%)!important;
+}
+.collection-page .aurix-tier-grid:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;
+  background:repeating-linear-gradient(115deg,transparent 0 74px,rgba(222,202,165,.035) 75px,transparent 76px 148px);
+}
+.collection-page .aurix-tier{
+  border:1px solid rgba(201,181,141,.22);
+  box-shadow:0 24px 80px rgba(0,0,0,.22);
+  transition:transform .8s cubic-bezier(.19,1,.22,1),border-color .6s,box-shadow .8s;
+}
+.collection-page .aurix-tier:hover{
+  transform:translateY(-7px);border-color:rgba(213,190,151,.52);
+  box-shadow:0 34px 90px rgba(0,0,0,.38);
+}
+.collection-page .aurix-tier .piece-image{transition:transform 1.5s cubic-bezier(.19,1,.22,1),filter 1.2s}
+.collection-page .aurix-tier:hover .piece-image{transform:scale(1.055);filter:saturate(.9) brightness(1.06)}
+.collection-page .aurix-tier .piece-content a{padding-bottom:13px;border-color:rgba(205,185,143,.6)}
+.collection-page .aurix-tier .piece-content a:hover{color:#d8c39b}
+@media(max-width:760px){
+ .collection-page .collection-hero{min-height:88svh!important;padding:9rem 7vw 6.5rem!important}
+ .collection-page .collection-hero h1{font-size:clamp(3.15rem,11.4vw,5.6rem)!important;line-height:1.02!important;letter-spacing:-.035em!important}
+ .collection-page .collection-intro{padding:5rem 7vw 2.5rem;gap:1.4rem}
+ .collection-page .collection-intro h2{font-size:clamp(2.55rem,9vw,4.1rem)!important}
+ .collection-page .piece-content h3,.collection-page .aurix-tier .piece-content h3{font-size:clamp(2.6rem,10vw,4rem)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .collection-page .aurix-tier,.collection-page .aurix-tier .piece-image{transition:none!important}
+}
+</style>
+
 </body>
 </html>
