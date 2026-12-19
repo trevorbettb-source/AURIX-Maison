@@ -1707,5 +1707,110 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 </style>
 
+
+<style id="aurix-private-exhibition-2026">
+/* AURIX COLLECTION — private exhibition treatment */
+.collection-page .aurix-tier-grid{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:clamp(1.4rem,3vw,2.8rem)!important;
+  padding:clamp(2rem,5vw,4rem) clamp(1rem,5vw,5rem) clamp(5rem,10vw,9rem)!important;
+  background:
+    radial-gradient(ellipse at 50% 8%,rgba(198,170,123,.10),transparent 42%),
+    linear-gradient(180deg,#11110f,#090a09 58%,#15120e)!important;
+}
+.collection-page .aurix-tier{
+  min-height:clamp(620px,78svh,920px)!important;height:auto!important;
+  width:100%;border:1px solid rgba(207,184,143,.24)!important;
+  background:#11110f!important;overflow:hidden;
+  box-shadow:0 28px 90px rgba(0,0,0,.26);
+  transform:translateY(22px);opacity:0;
+  transition:opacity 1s ease,transform 1.15s cubic-bezier(.19,1,.22,1),border-color .7s,box-shadow .8s;
+}
+.collection-page .aurix-tier.in{opacity:1;transform:translateY(0)}
+.collection-page .aurix-tier:before{
+  content:"";position:absolute;inset:1.2rem;z-index:2;pointer-events:none;
+  border:1px solid rgba(232,214,180,.17);
+}
+.collection-page .aurix-tier .piece-image{
+  position:absolute;inset:0;
+  background-position:center 44%!important;background-size:cover!important;
+  transform:scale(1.015);
+  transition:transform 2s cubic-bezier(.19,1,.22,1),filter 1.4s;
+}
+.collection-page .aurix-tier.in .piece-image{transform:scale(1)}
+.collection-page .aurix-tier:after{
+  background:linear-gradient(90deg,rgba(5,6,5,.82) 0%,rgba(5,6,5,.48) 38%,rgba(5,6,5,.05) 78%),
+             linear-gradient(0deg,rgba(5,6,5,.55),transparent 52%)!important;
+}
+.collection-page .aurix-tier-top{
+  top:clamp(2rem,4vw,3.5rem)!important;left:clamp(2rem,5vw,5rem)!important;right:clamp(2rem,5vw,5rem)!important;
+  font-size:.58rem!important;letter-spacing:.2em!important;color:#e5d8c0!important;
+}
+.collection-page .aurix-tier .piece-content{
+  left:clamp(2rem,8vw,8rem)!important;right:auto!important;
+  bottom:clamp(3rem,8vw,7rem)!important;width:min(620px,70%)!important;
+}
+.collection-page .aurix-tier .piece-content .number{
+  display:block;margin-bottom:1.4rem;color:#d2bb91!important;letter-spacing:.24em!important;
+}
+.collection-page .aurix-tier .piece-content h3{
+  font-size:clamp(3.6rem,8.3vw,8rem)!important;line-height:.94!important;
+  letter-spacing:-.055em!important;margin:0 0 1.4rem!important;
+  max-width:8ch!important;text-wrap:balance;
+}
+.collection-page .aurix-tier .piece-content p{
+  max-width:390px!important;color:#e0d9cd!important;
+  font-size:clamp(.88rem,1.1vw,1rem)!important;line-height:1.9!important;
+}
+.collection-page .aurix-tier .piece-content a{
+  margin-top:1.3rem!important;padding:1rem 0!important;
+  font-size:.58rem!important;letter-spacing:.2em!important;
+}
+.collection-page .aurix-tier:nth-child(2):after{
+  background:linear-gradient(270deg,rgba(5,6,5,.84) 0%,rgba(5,6,5,.5) 40%,rgba(5,6,5,.04) 82%),
+             linear-gradient(0deg,rgba(5,6,5,.52),transparent 52%)!important;
+}
+.collection-page .aurix-tier:nth-child(2) .piece-content{
+  left:auto!important;right:clamp(2rem,8vw,8rem)!important;text-align:right;
+}
+.collection-page .aurix-tier:nth-child(2) .piece-content p{margin-left:auto}
+.collection-page .aurix-tier:nth-child(2) .piece-content a{justify-content:flex-end}
+.collection-page .aurix-tier:nth-child(2) .piece-image{background-position:58% center!important}
+.collection-page .aurix-tier:nth-child(3) .piece-content{width:min(680px,74%)!important}
+.collection-page .aurix-tier:hover{
+  transform:translateY(-3px)!important;border-color:rgba(215,192,151,.55)!important;
+  box-shadow:0 38px 110px rgba(0,0,0,.42)!important;
+}
+.collection-page .aurix-tier:hover .piece-image{transform:scale(1.045)!important;filter:saturate(.94) brightness(1.06)}
+.collection-page .aurix-tier-grid:after{
+  content:"THE HOUSE OF AURIX";display:block;text-align:center;
+  padding:0 0 1rem;color:rgba(213,190,151,.42);
+  font-size:.55rem;letter-spacing:.38em;
+}
+@media(max-width:760px){
+ .collection-page .aurix-tier-grid{padding:1rem 5vw 5rem!important;gap:1rem!important}
+ .collection-page .aurix-tier{min-height:680px!important;min-height:78svh!important}
+ .collection-page .aurix-tier:before{inset:.7rem}
+ .collection-page .aurix-tier:after,
+ .collection-page .aurix-tier:nth-child(2):after{
+   background:linear-gradient(0deg,rgba(5,6,5,.9),rgba(5,6,5,.3) 58%,rgba(5,6,5,.08))!important;
+ }
+ .collection-page .aurix-tier .piece-content,
+ .collection-page .aurix-tier:nth-child(2) .piece-content{
+   left:1.6rem!important;right:1.6rem!important;bottom:2.5rem!important;
+   width:auto!important;text-align:left!important;
+ }
+ .collection-page .aurix-tier .piece-content h3{font-size:clamp(3.25rem,13vw,5.2rem)!important;max-width:9ch!important}
+ .collection-page .aurix-tier .piece-content p{font-size:.88rem!important;max-width:34rem!important}
+ .collection-page .aurix-tier:nth-child(2) .piece-content p{margin-left:0}
+ .collection-page .aurix-tier:nth-child(2) .piece-content a{justify-content:flex-start}
+ .collection-page .aurix-tier-top{left:1.6rem!important;right:1.6rem!important;top:1.8rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .collection-page .aurix-tier{opacity:1!important;transform:none!important;transition:none!important}
+ .collection-page .aurix-tier .piece-image{transform:none!important;transition:none!important}
+}
+</style>
+
 </body>
 </html>
