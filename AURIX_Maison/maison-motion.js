@@ -14,15 +14,15 @@
     style.id='aurix-sideways-word-motion';
     style.textContent=`
       @supports (animation-timeline:view()) {
-        .ax-side-scroll{animation:ax-sideways-word linear both!important;animation-timeline:view(block)!important;animation-range:entry 0% exit 100%!important;transition:none!important;will-change:transform,opacity;}
+        .ax-side-scroll{animation:ax-sideways-word linear both!important;animation-timeline:view(block)!important;animation-range:entry 0% exit 100%!important;transition:none!important;will-change:transform,opacity,filter;}
         @keyframes ax-sideways-word{
-          0%{opacity:0;transform:translate3d(76px,0,0)}
-          18%{opacity:1;transform:translate3d(0,0,0)}
-          72%{opacity:1;transform:translate3d(0,0,0)}
-          100%{opacity:0;transform:translate3d(-110px,0,0)}
+          0%{opacity:0;transform:translate3d(42px,0,0);filter:blur(7px)}
+          20%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+          70%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+          100%{opacity:0;transform:translate3d(-58px,0,0);filter:blur(7px)}
         }
       }
-      @media(prefers-reduced-motion:reduce){.ax-side-scroll{animation:none!important;opacity:1!important;transform:none!important}}
+      @media(prefers-reduced-motion:reduce){.ax-side-scroll{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
     `;
     document.head.appendChild(style);
     const words=[...document.querySelectorAll('main h1,main h2,main h3,main p,main .eyebrow,main .stepno,main .stephead p,main .hint')];
