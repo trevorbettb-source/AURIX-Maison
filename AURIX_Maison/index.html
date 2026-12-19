@@ -1865,5 +1865,49 @@ main p,.hero-manifesto,.maison-lead,.maison-note p,.maison-pillars article p{
 }
 </style>
 
+
+<!-- AURIX / THE UNEXPECTED EDITION -->
+<style id="aurix-unexpected-edition">
+:root{--ax-flare-x:50%;--ax-flare-y:42%}
+html{scrollbar-color:#b99b70 #100e0b}
+body:before{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+#ax-progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:10001;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#806343,#e9d6b2,#fff4df);box-shadow:0 0 18px #d7bb8a80;pointer-events:none}
+.aurix-grand-hero{overflow:hidden}
+.aurix-grand-hero:after{content:"";position:absolute;inset:-20%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 34% 28% at var(--ax-flare-x) var(--ax-flare-y),rgba(230,202,158,.19),transparent 72%);mix-blend-mode:screen}
+.aurix-grand-hero .hero-art{transform:scale(1.035);transition:transform 1.8s cubic-bezier(.16,1,.3,1),filter 1.2s}
+.aurix-grand-hero.ax-entered .hero-art{transform:scale(1);filter:saturate(1.08) contrast(1.04)}
+.aurix-grand-hero .ht{z-index:3}
+.aurix-grand-hero .ht h1{animation:ax-title-arrive 1.6s cubic-bezier(.16,1,.3,1) both}
+.aurix-grand-hero .ht h1 em{display:inline-block;text-shadow:0 0 45px #c9a87925;animation:ax-word-glint 5.5s 1.4s ease-in-out infinite}
+@keyframes ax-title-arrive{from{opacity:0;transform:translateY(55px);filter:blur(12px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;filter:blur(0);clip-path:inset(0)}}
+@keyframes ax-word-glint{0%,78%,100%{text-shadow:0 0 0 transparent}88%{text-shadow:0 0 32px #d9bb8b80,0 0 80px #d9bb8b30}}
+#ax-interlude{position:relative;min-height:118svh;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:#100d09;color:#f2ece1;padding:12vh 7vw}
+#ax-interlude .ax-stage{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#100d09 0%,#100d0940 55%,#100d09a0),var(--h1);background-size:cover;background-position:center 48%;transform:scale(1.12);will-change:transform;filter:saturate(.72)}
+#ax-interlude:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100d09 0%,transparent 32%,transparent 65%,#100d09 100%)}
+#ax-interlude .ax-interlude-copy{width:min(1100px,100%);margin:auto}
+#ax-interlude .ax-overline{font:600 9px/1.5 Manrope,sans-serif;letter-spacing:.32em;color:#d2b78e}
+#ax-interlude h2{font:400 clamp(4.5rem,13vw,13rem)/.76 "Cormorant Garamond",Georgia,serif;letter-spacing:-.065em;margin:7vh 0 5vh;max-width:9ch}
+#ax-interlude h2 span{display:block;color:#d0b48a;font-style:italic;padding-left:clamp(2rem,14vw,14rem)}
+#ax-interlude .ax-bottomline{display:flex;align-items:end;justify-content:space-between;gap:2rem;border-top:1px solid #cbb48c66;padding-top:20px}
+#ax-interlude .ax-bottomline p{max-width:300px;color:#d4c9b8;font-size:12px;line-height:1.9}
+#ax-interlude .ax-index{font:10px Manrope,sans-serif;letter-spacing:.22em;color:#d0b48a}
+#ax-interlude .ax-orbit{position:absolute;width:min(52vw,620px);aspect-ratio:1;border:1px solid #e6d2b044;border-radius:50%;right:-12vw;top:14%;z-index:-1;animation:ax-orbit 34s linear infinite}
+#ax-interlude .ax-orbit:before,#ax-interlude .ax-orbit:after{content:"";position:absolute;border:1px solid #e6d2b02b;border-radius:50%;inset:12%}
+#ax-interlude .ax-orbit:after{inset:26%}
+@keyframes ax-orbit{to{transform:rotate(360deg)}}
+#ax-interlude .ax-scroll-cue{position:absolute;bottom:30px;left:7vw;display:flex;align-items:center;gap:14px;color:#cbb48c;font:9px Manrope,sans-serif;letter-spacing:.25em}
+#ax-interlude .ax-scroll-cue:after{content:"";height:1px;width:60px;background:#cbb48c;transform-origin:left;animation:ax-cue 2s ease-in-out infinite}
+@keyframes ax-cue{0%,100%{transform:scaleX(.35);opacity:.4}50%{transform:scaleX(1);opacity:1}}
+.aurix-home-actions .btn{position:relative;overflow:hidden}
+.aurix-home-actions .btn:after{content:"";position:absolute;inset:-1px;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(100deg,transparent,#fff7e2a0,transparent);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.aurix-home-actions .btn:hover:after{transform:translateX(120%) skewX(-18deg)}
+@media(max-width:700px){#ax-interlude{min-height:94svh;padding:10vh 7vw}#ax-interlude h2{font-size:clamp(4rem,19vw,7rem);margin:8vh 0}#ax-interlude h2 span{padding-left:8vw}#ax-interlude .ax-bottomline{align-items:start;flex-direction:column;gap:.5rem}#ax-interlude .ax-orbit{width:85vw;right:-38vw;top:30%}}
+@media(prefers-reduced-motion:reduce){#ax-interlude .ax-orbit,#ax-interlude .ax-scroll-cue:after,.aurix-grand-hero .ht h1,.aurix-grand-hero .ht h1 em{animation:none!important}#ax-interlude .ax-stage,.aurix-grand-hero .hero-art{transform:none!important}}
+</style>
+<div id="ax-progress" aria-hidden="true"></div>
+<script id="aurix-unexpected-edition-script">
+(()=>{const init=()=>{if(document.documentElement.dataset.axUnexpected)return;document.documentElement.dataset.axUnexpected='1';const hero=document.querySelector('.aurix-grand-hero');if(!hero)return;const section=document.createElement('section');section.id='ax-interlude';section.setAttribute('aria-label','AURIX cinematic interlude');section.innerHTML='<div class="ax-stage" aria-hidden="true"></div><div class="ax-orbit" aria-hidden="true"></div><div class="ax-interlude-copy"><span class="ax-overline">AURIX — AN EXERCISE IN PRESENCE</span><h2>Turn down<br>the world.<span>Feel more.</span></h2><div class="ax-bottomline"><span class="ax-index">CHAPTER 01 / THE FEELING</span><p>Beyond the noise is a world that belongs entirely to you. This is where it begins.</p></div></div><div class="ax-scroll-cue">KEEP GOING</div>';hero.insertAdjacentElement('afterend',section);const progress=document.getElementById('ax-progress'),stage=section.querySelector('.ax-stage'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,max)))+')';const rect=section.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));if(!reduced)stage.style.transform='scale('+(1.12-p*.1)+') translateY('+(p*-3)+'%)';raf=0};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update)},{passive:true});addEventListener('resize',update,{passive:true});update();if(!reduced){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--ax-flare-x',((e.clientX-r.left)/r.width*100)+'%');hero.style.setProperty('--ax-flare-y',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});requestAnimationFrame(()=>hero.classList.add('ax-entered'))}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+</script>
+
 </body>
 </html>
