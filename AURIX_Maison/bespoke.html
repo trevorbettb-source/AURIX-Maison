@@ -64,6 +64,10 @@
 <div class="form-bottom"><p>Submitting this brief is an enquiry, not an order. The AURIX atelier will review your idea and contact you personally. A unique reference is assigned only after your commission is accepted.</p><button class="send" type="submit">SEND MY PRIVATE ENQUIRY ↗</button></div><div class="result" id="result" role="status"><span id="resultText"></span><div class="result-actions"><button type="button" id="copyBrief">COPY MY BRIEF</button><button type="button" id="downloadBrief">DOWNLOAD BRIEF</button></div></div></form></section>
 <section class="archive"><div><span>THE COLLECTOR’S ARCHIVE</span><br><strong>Every original has a story.</strong></div><span>AURIX · ATELIER PRIVÉ</span></section><footer class="footer"><span>© AURIX · THE ART OF THE INDIVIDUAL</span><a href="index.html">RETURN TO THE MAISON ↗</a><span>PRIVATE COMMISSIONS</span></footer>
 <script>
+/* Independent fail-safe: the preloader must never depend on the page's main JS. */
+(()=>{const loader=document.getElementById('loader');if(!loader)return;let finished=false;const finish=()=>{if(finished)return;finished=true;loader.classList.add('done');setTimeout(()=>loader.remove(),900);};if(document.readyState==='complete')setTimeout(finish,700);else window.addEventListener('load',()=>setTimeout(finish,700),{once:true});setTimeout(finish,2600);})();
+</script>
+<script>
 (()=>{const loader=document.getElementById('loader');const hide=()=>loader&&loader.classList.add('done');window.addEventListener('load',()=>setTimeout(hide,950),{once:true});setTimeout(hide,3500);
 
 // Editorial typography: reveal each headline line once, with a calm stagger.
