@@ -124,3 +124,62 @@ body{animation:ax-page-arrive .8s ease both}
 @keyframes ax-page-arrive{from{opacity:.82}to{opacity:1}}
 @media(max-width:760px){.ax-motion-item{transform:translate3d(0,22px,0);filter:blur(3px)}.piece-card,.aurix-tier,.choice,.ax-choice{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.ax-motion-item{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.scene video,.film-panel video,.bespoke-hero-film video,.collection-hero video{transform:none!important;transition:none!important}.story:after,.manifesto:after,.type-interlude:after,.closing:after,.edition-panel:after{display:none}.ax-page-veil{display:none}body{animation:none}}
+
+
+/* Editorial alignment — philosophy + atelier chapters */
+.story-philosophy .story-inner,
+.story-light[aria-label="The atelier story"] .story-inner{
+  width:min(980px,100%)!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  justify-items:center!important;
+  align-items:center!important;
+  row-gap:clamp(22px,3.2vh,38px)!important;
+  text-align:center!important;
+}
+.story-philosophy .chapter,
+.story-light[aria-label="The atelier story"] .chapter{
+  grid-column:1!important;
+  justify-content:center!important;
+  margin:0!important;
+}
+.story-philosophy h2,
+.story-light[aria-label="The atelier story"] h2{
+  grid-column:1!important;
+  width:100%!important;
+  text-align:center!important;
+  margin:0!important;
+}
+.story-philosophy .story-body,
+.story-light[aria-label="The atelier story"] .story-body{
+  grid-column:1!important;
+  width:min(620px,100%)!important;
+  max-width:620px!important;
+  padding:0!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+.story-philosophy .story-body p,
+.story-light[aria-label="The atelier story"] .story-body p{
+  max-width:58ch!important;
+  margin:0 auto 22px!important;
+  text-align:center!important;
+}
+.story-philosophy .story-body small{
+  display:block!important;
+  text-align:center!important;
+}
+.story-philosophy .story-index,
+.story-light[aria-label="The atelier story"] .story-index{
+  right:0!important;
+  left:0!important;
+  bottom:30px!important;
+  width:100%!important;
+  writing-mode:horizontal-tb!important;
+  text-align:center!important;
+}
+@media(max-width:760px){
+  .story-philosophy .story-inner,
+  .story-light[aria-label="The atelier story"] .story-inner{padding-inline:22px!important}
+  .story-philosophy .story-index,
+  .story-light[aria-label="The atelier story"] .story-index{bottom:18px!important}
+}
