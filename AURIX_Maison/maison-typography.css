@@ -22,3 +22,20 @@
  .film-panel,.film-panel video{clip-path:none!important;transform:none!important;opacity:1!important;filter:none!important}
  .film-panel .film-caption{opacity:1!important;transform:none!important}
 }
+/* Type integrity pass: keep every word intact and give long editorial lines room. */
+.hero h1.ax-type-heading{max-width:12.5ch!important;width:min(100%,12.5ch)!important}
+.story h2.ax-type-heading{max-width:13.5ch!important;width:min(100%,13.5ch)!important}
+.closing h2.ax-type-heading{max-width:12.5ch!important;width:min(100%,12.5ch)!important}
+.type-composition h2.ax-type-heading{max-width:100%!important;width:100%!important}
+.ax-type-word{white-space:nowrap!important;max-width:none!important;overflow-wrap:normal!important;word-break:keep-all!important;vertical-align:baseline}
+@media(max-width:760px){
+ .hero h1.ax-type-heading{max-width:12ch!important;width:min(100%,12ch)!important;font-size:clamp(4.2rem,16vw,7rem)!important}
+ .story h2.ax-type-heading{max-width:12ch!important;width:min(100%,12ch)!important;font-size:clamp(3.7rem,14.5vw,6.2rem)!important}
+ .closing h2.ax-type-heading{max-width:12ch!important;width:min(100%,12ch)!important;font-size:clamp(4.1rem,15vw,7rem)!important}
+ .type-composition h2.ax-type-heading{font-size:clamp(4.1rem,15vw,8rem)!important}
+}
+@media(max-width:420px){
+ .hero h1.ax-type-heading{font-size:clamp(3.7rem,15.5vw,5.2rem)!important}
+ .story h2.ax-type-heading{font-size:clamp(3.4rem,13.5vw,4.8rem)!important}
+ .closing h2.ax-type-heading{font-size:clamp(3.8rem,14vw,5.4rem)!important}
+}
