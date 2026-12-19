@@ -176,8 +176,8 @@ a{color:inherit}
    if(d<dist){dist=d;best=i}
    const progress=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);
    const direction=i===2?1:-1;
-   const zoom=1.015+progress*.105;
-   const drift=direction*progress*innerWidth*.018;
+   const zoom=reduceMotion?1.015:1.015+progress*.105;
+   const drift=reduceMotion?0:direction*progress*innerWidth*.018;
    scenes[i].style.transform='translate3d('+drift.toFixed(1)+'px,0,0) scale('+zoom.toFixed(3)+')';
   });
   setScene(best);queued=false;
