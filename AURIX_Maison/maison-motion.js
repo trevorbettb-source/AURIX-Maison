@@ -98,7 +98,16 @@
       if(el.classList.contains('film-panel')){
         // Continuous film reveal tied to scroll position, not a binary intersection toggle.
         const reveal=Math.max(0,Math.min(1,(vh*.96-r.top)/(vh*1.22)));
-        el.style.setProperty('--ax-film-reveal',reveal.toFixed(3));
+        const eased=reveal*reveal*(3-2*reveal);
+        el.style.setProperty('--ax-film-reveal',eased.toFixed(3));
+        el.style.setProperty('--ax-film-y',((1-eased)*7).toFixed(2)+'vh');
+        el.style.setProperty('--ax-film-scale',(0.965+eased*0.035).toFixed(4));
+        el.style.setProperty('--ax-film-clip',((1-eased)*13).toFixed(2)+'%');
+        el.style.setProperty('--ax-film-video-scale',(1.075-eased*0.06).toFixed(4));
+        el.style.setProperty('--ax-film-caption-opacity',Math.max(0,Math.min(1,(eased-.42)*1.9)).toFixed(3));
+        el.style.setProperty('--ax-film-caption-y',((1-eased)*24).toFixed(2)+'px');
+        el.style.setProperty('--ax-film-sheen-opacity',(eased*.72).toFixed(3));
+        el.style.setProperty('--ax-film-sheen-x',(-110+eased*220).toFixed(2)+'%');
       }
     });
     queued=false;
