@@ -21,7 +21,6 @@
           72%{opacity:1;transform:translate3d(0,0,0)}
           100%{opacity:0;transform:translate3d(-110px,0,0)}
         }
-        .ax-side-scroll.ax-motion-item,.ax-side-scroll.ax-motion-item.ax-in{opacity:unset!important;filter:none!important;transform:unset!important;clip-path:none!important;}
       }
       @media(prefers-reduced-motion:reduce){.ax-side-scroll{animation:none!important;opacity:1!important;transform:none!important}}
     `;
