@@ -150,6 +150,44 @@ body{font-feature-settings:"kern" 1,"liga" 1}
  .top-links a:after{display:none}
 }
 
+/* Cinematic transition pass — slower, layered, and deliberately restrained */
+:root{--ease-cinema:cubic-bezier(.19,1,.22,1)}
+html{scroll-behavior:smooth}
+.scene{
+ transition:opacity 2s var(--ease-cinema),filter 2s var(--ease-cinema),transform 3.8s var(--ease-cinema);
+}
+.scene-film{
+ transition:transform 11s var(--ease-cinema),opacity 2s ease,filter 2s ease;
+}
+.scene.active .scene-film{transform:scale(1.145);filter:contrast(1.045) saturate(.92)}
+.film-stage:after{transition:background 1.8s ease}
+.stage-caption{will-change:transform,opacity}
+.stage-caption h2{transition:opacity .72s ease,transform 1.05s var(--ease-cinema),filter .72s ease}
+.stage-caption p{transition:opacity .72s .08s ease,transform .95s var(--ease-cinema) .08s,filter .72s ease}
+.stage-caption .kicker{transition:opacity .62s ease,transform .82s var(--ease-cinema)}
+.stage-caption:not(.active) h2,.stage-caption:not(.active) p,.stage-caption:not(.active) .kicker{filter:blur(7px)}
+.intro,.archive,.closing{position:relative;isolation:isolate}
+.intro:before,.archive:before,.closing:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ opacity:0;transition:opacity 1.5s ease;
+}
+.intro:before,.archive:before{background:linear-gradient(110deg,rgba(255,255,255,.18),transparent 46%)}
+.closing:before{background:radial-gradient(ellipse at 50% 45%,rgba(225,204,166,.1),transparent 58%)}
+.intro:has(.reveal-in):before,.archive:has(.reveal-in):before,.closing:has(.reveal-in):before{opacity:1}
+.archive-row{opacity:0;transform:translateY(15px);transition:opacity .8s ease,transform 1s var(--ease-cinema),padding .55s var(--ease-cinema),color .4s}
+.archive-row.row-visible{opacity:1;transform:translateY(0)}
+.archive-row:nth-child(2){transition-delay:.08s}
+.archive-row:nth-child(3){transition-delay:.16s}
+.archive-row:nth-child(4){transition-delay:.24s}
+.opening:before{animation:opening-drift 3.4s var(--ease-cinema) both}
+.scroll-cue:after{animation:cue 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .scene,.scene-film,.stage-caption h2,.stage-caption p,.stage-caption .kicker,.intro:before,.archive:before,.closing:before,.archive-row{transition:none!important}
+ .archive-row{opacity:1;transform:none}
+ .opening:before{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -254,6 +292,13 @@ body{font-feature-settings:"kern" 1,"liga" 1}
  };
 
  const revealTargets=document.querySelectorAll('.intro h2,.intro p,.archive h2,.archive p,.archive-list,.closing h2,.closing p,.closing a');
+ const archiveRows=[...document.querySelectorAll('.archive-row')];
+ if('IntersectionObserver' in window&&!reduceMotion){
+  const rowObserver=new IntersectionObserver((entries,observer)=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('row-visible');observer.unobserve(entry.target)}});
+  },{threshold:.35});
+  archiveRows.forEach(row=>rowObserver.observe(row));
+ }else archiveRows.forEach(row=>row.classList.add('row-visible'));
  if('IntersectionObserver' in window&&!reduceMotion){
   const revealObserver=new IntersectionObserver((entries,observer)=>{
    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal-in');observer.unobserve(entry.target)}});
