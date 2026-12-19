@@ -1812,5 +1812,154 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 </style>
 
+
+<style id="aurix-collection-exhibition-refinement">
+/* AURIX COLLECTION — refined exhibition scale, type fit and warm cinematic depth */
+.collection-page .aurix-tier-grid{
+  gap:clamp(1.1rem,2.2vw,2rem)!important;
+  padding:clamp(1.4rem,3.2vw,3.2rem) clamp(1rem,5vw,5rem) clamp(5rem,9vw,8rem)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(190,158,105,.14),transparent 43%),
+    linear-gradient(180deg,#171611 0%,#0d0e0b 48%,#17130e 100%)!important;
+}
+.collection-page .aurix-tier{
+  min-height:clamp(590px,78svh,880px)!important;
+  border-color:rgba(211,190,151,.25)!important;
+  box-shadow:0 26px 90px rgba(0,0,0,.3);
+  isolation:isolate;
+}
+.collection-page .aurix-tier:before{
+  inset:clamp(.75rem,1.5vw,1.25rem)!important;
+  border-color:rgba(235,219,190,.19)!important;
+}
+.collection-page .aurix-tier:after{
+  background:
+    linear-gradient(90deg,rgba(7,7,6,.78) 0%,rgba(7,7,6,.46) 35%,rgba(7,7,6,.04) 78%),
+    linear-gradient(0deg,rgba(7,7,6,.48),transparent 55%)!important;
+}
+.collection-page .aurix-tier .piece-image{
+  background-position:center 48%!important;
+  filter:saturate(.78) contrast(1.025);
+  transition:transform 1.8s cubic-bezier(.19,1,.22,1),filter 1.4s ease,background-position 1.8s ease!important;
+}
+.collection-page .aurix-tier.in .piece-image{filter:saturate(.9) contrast(1.02)}
+.collection-page .aurix-tier:hover .piece-image{filter:saturate(1) brightness(1.045)!important;transform:scale(1.045)!important}
+.collection-page .aurix-tier-top{
+  top:clamp(1.8rem,3.5vw,3rem)!important;
+  left:clamp(1.8rem,4.8vw,4.8rem)!important;
+  right:clamp(1.8rem,4.8vw,4.8rem)!important;
+  font-size:.57rem!important;letter-spacing:.22em!important;
+}
+.collection-page .aurix-tier .piece-content,
+.collection-page .aurix-tier:nth-child(2) .piece-content{
+  left:clamp(1.8rem,7.2vw,7rem)!important;
+  right:auto!important;
+  bottom:clamp(2.6rem,6vw,5.6rem)!important;
+  width:min(690px,76%)!important;
+  text-align:left!important;
+}
+.collection-page .aurix-tier .piece-content h3{
+  width:100%;max-width:11ch!important;
+  font-size:clamp(2.8rem,6.1vw,6.25rem)!important;
+  line-height:.99!important;letter-spacing:-.045em!important;
+  font-weight:400!important;text-wrap:balance!important;
+  overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;
+  margin:0 0 1.1rem!important;
+}
+.collection-page .aurix-tier .piece-content p{
+  max-width:36rem!important;font-size:clamp(.84rem,.98vw,.98rem)!important;
+  line-height:1.85!important;color:rgba(241,235,223,.86)!important;
+}
+.collection-page .aurix-tier .piece-content a{
+  margin-top:1.1rem!important;padding:1rem 0!important;
+  border-color:rgba(214,192,151,.7)!important;
+  letter-spacing:.2em!important;
+}
+.collection-page .aurix-tier:nth-child(2):after{
+  background:
+    linear-gradient(90deg,rgba(7,7,6,.78) 0%,rgba(7,7,6,.46) 35%,rgba(7,7,6,.04) 78%),
+    linear-gradient(0deg,rgba(7,7,6,.48),transparent 55%)!important;
+}
+.collection-page .aurix-tier:nth-child(2) .piece-image{background-position:56% 48%!important}
+.collection-page .aurix-tier .piece-content .number{
+  font-size:.6rem!important;letter-spacing:.25em!important;color:#d6c096!important;
+}
+.collection-page .collection-intro{
+  padding:clamp(5rem,9vw,8rem) clamp(1.5rem,9vw,9rem) clamp(2rem,4vw,3.5rem)!important;
+  align-items:end!important;
+}
+.collection-page .collection-intro h2{
+  max-width:13ch!important;font-size:clamp(2.7rem,5.6vw,5.6rem)!important;
+  line-height:1.02!important;letter-spacing:-.04em!important;
+  text-wrap:balance!important;
+}
+.collection-page .collection-intro p{max-width:34ch!important;line-height:1.9!important}
+.collection-page .aurix-collection-signoff{
+  padding-top:clamp(5rem,10vw,9rem)!important;
+  padding-bottom:clamp(5rem,10vw,9rem)!important;
+}
+.collection-page .aurix-collection-signoff p{
+  max-width:14ch!important;margin-inline:auto!important;
+  font-size:clamp(2.5rem,5.8vw,5.8rem)!important;line-height:1.04!important;
+  text-wrap:balance!important;
+}
+#ax-collection-progress{
+  position:fixed;z-index:9997;top:0;left:0;width:100%;height:2px;
+  transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,#8f7651,#e0c99e,#a88b5f);
+  pointer-events:none;will-change:transform;
+}
+@media(max-width:760px){
+ .collection-page .aurix-tier-grid{padding:1rem 5vw 4.5rem!important;gap:1rem!important}
+ .collection-page .aurix-tier{min-height:clamp(620px,82svh,780px)!important}
+ .collection-page .aurix-tier:after,.collection-page .aurix-tier:nth-child(2):after{
+  background:linear-gradient(0deg,rgba(5,6,5,.92) 0%,rgba(5,6,5,.48) 48%,rgba(5,6,5,.08) 100%)!important;
+ }
+ .collection-page .aurix-tier .piece-content,
+ .collection-page .aurix-tier:nth-child(2) .piece-content{
+  left:1.7rem!important;right:1.7rem!important;bottom:2.5rem!important;
+  width:auto!important;text-align:left!important;
+ }
+ .collection-page .aurix-tier .piece-content h3{
+  max-width:11ch!important;font-size:clamp(2.9rem,10.5vw,4.8rem)!important;
+  line-height:1!important;letter-spacing:-.04em!important;
+ }
+ .collection-page .aurix-tier .piece-content p{font-size:.86rem!important;max-width:34ch!important}
+ .collection-page .aurix-tier-top{left:1.7rem!important;right:1.7rem!important;top:1.7rem!important}
+ .collection-page .collection-intro{display:block!important;padding:4.8rem 7vw 2rem!important}
+ .collection-page .collection-intro h2{max-width:12ch!important;font-size:clamp(2.65rem,9.5vw,4rem)!important}
+ .collection-page .collection-intro p{margin-top:1.3rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #ax-collection-progress{display:none}
+ .collection-page .aurix-tier,.collection-page .aurix-tier .piece-image{transition:none!important}
+}
+</style>
+<script id="aurix-collection-scroll-finish">
+(()=> {
+ const start=()=>{
+  const page=document.querySelector('body.collection-page');
+  if(!page)return;
+  const bar=document.createElement('div');bar.id='ax-collection-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let queued=false;
+  const paint=()=>{
+   const max=document.documentElement.scrollHeight-window.innerHeight;
+   bar.style.transform='scaleX('+ (max>0?Math.min(1,Math.max(0,window.scrollY/max)):0) +')';
+   queued=false;
+  };
+  window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(paint)}},{passive:true});
+  window.addEventListener('resize',paint,{passive:true});paint();
+  if(reduce||!('IntersectionObserver' in window))return;
+  const cards=[...document.querySelectorAll('.collection-page .aurix-tier')];
+  const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('in');reveal.unobserve(entry.target)}
+  }),{threshold:.16,rootMargin:'0px 0px -7% 0px'});
+  cards.forEach(card=>reveal.observe(card));
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
 </body>
 </html>
