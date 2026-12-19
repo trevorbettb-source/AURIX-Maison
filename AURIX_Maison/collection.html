@@ -53,10 +53,13 @@ a{color:inherit}
 
 .scene-one{background-image:var(--scene-one)}
 .scene-two{background-image:var(--scene-two)}
-.scene-three{background-image:var(--scene-three);background-position:43% center}\n.scene-one{background-position:62% center}.scene-two{background-position:61% center}
+.scene-three{background-image:var(--scene-three);background-position:43% center}
+.scene-one{background-position:62% center}.scene-two{background-position:61% center}
 .stage-grain{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 70% 48%,transparent 30%,rgba(0,0,0,.26) 100%)}
 .stage-index{position:absolute;z-index:4;top:clamp(6rem,12vh,9rem);right:clamp(1.5rem,6vw,6rem);font-size:.57rem;letter-spacing:.2em;color:rgba(238,231,218,.68)}
-.stage-caption{position:absolute;z-index:4;bottom:clamp(2.5rem,8vh,6rem);left:clamp(1.5rem,9vw,9rem);max-width:520px;pointer-events:none;transition:left .7s var(--ease),right .7s var(--ease)}\n.stage-caption[data-scene="2"]{left:auto;right:clamp(1.5rem,9vw,9rem);text-align:right}\n.stage-caption[data-scene="2"] p{margin-left:auto}
+.stage-caption{position:absolute;z-index:4;bottom:clamp(2.5rem,8vh,6rem);left:clamp(1.5rem,9vw,9rem);max-width:520px;pointer-events:none;transition:left .7s var(--ease),right .7s var(--ease)}
+.stage-caption[data-scene="2"]{left:auto;right:clamp(1.5rem,9vw,9rem);text-align:right}
+.stage-caption[data-scene="2"] p{margin-left:auto}
 .stage-caption .kicker{display:block;margin-bottom:1rem}
 .stage-caption h2{font:400 clamp(4rem,9vw,9rem)/.88 var(--serif);letter-spacing:-.045em;margin:0 0 1rem;opacity:0;transform:translateY(24px);transition:opacity .8s .12s,transform 1s var(--ease) .12s}
 .stage-caption h2 em{font-style:italic;color:#d8c4a1}
@@ -171,7 +174,8 @@ a{color:inherit}
  };
  const setScene=(n)=>{
   if(n===active)return;active=n;window.clearTimeout(captionTimer);
-  scenes.forEach((el,i)=>el.classList.toggle('active',i===n));\n  playScene(n);
+  scenes.forEach((el,i)=>el.classList.toggle('active',i===n));
+  playScene(n);
   caption.dataset.scene=String(n);
   const c=copy[n];caption.classList.remove('active');
   captionTimer=window.setTimeout(()=>{
