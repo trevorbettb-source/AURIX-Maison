@@ -183,3 +183,68 @@ body{animation:ax-page-arrive .8s ease both}
   .story-philosophy .story-index,
   .story-light[aria-label="The atelier story"] .story-index{bottom:18px!important}
 }
+
+
+/* Film transitions — each chapter opens like a full-bleed cinema frame */
+.film-panel{
+  opacity:.62!important;
+  transform:translate3d(0,42px,0) scale(.985)!important;
+  clip-path:inset(5.5% 0 5.5% 0)!important;
+  transition:opacity 1.15s cubic-bezier(.2,.78,.18,1),
+             transform 1.45s cubic-bezier(.2,.78,.18,1),
+             clip-path 1.45s cubic-bezier(.2,.78,.18,1)!important;
+  will-change:opacity,transform,clip-path;
+}
+.film-panel.is-active,
+.film-panel.ax-media-live{
+  opacity:1!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  clip-path:inset(0)!important;
+}
+.film-panel video{
+  transform:scale(1.13)!important;
+  filter:saturate(.72) contrast(1.07) brightness(.72)!important;
+  transition:transform 8.5s cubic-bezier(.2,.78,.18,1),
+             filter 1.8s cubic-bezier(.2,.78,.18,1)!important;
+}
+.film-panel.is-active video,
+.film-panel.ax-media-live video{
+  transform:scale(1.015)!important;
+  filter:saturate(.88) contrast(1.06) brightness(.88)!important;
+}
+.film-panel .film-caption{
+  opacity:0!important;
+  transform:translate3d(0,18px,0)!important;
+  transition:opacity .9s ease .25s,transform 1s cubic-bezier(.2,.78,.18,1) .25s!important;
+}
+.film-panel.is-active .film-caption,
+.film-panel.ax-media-live .film-caption{
+  opacity:1!important;
+  transform:translate3d(0,0,0)!important;
+}
+.film-panel:before{
+  opacity:0!important;
+  transform:translateX(-120%)!important;
+  transition:transform 1.65s cubic-bezier(.2,.78,.18,1),opacity .25s ease!important;
+}
+.film-panel.is-active:before,
+.film-panel.ax-media-live:before{
+  opacity:1!important;
+  transform:translateX(120%)!important;
+}
+@media(max-width:760px){
+  .film-panel{transform:translate3d(0,22px,0) scale(.99)!important;clip-path:inset(3% 0)!important}
+  .film-panel.is-active,.film-panel.ax-media-live{transform:none!important;clip-path:inset(0)!important}
+  .film-panel video{transform:scale(1.075)!important}
+  .film-panel.is-active video,.film-panel.ax-media-live video{transform:scale(1.015)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .film-panel,.film-panel.is-active,.film-panel.ax-media-live{
+    opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important
+  }
+  .film-panel video,.film-panel.is-active video,.film-panel.ax-media-live video{
+    transform:none!important;filter:none!important;transition:none!important
+  }
+  .film-panel .film-caption{opacity:1!important;transform:none!important;transition:none!important}
+  .film-panel:before{display:none!important}
+}
