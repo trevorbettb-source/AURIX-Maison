@@ -135,7 +135,7 @@ form.addEventListener('submit',async e=>{
       body:new URLSearchParams(data).toString()
     });
     if(!response.ok)throw new Error('Submission failed');
-    noticeMessage.textContent='Your enquiry has been sent to the AURIX atelier. Thank you — our team will review your brief and be in touch.';
+    noticeMessage.textContent='Your enquiry has been received by AURIX. Thank you — our team will review your brief and be in touch.';
     submitButton.textContent='ENQUIRY SENT';
     document.getElementById('copyBrief').textContent='COPY A BACKUP';
   }catch(err){
