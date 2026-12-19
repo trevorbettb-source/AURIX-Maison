@@ -76,8 +76,56 @@ footer .foot-logo{font:400 22px var(--serif);letter-spacing:.35em;color:var(--cr
 @media(max-width:420px){nav{gap:10px}nav a{font-size:7px}.wordmark small{font-size:7px}.cta{padding:0 17px;min-height:48px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}.scene video{transform:none}}
 </style>
+
+<style id="aurix-film-spacing-loader">
+/* More breathing room between the maison's moving-image chapters */
+.hero{margin-bottom:clamp(48px,8vh,108px)}
+.scene:not(.hero){min-height:88svh;margin:clamp(58px,9vh,118px) clamp(18px,4.2vw,68px);border:1px solid #c9b58d25;box-shadow:0 28px 90px #0008}
+.manifesto{margin:clamp(58px,9vh,118px) 0}
+.closing{margin-top:clamp(58px,9vh,118px)}
+.scene:not(.hero) video{filter:saturate(.78) contrast(1.06) brightness(.82)}
+/* Editorial word reveals: the words arrive in a measured, cinematic sequence */
+.hero h1.reveal.in,.scene h2.reveal.in,.manifesto h2.reveal.in,.closing h2.reveal.in{
+ animation:aurix-headline-arrive 1.25s cubic-bezier(.18,.78,.18,1) both;
+}
+.hero h1 em,.scene h2 em,.closing h2 em{display:inline-block;animation:aurix-word-glow 2.2s .45s ease both}
+@keyframes aurix-headline-arrive{
+ 0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(34px);filter:blur(10px);letter-spacing:.015em}
+ 55%{opacity:1;filter:blur(0)}
+ 100%{opacity:1;clip-path:inset(0);transform:translateY(0);filter:blur(0);letter-spacing:-.055em}
+}
+@keyframes aurix-word-glow{0%,100%{text-shadow:0 0 0 transparent}45%{text-shadow:0 0 32px #c9b58d55}}
+/* Bespoke-inspired first-visit signature loading screen */
+#aurix-preloader{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 46%,#29241b 0%,#11110f 35%,#060706 78%);opacity:1;visibility:visible;transition:opacity .85s cubic-bezier(.7,0,.2,1),visibility .85s}
+#aurix-preloader:before{content:"";position:absolute;width:min(76vw,780px);aspect-ratio:1;border:1px solid #c9b58d12;border-radius:50%;box-shadow:0 0 0 34px #c9b58d06,0 0 0 88px #c9b58d04;animation:aurix-loader-orbit 5s ease-in-out infinite}
+#aurix-preloader.is-finished{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{width:min(82vw,680px);position:relative;text-align:center}
+.loader-word{font:400 clamp(3.3rem,10vw,7rem)/.9 'Italiana','Bodoni Moda',Georgia,serif;letter-spacing:.34em;padding-left:.34em;color:#eee5d5;opacity:0;transform:translateY(18px);animation:aurix-loader-word 1.15s .12s cubic-bezier(.2,.8,.2,1) forwards}
+.loader-overline{font:8px 'DM Sans',Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#c9b58d;margin-top:18px;opacity:0;animation:aurix-loader-caption .8s .65s ease forwards}
+.loader-track{height:1px;width:min(250px,55vw);margin:34px auto 18px;background:#c9b58d28;overflow:hidden}
+.loader-track span{display:block;width:100%;height:100%;background:linear-gradient(90deg,transparent,#e2cda5,transparent);transform:translateX(-100%);animation:aurix-loader-progress 1.5s .3s cubic-bezier(.5,0,.2,1) forwards}
+.loader-caption{font:9px 'DM Sans',Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#a99a7e;opacity:0;animation:aurix-loader-caption .8s 1s ease forwards}
+@keyframes aurix-loader-word{to{opacity:1;transform:translateY(0);letter-spacing:.27em}}
+@keyframes aurix-loader-caption{to{opacity:1}}
+@keyframes aurix-loader-progress{to{transform:translateX(0)}}
+@keyframes aurix-loader-orbit{0%,100%{transform:scale(.94);opacity:.45}50%{transform:scale(1.04);opacity:1}}
+@media(max-width:760px){
+ .hero{margin-bottom:56px}
+ .scene:not(.hero){min-height:82svh;margin:58px 12px;border-left:0;border-right:0}
+ .manifesto{margin:58px 0}
+ .closing{margin-top:58px}
+ .loader-word{font-size:clamp(3rem,15vw,5rem)}
+}
+@media(prefers-reduced-motion:reduce){
+ #aurix-preloader,#aurix-preloader:before,.loader-word,.loader-overline,.loader-track span,.loader-caption{animation:none!important;transition:none!important}
+ .loader-word,.loader-overline,.loader-caption{opacity:1;transform:none}
+ .hero h1.reveal.in,.scene h2.reveal.in,.manifesto h2.reveal.in,.closing h2.reveal.in,.hero h1 em,.scene h2 em,.closing h2 em{animation:none!important}
+}
+</style>
 </head>
 <body>
+<div id="aurix-preloader" role="status" aria-label="Entering AURIX Maison"><div class="loader-inner"><div class="loader-word">AURIX</div><div class="loader-overline">LA MAISON · EST. MMXXVI</div><div class="loader-track"><span></span></div><div class="loader-caption">A different frequency awaits</div></div></div>
+
 <div id="progress"></div>
 <header id="header"><a class="wordmark" href="index.html">AURIX<small>LA MAISON</small></a><nav aria-label="Main navigation"><a href="collection.html">Collection</a><a href="bespoke.html">Bespoke</a></nav></header>
 <main>
@@ -111,6 +159,9 @@ const sceneIO=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry
 let ticking=false;function update(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,max)))+')';header.classList.toggle('scrolled',scrollY>60);ticking=false}addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});update();
 document.addEventListener('visibilitychange',()=>{document.querySelectorAll('.scene video').forEach(v=>{if(document.hidden)v.pause();else if(!reduce)v.play().catch(()=>{})})});
 })();
+</script>
+<script>
+(()=>{const loader=document.getElementById('aurix-preloader');if(!loader)return;let hidden=false;const dismiss=()=>{if(hidden)return;hidden=true;loader.classList.add('is-finished');setTimeout(()=>loader.remove(),1000)};const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const wait=()=>setTimeout(dismiss,reduced?350:2050);if(document.readyState==='complete')wait();else{addEventListener('load',wait,{once:true});setTimeout(dismiss,3200)}})();
 </script>
 </body>
 </html>
