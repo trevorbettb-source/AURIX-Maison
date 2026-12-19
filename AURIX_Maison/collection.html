@@ -1997,5 +1997,71 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  .collection-page .aurix-tier .piece-content p{font-size:.88rem!important;line-height:1.8!important}
 }
 </style>
+
+<style id="aurix-keyword-motion">
+.collection-page .aurix-keyword{
+ display:inline-block;
+ opacity:0;
+ transform:translate3d(0,.42em,0);
+ filter:blur(5px);
+ transition:opacity .85s cubic-bezier(.2,.75,.2,1),transform .95s cubic-bezier(.2,.75,.2,1),filter .9s ease;
+ transition-delay:var(--word-delay,0ms);
+ will-change:transform,opacity,filter;
+}
+.collection-page .aurix-keyword.is-revealed{
+ opacity:1;
+ transform:translate3d(0,0,0);
+ filter:blur(0);
+}
+.collection-page em .aurix-keyword{color:inherit}
+@media(prefers-reduced-motion:reduce){
+ .collection-page .aurix-keyword{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
+</style>
+
+<script id="aurix-keyword-motion-script">
+(()=>{
+ const start=()=>{
+  const page=document.body;
+  if(!page.classList.contains('collection-page'))return;
+  const headings=[...document.querySelectorAll('.collection-page .collection-hero h1,.collection-page .collection-intro h2,.collection-page .aurix-tier .piece-content h3,.collection-page .edition-panel h2')];
+  const pattern=/\b(expressions|identity|chosen|Recognised|Essential|Signature|Bespoke|another)\b/gi;
+  headings.forEach(heading=>{
+   const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+   let index=0;
+   nodes.forEach(node=>{
+    const text=node.nodeValue;if(!pattern.test(text)){pattern.lastIndex=0;return}
+    pattern.lastIndex=0;
+    const fragment=document.createDocumentFragment();let last=0,match;
+    while((match=pattern.exec(text))){
+     if(match.index>last)fragment.append(document.createTextNode(text.slice(last,match.index)));
+     const word=document.createElement('span');
+     word.className='aurix-keyword';
+     word.style.setProperty('--word-delay',(index++*95)+'ms');
+     word.textContent=match[0];
+     fragment.append(word);last=match.index+match[0].length;
+    }
+    if(last<text.length)fragment.append(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(fragment,node);
+   });
+   if(heading.closest('.collection-hero'))heading.classList.add('aurix-keyword-ready');
+  });
+  const words=[...document.querySelectorAll('.collection-page .aurix-keyword')];
+  if(!words.length)return;
+  const reveal=heading=>heading.querySelectorAll('.aurix-keyword').forEach(word=>word.classList.add('is-revealed'));
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){headings.forEach(reveal);return}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){reveal(entry.target);observer.unobserve(entry.target)}
+  }),{threshold:.32,rootMargin:'0px 0px -8% 0px'});
+  headings.forEach(heading=>{
+   if(heading.closest('.collection-hero'))reveal(heading);
+   else observer.observe(heading);
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
