@@ -80,11 +80,19 @@ a{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue:after{animation:none}.chapter-copy{opacity:1;transform:none;transition:none}.film-video{transition:none}}
 
 /* Restore the AURIX handwritten signature and the quiet transparent black navigation. */
-.topbar{background:rgba(9,10,9,.24)!important;background-color:rgba(9,10,9,.24)!important;border-bottom:1px solid rgba(238,232,220,.08)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.topbar.scrolled{background:rgba(9,10,9,.34)!important;background-color:rgba(9,10,9,.34)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* The navigation floats directly over the film: no strip, tint, border or blur. */
+.topbar,.topbar.scrolled{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.topbar:before,.topbar:after{content:none!important;display:none!important}
 .brand{display:flex;align-items:center;width:clamp(116px,13vw,170px);height:48px;padding:0;letter-spacing:0;flex:0 0 auto}
 .header-signature{display:block;width:100%;height:100%;max-height:43px;object-fit:contain;object-position:left center;filter:brightness(1.08) drop-shadow(0 0 5px rgba(205,174,119,.12))}
 @media(max-width:760px){.brand{width:clamp(104px,32vw,140px);height:42px}.header-signature{max-height:37px}}
+
+/* One chapter headline at a time. Let it emerge gently; never stack competing captions. */
+.stage-caption{display:none!important}
+.chapter-copy{opacity:0!important;visibility:hidden!important;transform:translate3d(0,14px,0)!important;transition:opacity 1.25s ease,transform 1.25s cubic-bezier(.2,.7,.2,1),visibility 0s linear 1.25s!important;will-change:opacity,transform}
+.chapter-copy.reveal-in{opacity:1!important;visibility:visible!important;transform:translate3d(0,0,0)!important;transition:opacity 1.25s ease,transform 1.25s cubic-bezier(.2,.7,.2,1),visibility 0s!important}
+.chapter-copy h3,.chapter-copy p,.chapter-copy .chapter-meta,.chapter-copy .chapter-aside{animation:none!important}
+@media(prefers-reduced-motion:reduce){.chapter-copy,.chapter-copy.reveal-in{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -149,8 +157,7 @@ a{color:inherit;text-decoration:none}
  video.addEventListener('canplay',()=>{videoReady=true;video.classList.add('ready');if(scrolling)playWhileScrolling()});
  video.addEventListener('play',()=>{if(!scrolling||reduced)pause()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
- const revealObserver=('IntersectionObserver'in window&&!reduced)?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal-in');revealObserver.unobserve(e.target)}}),{threshold:.18}):null;
- document.querySelectorAll('.chapter-copy').forEach(el=>{if(revealObserver)revealObserver.observe(el);else el.classList.add('reveal-in')});
+ document.querySelectorAll('.chapter-copy').forEach(el=>el.classList.remove('reveal-in'));
  loadChapter(0);
 })();
 </script>
