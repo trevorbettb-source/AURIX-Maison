@@ -287,16 +287,24 @@ html{scroll-behavior:smooth}
  ];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let active=-1,captionTimer=0,scrollQueued=false;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const pauseFilms=()=>videos.forEach(video=>{if(video)video.pause()});
+ // Scroll position is the playhead: films never autoplay.
+ const scrubFilm=()=>{
+  if(active<0||reduce||document.hidden)return;
+  const chapter=chapters[active],video=videos[active];
+  if(!chapter||!video||!Number.isFinite(video.duration)||video.duration<=0)return;
+  const rect=chapter.getBoundingClientRect();
+  const progress=clamp((innerHeight-rect.top)/(innerHeight+rect.height),0,1);
+  const target=progress*Math.max(0,video.duration-.04);
+  if(Math.abs(video.currentTime-target)>.035){try{video.currentTime=target}catch(_){}}
+ };
  const setActive=n=>{
   if(n===active)return;
   active=n;
   scenes.forEach((scene,i)=>scene.classList.toggle('active',i===n));
-  videos.forEach((video,i)=>{
-   if(!video)return;
-   if(i===n && !document.hidden && !reduce){
-    const p=video.play(); if(p && p.catch)p.catch(()=>{});
-   }else video.pause();
-  });
+  pauseFilms();
+  scrubFilm();
   caption.classList.remove('active');
   clearTimeout(captionTimer);
   captionTimer=setTimeout(()=>{
@@ -329,16 +337,20 @@ html{scroll-behavior:smooth}
   const max=document.documentElement.scrollHeight-innerHeight;
   bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
   nav.classList.toggle('scrolled',scrollY>60);
+  scrubFilm();
   scrollQueued=false;
  };
  addEventListener('scroll',()=>{
   if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateProgress)}
  },{passive:true});
  addEventListener('resize',updateProgress,{passive:true});
- document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)videos.forEach(video=>video&&video.pause());
-  else if(active>=0&&!reduce){const v=videos[active];if(v){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+ videos.forEach((video,i)=>{
+  if(!video)return;
+  video.pause();
+  video.addEventListener('loadedmetadata',()=>{if(i===active)scrubFilm()});
+  video.addEventListener('play',()=>video.pause());
  });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseFilms();else scrubFilm()});
  updateProgress();
  setActive(0);
 })();
