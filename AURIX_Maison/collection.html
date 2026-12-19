@@ -38,7 +38,7 @@ a{color:inherit}
 .intro h2{font:400 clamp(3.2rem,7vw,7.3rem)/.94 var(--serif);letter-spacing:-.04em;max-width:9ch;margin:1.3rem 0}
 .intro h2 em{color:#8c704a}
 .intro p{max-width:330px;font-size:.82rem;line-height:2;color:#625b50;font-weight:300}
-.film{position:relative;background:#11100d}
+.film{position:relative;background:#11100d;padding-bottom:100svh}
 .film-stage{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:#15140f}
 .film-stage:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(8,8,7,.72),rgba(8,8,7,.04) 76%),linear-gradient(0deg,rgba(8,8,7,.66),transparent 60%);pointer-events:none}
 .scene{position:absolute;inset:0;opacity:0;transform:scale(1.1);background-position:center;background-size:cover;will-change:opacity,transform;transition:opacity 1.1s var(--ease),transform 2.6s var(--ease);filter:saturate(.82)}
@@ -150,12 +150,12 @@ a{color:inherit}
   {eyebrow:'02 · THE DEFINING PIECE',title:'Signature',description:'Distinctive finishes, elevated materials and unmistakable details. Designed to be noticed without ever asking for attention.'},
   {eyebrow:'03 · THE ONE-OF-ONE',title:'Bespoke',description:'Your story, translated into form. A private design commission shaped around your references, your details and your identity.'}
  ];
- let active=-1,queued=false;
+ let active=-1,queued=false,captionTimer=0;
  const setScene=(n)=>{
-  if(n===active)return;active=n;
+  if(n===active)return;active=n;window.clearTimeout(captionTimer);
   scenes.forEach((el,i)=>el.classList.toggle('active',i===n));
   const c=copy[n];caption.classList.remove('active');
-  window.setTimeout(()=>{
+  captionTimer=window.setTimeout(()=>{
    caption.innerHTML='<span class="kicker">'+c.eyebrow+'</span><h2>'+c.title+'</h2><p>'+c.description+'</p>';
    index.textContent=String(n+1).padStart(2,'0')+' / 03';
    requestAnimationFrame(()=>caption.classList.add('active'));
