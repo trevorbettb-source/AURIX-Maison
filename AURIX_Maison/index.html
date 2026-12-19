@@ -1,69 +1,116 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100d09"><meta name="description" content="AURIX — an independent headphone maison. Sound, shaped around you.">
-<title>AURIX — The Art of Disappearing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a09">
+<meta name="description" content="AURIX — a modern maison of exceptional headphones. Sound, shaped around you.">
+<title>AURIX — The Maison of Sound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700;6..96,400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#100d09;--paper:#eee6d9;--gold:#c8ad83;--muted:#b9ad9c;--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,Arial,sans-serif;--ease:cubic-bezier(.19,1,.22,1)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}::selection{background:var(--gold);color:var(--ink)}
-#progress{position:fixed;z-index:100;top:0;left:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
-header{position:absolute;z-index:20;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:28px clamp(22px,5vw,76px);mix-blend-mode:difference}
-.brand{font:500 18px var(--sans);letter-spacing:.38em}.brand span{font:italic 13px var(--serif);letter-spacing:.08em;margin-left:9px}
-nav{display:flex;gap:clamp(16px,3vw,42px);font-size:9px;letter-spacing:.2em;text-transform:uppercase}nav a{opacity:.78;transition:opacity .3s}nav a:hover{opacity:1}
-.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:0 clamp(24px,8vw,120px) clamp(70px,10vh,120px);overflow:hidden;background:radial-gradient(ellipse at 72% 43%,#9b7045 0%,#4b3320 22%,#21170f 49%,#100d09 78%)}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:brightness(.92) saturate(.98) contrast(1.04);transform:scale(1.08);animation:filmIn 2.4s var(--ease) forwards;mix-blend-mode:screen}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#100d09b8 0%,#100d0940 43%,#100d0910 78%),linear-gradient(0deg,#100d09 0%,transparent 39%,#100d0930)}
-.hero:after{content:"";position:absolute;inset:-20%;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 72% 38%,#f3d5a64a 0%,#b9854b25 18%,transparent 43%),radial-gradient(ellipse at 16% 80%,#8e542c25,transparent 42%);animation:glowDrift 12s ease-in-out infinite alternate}
-.hero-art{position:absolute;z-index:1;right:3vw;top:9%;width:min(58vw,850px);height:78%;display:grid;place-items:center;pointer-events:none}
-.hero-art:before{content:"";position:absolute;width:70%;aspect-ratio:1;border:1px solid #f0d4a65c;border-radius:50%;box-shadow:0 0 0 2vw #e2c18a0d,0 0 0 5vw #e2c18a0a,0 0 80px #e0b87a38;animation:halo 18s linear infinite}
-.hero-art img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 35px 60px #000b) drop-shadow(0 0 36px #e4bd8050);animation:productFloat 7s ease-in-out infinite}
-.hero-copy{position:relative;z-index:3;max-width:1050px;width:64%}.eyebrow{font-size:9px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
-h1{font:400 clamp(5rem,13.4vw,13.5rem)/.73 var(--serif);letter-spacing:-.065em;margin:32px 0 34px;max-width:9ch}
-h1 em{color:var(--gold);font-weight:400}.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}.hero-bottom p{max-width:320px;color:#d7ccbd;font-size:12px;line-height:1.9;margin:0}.actions{display:flex;gap:12px;flex-wrap:wrap}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 23px;border:1px solid #eee6d980;font-size:9px;letter-spacing:.19em;text-transform:uppercase;transition:all .5s var(--ease);position:relative;overflow:hidden}
-.cta.primary{background:var(--gold);border-color:var(--gold);color:#17120c}.cta:hover{transform:translateY(-4px);border-color:var(--gold)}.cta:after{content:"";position:absolute;inset:-2px;background:linear-gradient(110deg,transparent,#fff8e6a0,transparent);transform:translateX(-130%) skewX(-18deg);transition:transform .8s var(--ease)}.cta:hover:after{transform:translateX(130%) skewX(-18deg)}
-.scroll-note{position:absolute;z-index:2;right:clamp(22px,5vw,76px);bottom:32px;writing-mode:vertical-rl;font-size:8px;letter-spacing:.3em;color:var(--gold)}
-.interlude{min-height:110svh;position:relative;display:grid;align-items:center;padding:15vh clamp(24px,10vw,150px);overflow:hidden;background:linear-gradient(115deg,#18130e,#100d09 64%)}
-.interlude:before{content:"";position:absolute;width:65vw;aspect-ratio:1;border:1px solid #c8ad832b;border-radius:50%;right:-22vw;top:8%;box-shadow:0 0 0 7vw #c8ad8308,0 0 0 14vw #c8ad8305;animation:orbit 38s linear infinite}
-.interlude:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 45%,#b58f5d17,transparent 45%);pointer-events:none}
-.interlude-inner{position:relative;z-index:1;max-width:1100px}.chapter{font-size:9px;letter-spacing:.28em;color:var(--gold)}
-.interlude h2{font:400 clamp(4.5rem,12vw,12rem)/.78 var(--serif);letter-spacing:-.06em;margin:7vh 0 8vh;max-width:10ch}.interlude h2 span{display:block;color:var(--gold);font-style:italic;padding-left:clamp(25px,13vw,180px)}
-.interlude-foot{border-top:1px solid #c8ad8350;padding-top:22px;display:flex;justify-content:space-between;gap:25px;align-items:flex-start}.interlude-foot p{max-width:330px;color:var(--muted);font-size:12px;line-height:1.9;margin:0}
-.statement{background:var(--paper);color:#211a12;padding:clamp(100px,16vw,230px) clamp(24px,12vw,180px);position:relative;overflow:hidden}
-.statement .eyebrow{color:#8b6d49}.statement h2{font:400 clamp(3.5rem,8vw,8rem)/.88 var(--serif);letter-spacing:-.055em;max-width:1050px;margin:38px 0 55px}.statement h2 em{color:#98784f}.statement .statement-foot{display:flex;justify-content:space-between;align-items:end;gap:25px}.statement-foot p{font-size:11px;line-height:1.9;color:#645849;max-width:300px}
-.products{padding:clamp(90px,13vw,180px) clamp(22px,7vw,100px);background:#17130e}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:55px}.section-head h2{font:400 clamp(3.8rem,8vw,8rem)/.82 var(--serif);letter-spacing:-.06em;margin:20px 0 0}.section-head p{max-width:260px;font-size:11px;line-height:1.9;color:var(--muted)}
-.product-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(16px,3vw,44px);align-items:start}.product{position:relative;min-height:560px;background:#211a12;overflow:hidden}.product:first-child{min-height:720px}.product img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;filter:saturate(.72) brightness(.8);transition:transform 1.5s var(--ease),filter 1s}.product:hover img{transform:scale(1.045);filter:saturate(.95) brightness(.92)}.product:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d09df,transparent 58%)}.product-copy{position:absolute;z-index:1;left:clamp(22px,3vw,44px);right:25px;bottom:34px}.product-copy small{font-size:8px;letter-spacing:.25em;color:var(--gold)}.product-copy h3{font:400 clamp(3.5rem,7vw,7rem)/.8 var(--serif);margin:15px 0}.product-copy p{font-size:11px;line-height:1.8;color:#d5cabc;max-width:300px}
-.film{min-height:90svh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;padding:100px 24px;background:#0d0b08}.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:grayscale(.35)}.film:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d09,#100d0940 50%,#100d09)}.film-copy{position:relative;z-index:1}.film h2{font:400 clamp(4rem,10vw,10rem)/.8 var(--serif);letter-spacing:-.06em;margin:25px 0}.film h2 em{color:var(--gold)}
-.bespoke{padding:clamp(100px,15vw,210px) clamp(24px,10vw,145px);background:#e8ddcc;color:#1c1711;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.bespoke h2{font:400 clamp(4rem,8vw,8rem)/.8 var(--serif);letter-spacing:-.06em;margin:24px 0}.bespoke h2 em{color:#98784f}.bespoke p{font-size:12px;line-height:2;color:#645849;max-width:370px}.bespoke .cta{border-color:#211a12;color:#211a12}.bespoke .cta.primary{background:#211a12;color:#eee6d9}
-footer{padding:34px clamp(22px,5vw,76px);display:flex;justify-content:space-between;gap:25px;align-items:center;background:#100d09;color:#b9ad9c;font-size:8px;letter-spacing:.2em;text-transform:uppercase}.footer-brand{font:500 16px var(--sans);letter-spacing:.38em;color:var(--paper)}
-.reveal{opacity:0;transform:translateY(45px);filter:blur(7px);transition:opacity 1.1s var(--ease),transform 1.25s var(--ease),filter 1s}.reveal.visible{opacity:1;transform:none;filter:none}
-@keyframes filmIn{to{transform:scale(1)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes glowDrift{from{transform:translate3d(-2%,1%,0) scale(.96)}to{transform:translate3d(2%,-1%,0) scale(1.06)}}@keyframes halo{to{transform:rotate(360deg)}}@keyframes productFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(1deg)}}
-@media(max-width:760px){.hero-art{width:100vw;height:53%;right:-18vw;top:10%;opacity:.8}.hero-copy{width:100%}.hero video{object-position:62% center}.hero:before{background:linear-gradient(90deg,#100d09a8,#100d0930),linear-gradient(0deg,#100d09 0%,transparent 62%)}header{padding:22px}nav{gap:13px}nav a{font-size:8px}.brand{font-size:15px}.brand span{display:none}.hero{padding:0 24px 95px;min-height:94svh}.hero video{object-position:58% center}.hero h1{font-size:clamp(4.7rem,19vw,7.2rem);margin:28px 0}.hero-bottom{display:block}.hero-bottom p{margin-bottom:25px}.scroll-note{display:none}.interlude{min-height:90svh;padding:12vh 24px}.interlude h2{font-size:clamp(4.1rem,18vw,7rem);margin:8vh 0}.interlude h2 span{padding-left:7vw}.interlude-foot,.statement .statement-foot{display:block}.interlude-foot p,.statement-foot p{margin-top:16px}.section-head{display:block}.product-grid{grid-template-columns:1fr}.product,.product:first-child{min-height:560px}.bespoke{grid-template-columns:1fr;gap:15px}footer{flex-wrap:wrap}.statement{padding:100px 24px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+:root{--black:#090a09;--cream:#f0e9dc;--champagne:#c9b58d;--muted:#c7bdad;--serif:'Italiana','Bodoni Moda',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--ease:cubic-bezier(.2,.78,.18,1)}
+*{box-sizing:border-box}html{background:var(--black);scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--black);color:var(--cream);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit;text-decoration:none}::selection{background:var(--champagne);color:var(--black)}
+#progress{position:fixed;z-index:1000;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,#8e744d,#f2dfb8,#b18e5b);transform:scaleX(0);transform-origin:left;box-shadow:0 0 14px #c9b58d66}
+header{position:fixed;z-index:100;inset:0 0 auto;height:86px;padding:0 clamp(22px,5.5vw,88px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:linear-gradient(180deg,#05060670,transparent);transition:background .5s,border-color .5s}
+header.scrolled{background:#090a09d9;backdrop-filter:blur(16px);border-color:#ffffff12}
+.wordmark{font:400 25px var(--serif);letter-spacing:.38em;padding-left:.38em}.wordmark small{display:block;font:8px var(--sans);letter-spacing:.48em;color:var(--champagne);text-align:center;margin-top:3px}
+nav{display:flex;align-items:center;gap:clamp(18px,3vw,42px)}nav a{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#eee8dc;opacity:.88;transition:opacity .3s,color .3s}nav a:hover{opacity:1;color:var(--champagne)}
+.menu-mark{display:none}
+.scene{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;scroll-snap-align:start;background:#10110f}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:saturate(.82) contrast(1.04);transform:scale(1.035);transition:transform 8s linear}
+.scene.is-active video{transform:scale(1)}
+.scene:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#070807d9 0%,#07080772 40%,#07080712 100%),linear-gradient(0deg,#070807c9 0%,transparent 55%,#07080735 100%)}
+.scene:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 32%,#d8bc8b25,transparent 38%),linear-gradient(110deg,transparent 45%,#d4b7830a 100%)}
+.hero{padding:0 clamp(25px,9vw,150px) clamp(72px,10vh,125px);min-height:100svh}
+.hero video{object-position:center 48%;filter:saturate(.72) contrast(1.08) brightness(.76)}
+.hero:before{background:linear-gradient(90deg,#050606c9 0%,#05060665 43%,#05060612 100%),linear-gradient(0deg,#070807e8 0%,transparent 48%,#07080755 100%)}
+.hero:after{background:radial-gradient(ellipse at 76% 42%,#d4b78330,transparent 40%),radial-gradient(ellipse at 12% 80%,#8e704324,transparent 38%)}
+.hero-content{width:min(900px,80vw);position:relative;z-index:2}
+.kicker{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--champagne)}
+.hero h1{font:400 clamp(5.5rem,13vw,13.5rem)/.75 var(--serif);letter-spacing:-.055em;margin:34px 0 35px;max-width:9ch;text-wrap:balance}
+.hero h1 em,.scene h2 em{font-style:italic;color:var(--champagne)}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:35px}
+.hero-foot p{max-width:330px;font-size:12px;line-height:2;color:#e0d7c9;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.cta{min-height:52px;padding:0 25px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #e9dfcc9c;font-size:9px;letter-spacing:.2em;text-transform:uppercase;position:relative;overflow:hidden;transition:transform .5s var(--ease),background .4s,border-color .4s,color .4s}
+.cta:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,#fff5df75,transparent);transform:translateX(-130%) skewX(-18deg);transition:transform .8s var(--ease)}
+.cta:hover:before{transform:translateX(130%) skewX(-18deg)}.cta:hover{transform:translateY(-4px);border-color:var(--champagne)}
+.cta.gold{background:var(--champagne);border-color:var(--champagne);color:#17140e}
+.side-note{position:absolute;right:clamp(22px,5vw,75px);bottom:38px;writing-mode:vertical-rl;font-size:8px;letter-spacing:.28em;color:#e6d8c1;z-index:3}
+.scene-copy{position:relative;z-index:2;padding:0 clamp(25px,10vw,155px) clamp(75px,11vh,135px);width:100%}
+.scene-copy .chapter{display:flex;align-items:center;gap:18px;margin-bottom:34px}
+.chapter span{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--champagne)}
+.chapter:after{content:"";height:1px;width:70px;background:#c9b58d80}
+.scene h2{font:400 clamp(4.8rem,11.5vw,11rem)/.79 var(--serif);letter-spacing:-.055em;margin:0 0 30px;max-width:10ch;text-wrap:balance}
+.scene-copy p{font-size:12px;line-height:2;color:#ded4c5;max-width:350px;margin:0}
+.scene-copy .scene-link{display:inline-flex;margin-top:30px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);padding-bottom:8px;border-bottom:1px solid #c9b58d80}
+.scene.right .scene-copy{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.scene.right .chapter{flex-direction:row-reverse}.scene.right .chapter:after{display:none}.scene.right .chapter:before{content:"";height:1px;width:70px;background:#c9b58d80}
+.scene.right:before{background:linear-gradient(270deg,#070807d6 0%,#07080765 44%,#07080710 100%),linear-gradient(0deg,#070807ce 0%,transparent 55%,#07080735 100%)}
+.scene.center{align-items:center;justify-content:center;text-align:center}
+.scene.center:before{background:linear-gradient(0deg,#070807b8,#07080770 55%,#070807a0)}
+.scene.center .scene-copy{padding:110px 24px;display:flex;align-items:center;flex-direction:column}
+.scene.center .chapter{justify-content:center}
+.scene.center h2{max-width:12ch}
+.scene.center .scene-copy p{max-width:460px}
+.manifesto{min-height:85svh;background:radial-gradient(ellipse at 80% 50%,#a88c5e24,transparent 40%),linear-gradient(125deg,#e9e0d1,#d6c9b5 60%,#c8b99f);color:#201b14;display:grid;grid-template-columns:1fr 1.1fr;gap:7vw;align-items:center;padding:clamp(90px,13vw,190px) clamp(25px,10vw,155px);scroll-snap-align:start}
+.manifesto .kicker{color:#8b7049}.manifesto h2{font:400 clamp(3.8rem,8.5vw,8.6rem)/.83 var(--serif);letter-spacing:-.055em;margin:24px 0 0;max-width:8ch}
+.manifesto-copy{border-left:1px solid #9b866655;padding-left:clamp(25px,5vw,75px)}.manifesto-copy p{font:400 clamp(1.6rem,3vw,2.7rem)/1.2 var(--serif);margin:0 0 30px;max-width:620px}.manifesto-copy small{font-size:9px;letter-spacing:.2em;color:#786448;text-transform:uppercase}
+.closing{min-height:82svh;display:grid;place-items:center;text-align:center;padding:100px 24px;background:radial-gradient(ellipse at 50% 45%,#9b774333,transparent 42%),#090a09;scroll-snap-align:start}
+.closing .kicker{margin-bottom:28px}.closing h2{font:400 clamp(4.6rem,11vw,10.5rem)/.8 var(--serif);letter-spacing:-.06em;margin:0 auto 36px;max-width:10ch}.closing p{font-size:12px;line-height:2;color:var(--muted);max-width:390px;margin:0 auto 30px}
+footer{min-height:110px;padding:28px clamp(22px,5.5vw,88px);display:flex;align-items:center;justify-content:space-between;gap:25px;background:#070807;border-top:1px solid #ffffff14;color:#a79b88;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
+footer .foot-logo{font:400 22px var(--serif);letter-spacing:.35em;color:var(--cream)}
+.reveal{opacity:0;transform:translateY(38px);filter:blur(7px);transition:opacity 1.15s var(--ease),transform 1.25s var(--ease),filter 1s}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media(max-width:760px){
+ header{height:72px;padding:0 20px}.wordmark{font-size:21px}nav{gap:14px}nav a{font-size:8px;letter-spacing:.13em}
+ .scene{min-height:92svh}.hero{min-height:100svh;padding:0 24px 95px}.hero-content{width:100%}.hero h1{font-size:clamp(5rem,19vw,7.6rem);margin:28px 0}
+ .hero video{object-position:60% center}.scene video{object-position:60% center}
+ .hero-foot{display:block}.hero-foot p{margin-bottom:24px;max-width:300px}.side-note{display:none}
+ .scene-copy{padding:0 25px 90px}.scene h2{font-size:clamp(4.5rem,17vw,7rem)}.scene.right .scene-copy{align-items:flex-start;text-align:left}.scene.right .chapter{flex-direction:row}.scene.right .chapter:before{display:none}.scene.right .chapter:after{display:block}
+ .scene.right:before{background:linear-gradient(90deg,#070807d9 0%,#07080770 58%,#07080728 100%),linear-gradient(0deg,#070807d5 0%,transparent 65%)}
+ .manifesto{grid-template-columns:1fr;gap:35px;padding:95px 25px}.manifesto h2{font-size:clamp(4rem,16vw,6.5rem)}.manifesto-copy{padding-left:20px}
+ footer{flex-wrap:wrap;line-height:1.8}
+}
+@media(max-width:420px){nav{gap:10px}nav a{font-size:7px}.wordmark small{font-size:7px}.cta{padding:0 17px;min-height:48px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}.scene video{transform:none}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
-<header><a class="brand" href="index.html">AURIX<span>LA MAISON</span></a><nav><a href="#maison">Maison</a><a href="collection.html">Collection</a><a href="bespoke.html">Bespoke</a></nav></header>
+<header id="header"><a class="wordmark" href="index.html">AURIX<small>LA MAISON</small></a><nav aria-label="Main navigation"><a href="collection.html">Collection</a><a href="bespoke.html">Bespoke</a></nav></header>
 <main>
-<section class="hero" aria-label="AURIX cinematic introduction">
-<video autoplay muted loop playsinline poster="media/aurix-film-poster.jpg"><source src="media/aurix-film.mp4" type="video/mp4"></video>
-<div class="hero-art" aria-hidden="true"><img src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt=""></div><div class="hero-copy"><div class="eyebrow">A HOUSE OF SOUND · EST. MMXXVI</div><h1>Leave the<br>world <em>behind.</em></h1><div class="hero-bottom"><p>Not simply heard. Felt. A quieter kind of extraordinary, shaped around the person wearing it.</p><div class="actions"><a class="cta primary" href="collection.html">Discover the collection</a><a class="cta" href="bespoke.html">Commission yours</a></div></div></div><div class="scroll-note">SCROLL TO ENTER</div>
+<section class="scene hero" aria-label="AURIX introduction">
+<video autoplay muted loop playsinline preload="auto" poster="media/aurix-film-poster.jpg"><source src="media/AURIX%20%E2%80%94%20narrated%20film.mp4" type="video/mp4"></video>
+<div class="hero-content"><div class="kicker reveal">A HOUSE OF SOUND · EST. MMXXVI</div><h1 class="reveal">Beyond<br>what you <em>hear.</em></h1><div class="hero-foot reveal"><p>An invitation to step away from the noise. AURIX creates exceptional headphones for those who experience the world differently.</p><div class="actions"><a class="cta gold" href="collection.html">Explore the collection</a><a class="cta" href="bespoke.html">Enter Bespoke</a></div></div></div><div class="side-note">SCROLL TO DISCOVER · THE AURIX EXPERIENCE</div>
 </section>
-<section class="interlude" id="maison"><div class="interlude-inner"><div class="chapter reveal">AURIX · CHAPTER 01 / THE FEELING</div><h2 class="reveal">Turn down<br>the world.<span>Feel more.</span></h2><div class="interlude-foot reveal"><span class="chapter">THE ART OF DISAPPEARING</span><p>There is a moment when everything else falls away. We design for that moment — and for the world you find inside it.</p></div></div></section>
-<section class="statement"><div class="eyebrow reveal">OUR PHILOSOPHY</div><h2 class="reveal">Technology should never ask for attention. <em>It should earn devotion.</em></h2><div class="statement-foot reveal"><span class="eyebrow">LESS, BUT NEVER ORDINARY.</span><p>Every contour considered. Every material chosen with intent. Every note given room to breathe.</p></div></section>
-<section class="products"><div class="section-head"><div><div class="eyebrow reveal">THE COLLECTION</div><h2 class="reveal">Two ways<br>to <em>feel.</em></h2></div><p class="reveal">Different expressions. One uncompromising point of view. Find the piece that feels like yours.</p></div><div class="product-grid">
-<a class="product reveal" href="collection.html"><img src="media/AURIX Headphones_ Luxury in Every Detail.png" alt="AURIX headphones in a luxury product portrait"><div class="product-copy"><small>01 / THE SIGNATURE</small><h3>THE ONE</h3><p>Presence, distilled. A signature silhouette with a world of detail within.</p><span class="eyebrow">EXPLORE THE ONE ↗</span></div></a>
-<a class="product reveal" href="collection.html"><img src="media/aurix-film-poster.jpg" alt="AURIX editorial film still"><div class="product-copy"><small>02 / THE MOVEMENT</small><h3>THE FLOW</h3><p>Made to move with you. A lighter expression of considered sound.</p><span class="eyebrow">EXPLORE THE FLOW ↗</span></div></a>
-</div></section>
-<section class="film"><video autoplay muted loop playsinline poster="media/aurix-cup-poster.jpg"><source src="media/aurix-cup.mp4" type="video/mp4"></video><div class="film-copy"><div class="eyebrow reveal">A DIFFERENT FREQUENCY</div><h2 class="reveal">Listen beyond<br><em>the obvious.</em></h2><a class="cta reveal" href="collection.html">Enter the collection</a></div></section>
-<section class="bespoke"><div><div class="eyebrow reveal">AURIX BESPOKE</div><h2 class="reveal">One piece.<br><em>Only yours.</em></h2></div><div class="reveal"><p>Choose the materials. Leave your mark. Let us create a singular expression of AURIX, made around your story and no one else's.</p><a class="cta primary" href="bespoke.html">Begin your commission ↗</a></div></section>
+<section class="scene right" aria-label="AURIX craftsmanship">
+<video autoplay muted loop playsinline preload="metadata" poster="media/aurix-film-poster.jpg"><source src="media/hands.mp4" type="video/mp4"></video>
+<div class="scene-copy"><div class="chapter reveal"><span>01 / THE CRAFT</span></div><h2 class="reveal">Made with<br><em>intention.</em></h2><p class="reveal">Every line has a reason. Every surface has a purpose. The details are never decoration — they are the difference.</p><a class="scene-link reveal" href="collection.html">Discover the pieces ↗</a></div>
+</section>
+<section class="scene" aria-label="AURIX materials">
+<video autoplay muted loop playsinline preload="metadata" poster="media/aurix-cup-poster.jpg"><source src="media/cushion.mp4" type="video/mp4"></video>
+<div class="scene-copy"><div class="chapter reveal"><span>02 / THE TOUCH</span></div><h2 class="reveal">A study in<br><em>feeling.</em></h2><p class="reveal">The warmth of leather. The cool precision of metal. Materials chosen not only for how they look, but for how they live with you.</p><a class="scene-link reveal" href="bespoke.html">Make it yours ↗</a></div>
+</section>
+<section class="manifesto">
+<div><div class="kicker reveal">THE AURIX PHILOSOPHY</div><h2 class="reveal">Quietly<br>extraordinary.</h2></div>
+<div class="manifesto-copy reveal"><p>We believe the finest technology does not compete for your attention. It gives you the freedom to give your attention to what matters.</p><small>Less noise. More meaning. A different frequency.</small></div>
+</section>
+<section class="scene right" aria-label="AURIX atelier">
+<video autoplay muted loop playsinline preload="metadata" poster="media/aurix-film-poster.jpg"><source src="media/studio.mp4" type="video/mp4"></video>
+<div class="scene-copy"><div class="chapter reveal"><span>03 / THE ATELIER</span></div><h2 class="reveal">Your story.<br><em>Your sound.</em></h2><p class="reveal">For those who see a personal object as an expression of self. Enter the atelier and imagine something that belongs to you alone.</p><a class="scene-link reveal" href="bespoke.html">Begin a private commission ↗</a></div>
+</section>
+<section class="closing"><div><div class="kicker reveal">AURIX · LA MAISON</div><h2 class="reveal">Find your<br><em>frequency.</em></h2><p class="reveal">The collection is only the beginning. Discover the piece that speaks in your own language.</p><a class="cta gold reveal" href="collection.html">Discover AURIX ↗</a></div></section>
 </main>
-<footer><a class="footer-brand" href="index.html">AURIX</a><span>MADE OF YOU · MADE TO BE FELT</span><a href="atelier.html">LA MAISON ↗</a></footer>
+<footer><a class="foot-logo" href="index.html">AURIX</a><span>THE ART OF DISAPPEARING</span><a href="atelier.html">LA MAISON ↗</a></footer>
 <script>
-(()=>{const progress=document.getElementById('progress'),items=[...document.querySelectorAll('.reveal')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.14});items.forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';if(reduce)el.classList.add('visible');else io.observe(el)});let busy=false;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,max)))+')';busy=false};addEventListener('scroll',()=>{if(!busy){requestAnimationFrame(update);busy=true}},{passive:true});update()})();
+(()=>{const header=document.getElementById('header'),progress=document.getElementById('progress'),reveals=[...document.querySelectorAll('.reveal')],scenes=[...document.querySelectorAll('.scene')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealIO=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');revealIO.unobserve(entry.target)}}),{threshold:.12});reveals.forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';if(reduce)el.classList.add('in');else revealIO.observe(el)});
+const sceneIO=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('is-active');else entry.target.classList.remove('is-active')}),{threshold:.35});scenes.forEach(s=>sceneIO.observe(s));
+let ticking=false;function update(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,max)))+')';header.classList.toggle('scrolled',scrollY>60);ticking=false}addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});update();
+document.addEventListener('visibilitychange',()=>{document.querySelectorAll('.scene video').forEach(v=>{if(document.hidden)v.pause();else if(!reduce)v.play().catch(()=>{})})});
+})();
 </script>
-</body></html>
+</body>
+</html>
