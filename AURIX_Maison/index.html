@@ -1476,5 +1476,91 @@ main p,.aurix-media-feature p{font-size:var(--aurix-body);line-height:1.82}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="aurix-editorial-type-v2">
+:root{
+ --ax-type-display:clamp(2.8rem,7.1vw,7.25rem);
+ --ax-type-heading:clamp(2.05rem,4.55vw,4.85rem);
+ --ax-type-sub:clamp(1.2rem,2vw,1.75rem);
+ --ax-type-body:clamp(.92rem,1.05vw,1.06rem);
+ --ax-type-ease:cubic-bezier(.2,.75,.2,1);
+}
+html{ text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+body{ font-size:var(--ax-type-body); }
+main h1,.hero h1,.collection-hero h1,.maison-hero-copy h1,.aurix-grand-hero h1{
+ font-size:var(--ax-type-display)!important;
+ line-height:.99!important;
+ letter-spacing:-.045em!important;
+ text-indent:0!important;
+ font-weight:400;
+ text-wrap:balance;
+ max-width:14ch;
+}
+main h2,.hero h2,.jc-sec header h2,.jc-col>header h2,.je h2,.jr-tt h2,.js-tx h2,.aurix-media-feature h2{
+ font-size:var(--ax-type-heading)!important;
+ line-height:1.035!important;
+ letter-spacing:-.035em!important;
+ text-indent:0!important;
+ font-weight:400;
+ text-wrap:balance;
+}
+main h3,.hero h3{
+ font-size:var(--ax-type-sub)!important;
+ line-height:1.18!important;
+ letter-spacing:-.018em!important;
+ text-wrap:balance;
+}
+main p,.hero p,.aurix-media-feature p{
+ font-size:var(--ax-type-body);
+ line-height:1.82;
+}
+.hero-kicker,.hero .eyebrow,.aurix-media-feature .am-kicker{
+ font-size:clamp(.58rem,.72vw,.72rem)!important;
+ line-height:1.5;
+ letter-spacing:.26em!important;
+}
+.ax-type-reveal{
+ opacity:0;
+ transform:translate3d(0,24px,0);
+ filter:blur(5px);
+ will-change:opacity,transform,filter;
+}
+.ax-type-reveal.ax-type-visible{
+ animation:axTypeRise 1.05s var(--ax-type-ease) var(--ax-type-delay,0ms) both;
+}
+@keyframes axTypeRise{
+ 0%{opacity:0;transform:translate3d(0,24px,0);filter:blur(5px)}
+ 68%{opacity:1;transform:translate3d(0,-2px,0);filter:blur(0)}
+ 100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+.ax-copy-reveal{opacity:0;transform:translate3d(0,14px,0)}
+.ax-copy-reveal.ax-type-visible{animation:axCopyRise .82s var(--ax-type-ease) var(--ax-type-delay,0ms) both}
+@keyframes axCopyRise{to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:700px){
+ :root{--ax-type-display:clamp(2.45rem,10.5vw,4.65rem);--ax-type-heading:clamp(1.9rem,8vw,3.25rem);--ax-type-sub:clamp(1.12rem,5vw,1.5rem)}
+ main h1,.hero h1,.collection-hero h1,.maison-hero-copy h1,.aurix-grand-hero h1{line-height:1.02!important;letter-spacing:-.035em!important;max-width:13ch}
+ main h2,.hero h2,.jc-sec header h2,.jc-col>header h2,.je h2,.jr-tt h2,.js-tx h2,.aurix-media-feature h2{letter-spacing:-.025em!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ax-type-reveal,.ax-copy-reveal{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;will-change:auto}
+}
+</style>
+<script id="aurix-editorial-type-v2-script">
+(()=> {
+ const init=()=>{
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const headings=[...document.querySelectorAll('main h1,main h2,main h3,.hero h1,.collection-hero h1,.maison-hero-copy h1,.aurix-grand-hero h1,.aurix-media-feature h2,.jc-sec header h2,.jc-col>header h2,.je h2,.jr-tt h2,.js-tx h2')].filter(el=>!el.closest('[aria-hidden="true"],.jlb,[hidden]'));
+  const copy=[...document.querySelectorAll('.hero-kicker,.hero .eyebrow,main p,.aurix-media-feature .am-copy p,.jc-col>header p,.jc-sec header p,.je-tx p,.js-tx p')].filter(el=>!el.closest('[aria-hidden="true"],.jlb,[hidden]'));
+  if(reduce){[...headings,...copy].forEach(el=>el.classList.add('ax-type-visible'));return}
+  if(!('IntersectionObserver' in window)){[...headings,...copy].forEach(el=>el.classList.add('ax-type-visible'));return}
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('ax-type-visible');io.unobserve(entry.target)}
+  }),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  headings.forEach((el,i)=>{el.classList.add('ax-type-reveal');el.style.setProperty('--ax-type-delay',(i%3)*85+'ms');io.observe(el)});
+  copy.forEach((el,i)=>{el.classList.add('ax-copy-reveal');el.style.setProperty('--ax-type-delay',Math.min(i%4,3)*75+'ms');io.observe(el)});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
