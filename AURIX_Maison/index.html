@@ -1325,7 +1325,7 @@ const audio=$('.jh-audio',hs);audio.addEventListener('click',()=>{hv.muted=!hv.m
 lazy(hs,'hands',v=>{v.addEventListener('loadedmetadata',()=>{dur=v.duration||0});if(v.readyState>0)dur=v.duration});
 function hpr(){const b=hs.getBoundingClientRect();hp=Math.min(1,Math.max(0,-b.top/(hs.offsetHeight-innerHeight)));tgt=hp;ls[0].classList.toggle('on',hp>.04&&hp<.34);ls[1].classList.toggle('on',hp>=.38&&hp<.7);const f=hp>=.74;sg.classList.toggle('on',f);st.classList.toggle('fin',f)}
 addEventListener('scroll',hpr,{passive:true});hpr();
-(function f(){requestAnimationFrame(f);if(!dur||rm)return;cur+=(Math.min(tgt,.995)*.82-cur)*.14;const t=Math.min(dur-.05,Math.max(0,cur*dur/.82));if(Math.abs(hv.currentTime-t)>.025)hv.currentTime=t})();
+(function f(){requestAnimationFrame(f);if(!dur||rm||!hv.muted)return;cur+=(Math.min(tgt,.995)*.82-cur)*.14;const t=Math.min(dur-.05,Math.max(0,cur*dur/.82));if(Math.abs(hv.currentTime-t)>.025)hv.currentTime=t})();
 /* 2. Studio: black signature behind a rotating headphone (multiply blend) */
 const ss=document.createElement('section');ss.className='jc-studio';ss.id='studio';
 ss.innerHTML='<div class="js-sig" aria-hidden="true"></div><video muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><div class="js-tx"><h2>Seen from every side.</h2><p>Signed in every direction</p></div><div class="js-wm" aria-hidden="true"></div>';
