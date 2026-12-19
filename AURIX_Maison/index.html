@@ -826,7 +826,7 @@ function rit(){var r=rt.getBoundingClientRect(),p=Math.max(0,Math.min(.999,-r.to
 rit();
 /* Lightweight tilt only; custom cursor and global pointer tracking removed. */
 if(matchMedia('(pointer:fine)').matches){
-$('.tilt').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)'});c.addEventListener('pointerleave',function(){c.style.transform=''})})}
+Array.from(document.querySelectorAll('.tilt')).forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)'});c.addEventListener('pointerleave',function(){c.style.transform=''})})}
 /* waves + tone */
 var cv=$('#cv'),cx=cv.getContext('2d'),W=1,Hh=1,mx=.5,my=.5,run=false,t=0,dial=$('#dial');
 function rs(){var d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();W=cv.width=Math.max(1,r.width*d);Hh=cv.height=Math.max(1,r.height*d)}
