@@ -94,28 +94,6 @@ a{color:inherit;text-decoration:none}
 .chapter-copy h3,.chapter-copy p,.chapter-copy .chapter-meta,.chapter-copy .chapter-aside{animation:none!important}
 @media(prefers-reduced-motion:reduce){.chapter-copy,.chapter-copy.reveal-in{transition:none!important;transform:none!important}}
 
-/* AURIX chapter typography — deliberate, staggered entrance from the right. */
-@keyframes aurix-type-arrive{
-  from{opacity:0;transform:translate3d(30px,0,0)}
-  to{opacity:1;transform:translate3d(0,0,0)}
-}
-.chapter-copy.reveal-in .chapter-meta,
-.chapter-copy.reveal-in h3,
-.chapter-copy.reveal-in p,
-.chapter-copy.reveal-in .chapter-aside{
-  animation:aurix-type-arrive 1.05s cubic-bezier(.2,.72,.2,1) both!important;
-}
-.chapter-copy.reveal-in .chapter-meta{animation-delay:.12s!important}
-.chapter-copy.reveal-in h3{animation-delay:.28s!important}
-.chapter-copy.reveal-in p{animation-delay:.48s!important}
-.chapter-copy.reveal-in .chapter-aside{animation-delay:.66s!important}
-@media(prefers-reduced-motion:reduce){
-  .chapter-copy.reveal-in .chapter-meta,
-  .chapter-copy.reveal-in h3,
-  .chapter-copy.reveal-in p,
-  .chapter-copy.reveal-in .chapter-aside{animation:none!important}
-}
-
 </style>
 
 <style>
@@ -128,31 +106,6 @@ a{color:inherit;text-decoration:none}
   .chapter{padding-left:7vw;padding-right:7vw}
   .chapter-copy{max-width:88%;margin-left:auto}
 }
-
-/* Scroll transitions: let each chapter dissolve into the next palette instead of cutting. */
-.intro,.archive{position:relative;isolation:isolate;overflow:hidden}
-.intro,.archive{
-  background:linear-gradient(to bottom,var(--ink) 0%,#e9e2d6 17%,#e9e2d6 83%,var(--ink) 100%)!important;
-}
-.intro>* ,.archive>*{position:relative;z-index:1}
-@supports(animation-timeline:view()){
-  .intro>*,.archive>*{
-    animation:aurix-section-dissolve linear both;
-    animation-timeline:view();
-    animation-range:entry 0% exit 100%;
-  }
-  @keyframes aurix-section-dissolve{
-    0%{opacity:0;transform:translate3d(0,22px,0)}
-    18%{opacity:1;transform:translate3d(0,0,0)}
-    78%{opacity:1;transform:translate3d(0,0,0)}
-    100%{opacity:0;transform:translate3d(0,-18px,0)}
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .intro,.archive{background:#e9e2d6!important}
-  .intro>*,.archive>*{animation:none!important;opacity:1!important;transform:none!important}
-}
-
 
 </style>
 
@@ -170,38 +123,23 @@ a{color:inherit;text-decoration:none}
 }
 </style>
 
-<style id="aurix-reversible-scroll">
-/* Reversible scroll reveals: every element returns to its resting state when scrolling upward. */
+<style id="aurix-clean-scroll-motion">
+/* Clean chapter reveal: one layer, one reversible transition. */
 .chapter-copy{
-  transition:opacity .9s ease,transform 1.05s cubic-bezier(.2,.7,.2,1),visibility 0s linear .9s!important;
-}
-.chapter-copy .chapter-meta,
-.chapter-copy h3,
-.chapter-copy p,
-.chapter-copy .chapter-aside{
   opacity:0!important;
-  transform:translate3d(30px,0,0)!important;
-  animation:none!important;
-  transition:opacity .72s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important;
-  transition-delay:0s!important;
+  visibility:hidden!important;
+  transform:translate3d(0,12px,0)!important;
+  transition:opacity .65s ease,transform .8s cubic-bezier(.2,.7,.2,1),visibility 0s linear .65s!important;
 }
-.chapter-copy.reveal-in .chapter-meta,
-.chapter-copy.reveal-in h3,
-.chapter-copy.reveal-in p,
-.chapter-copy.reveal-in .chapter-aside{
+.chapter-copy.reveal-in{
   opacity:1!important;
+  visibility:visible!important;
   transform:translate3d(0,0,0)!important;
+  transition:opacity .65s ease,transform .8s cubic-bezier(.2,.7,.2,1),visibility 0s!important;
 }
-.chapter-copy.reveal-in .chapter-meta{transition-delay:.12s!important}
-.chapter-copy.reveal-in h3{transition-delay:.28s!important}
-.chapter-copy.reveal-in p{transition-delay:.46s!important}
-.chapter-copy.reveal-in .chapter-aside{transition-delay:.62s!important}
+.chapter-copy h3,.chapter-copy p,.chapter-copy .chapter-meta,.chapter-copy .chapter-aside{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){
- .chapter-copy,.chapter-copy.reveal-in,
- .chapter-copy .chapter-meta,.chapter-copy h3,
- .chapter-copy p,.chapter-copy .chapter-aside{
-   transition:none!important;transform:none!important;animation:none!important
- }
+ .chapter-copy,.chapter-copy.reveal-in{transition:none!important;transform:none!important}
 }
 </style>
 </head>
