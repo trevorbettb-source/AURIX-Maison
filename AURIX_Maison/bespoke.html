@@ -415,11 +415,7 @@ document.getElementById('printBrief').addEventListener('click',()=>{
 </script>
 
 <script src="maison-motion.js" defer></script>
-</body></html>');
-  w.document.close();w.focus();w.print();
-});
-</script>
-<div id="aurix-transition" aria-hidden="true"><div><div class="at-mark">AURIX</div><div class="at-rule"></div></div></div>
+</body></html><div id="aurix-transition" aria-hidden="true"><div><div class="at-mark">AURIX</div><div class="at-rule"></div></div></div>
 <script id="aurix-maison-navigation">
 (()=>{const veil=document.getElementById('aurix-transition');if(!veil)return;const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('a[href]').forEach(a=>{a.addEventListener('click',e=>{const href=a.getAttribute('href');if(!href||href.startsWith('#')||a.target==='_blank'||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let u;try{u=new URL(href,location.href)}catch{return}if(u.origin!==location.origin||u.pathname===location.pathname||reduce)return;e.preventDefault();veil.classList.add('is-active');window.setTimeout(()=>{location.href=u.href},430)})});window.addEventListener('pageshow',()=>veil.classList.remove('is-active'));})();
 </script>
