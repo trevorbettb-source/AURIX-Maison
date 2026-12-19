@@ -692,6 +692,50 @@ footer{background:#080907!important;border-top-color:#cbb58d26!important}
  .closing h2{font-size:clamp(5rem,17vw,7.5rem)!important}
 }
 @media(prefers-reduced-motion:reduce){.side-note i{animation:none!important}.film-panel video{transform:none!important;transition:none!important}}
+
+/* One continuous reveal: film frame arrives first, footage resolves into it. */
+.film-panel{
+  opacity:0!important;
+  transform:translate3d(0,7vh,0) scale(.965)!important;
+  clip-path:inset(9% 5% 9% 5%)!important;
+  transition:opacity 1.45s cubic-bezier(.2,.78,.18,1),
+             transform 1.7s cubic-bezier(.2,.78,.18,1),
+             clip-path 1.7s cubic-bezier(.2,.78,.18,1)!important;
+  will-change:opacity,transform,clip-path;
+}
+.film-panel.is-active,.film-panel.ax-media-live{
+  opacity:1!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  clip-path:inset(0)!important;
+}
+.film-panel video{
+  opacity:.18!important;
+  transform:scale(1.09)!important;
+  transition:opacity 1.6s ease,transform 9s cubic-bezier(.2,.78,.18,1),filter 1.8s ease!important;
+}
+.film-panel.ax-film-ready video{opacity:1!important}
+.film-panel.ax-film-ready.is-active video,.film-panel.ax-film-ready.ax-media-live video{
+  transform:scale(1.012)!important;
+}
+.film-panel .film-caption{
+  opacity:0!important;
+  transform:translate3d(0,22px,0)!important;
+  transition:opacity 1s ease .55s,transform 1.15s cubic-bezier(.2,.78,.18,1) .55s!important;
+}
+.film-panel.is-active .film-caption,.film-panel.ax-media-live .film-caption{
+  opacity:1!important;
+  transform:translate3d(0,0,0)!important;
+}
+@media(max-width:760px){
+  .film-panel{transform:translate3d(0,4vh,0) scale(.985)!important;clip-path:inset(5% 2%)!important}
+  .film-panel.is-active,.film-panel.ax-media-live{transform:none!important;clip-path:inset(0)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .film-panel,.film-panel.is-active,.film-panel.ax-media-live{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+  .film-panel video{opacity:1!important;transform:none!important;transition:none!important}
+  .film-panel .film-caption{opacity:1!important;transform:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
