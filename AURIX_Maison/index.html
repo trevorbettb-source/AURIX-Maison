@@ -1753,5 +1753,56 @@ a{ text-underline-offset:5px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 
+
+<!-- AURIX final homepage pass: restore editorial hero type and scroll-led discovery -->
+<style id="aurix-homepage-final-polish">
+.aurix-grand-hero .ht h1{
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:clamp(5rem,11vw,10.8rem)!important;
+  font-weight:400!important;
+  text-transform:none!important;
+  letter-spacing:-.055em!important;
+  line-height:.82!important;
+  text-indent:0!important;
+  max-width:8ch!important;
+  color:var(--ax-ivory,#f2ece1)!important;
+}
+.aurix-grand-hero .ht h1 em{
+  font-family:inherit!important;font-style:italic!important;font-weight:400!important;
+  color:var(--ax-champagne,#cbb48c)!important;
+}
+.aurix-grand-hero .ht{
+  opacity:calc(1 - var(--aurix-hero-out,0));
+  translate:0 calc(var(--aurix-hero-out,0) * -38px);
+  transition:opacity .08s linear,translate .08s linear;
+}
+.aurix-grand-hero .hero-down{display:inline-flex!important;opacity:1!important;z-index:8}
+.aurix-grand-hero .hero-down span{letter-spacing:.25em;font-size:.62rem}
+@media(max-width:700px){
+ .aurix-grand-hero .ht h1{font-size:clamp(4.4rem,18vw,6.8rem)!important;line-height:.88!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .aurix-grand-hero .ht{opacity:1!important;translate:none!important;transition:none!important}
+}
+</style>
+<script id="aurix-hero-scroll-fade">
+(()=> {
+ const init=()=>{
+  const hero=document.querySelector('.aurix-grand-hero');
+  if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let ticking=false;
+  const update=()=>{
+   const h=Math.max(1,hero.offsetHeight);
+   const p=Math.min(1,Math.max(0,scrollY/(h*.72)));
+   hero.style.setProperty('--aurix-hero-out',String(p));
+   ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});
+  addEventListener('resize',update,{passive:true});
+  update();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
