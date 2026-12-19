@@ -42,25 +42,56 @@
 <script>
 (()=>{const loader=document.getElementById('loader');const hide=()=>loader&&loader.classList.add('done');window.addEventListener('load',()=>setTimeout(hide,950),{once:true});setTimeout(hide,3500);
 const cards=[...document.querySelectorAll('.design-card')],theme=document.getElementById('themeInput');cards.forEach(card=>card.addEventListener('click',()=>{cards.forEach(c=>c.setAttribute('aria-pressed',String(c===card)));theme.value=card.dataset.theme;}));
-// Films play only while the visitor is actively scrolling down.
-const scrollFilms=[...document.querySelectorAll('.hero video,.film-band video')];
-if(scrollFilms.length){
- let lastY=window.scrollY, stopTimer;
- const pauseFilms=()=>scrollFilms.forEach(video=>video.pause());
- const onScroll=()=>{
-  const y=window.scrollY, movingDown=y>lastY;
-  lastY=y;
-  clearTimeout(stopTimer);
-  if(movingDown&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   scrollFilms.forEach(video=>{if(video.paused)video.play().catch(()=>{});});
-   stopTimer=setTimeout(pauseFilms,140);
-  }else{
-   pauseFilms();
-  }
- };
- window.addEventListener('scroll',onScroll,{passive:true});
- pauseFilms();
-}
+// Collection-style film sequence: only the film belonging to the
+// current story section is active. It plays while the visitor scrolls
+// through that section, then pauses as soon as scrolling settles.
+const filmSections=[...document.querySelectorAll('.hero,.film-band')];
+const scrollFilms=filmSections.map(section=>section.querySelector('video')).filter(Boolean);
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let activeFilm=-1,scrolling=false,scrollFrame=0,idleTimer=0;
+const pauseOtherFilms=()=>scrollFilms.forEach((film,i)=>{if(i!==activeFilm)film.pause();});
+const activeSection=()=>{
+ const mid=window.innerHeight*.52;
+ let chosen=0,dist=Infinity;
+ filmSections.forEach((section,i)=>{
+  const r=section.getBoundingClientRect();
+  const d=Math.abs(r.top+r.height*.5-mid);
+  if(d<dist){dist=d;chosen=i;}
+ });
+ return chosen;
+};
+const playActiveFilm=()=>{
+ scrollFilms.forEach((film,i)=>{
+  if(i===activeFilm&&!reduced&&!document.hidden){
+   film.play().catch(()=>{});
+  }else film.pause();
+ });
+};
+const onFilmScroll=()=>{
+ if(scrollFrame)return;
+ scrollFrame=requestAnimationFrame(()=>{
+  scrollFrame=0;
+  activeFilm=activeSection();
+  pauseOtherFilms();
+  scrolling=true;
+  if(!reduced)playActiveFilm();
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{
+   scrolling=false;
+   scrollFilms.forEach(film=>film.pause());
+  },170);
+ });
+};
+window.addEventListener('scroll',onFilmScroll,{passive:true});
+window.addEventListener('resize',onFilmScroll,{passive:true});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)scrollFilms.forEach(film=>film.pause());
+ else if(scrolling)playActiveFilm();
+});
+scrollFilms.forEach(film=>film.addEventListener('play',()=>{
+ if(!scrolling||reduced||scrollFilms.indexOf(film)!==activeFilm)film.pause();
+}));
+scrollFilms.forEach(film=>film.pause());
 const form=document.getElementById('commissionForm'),result=document.getElementById('result'),resultText=document.getElementById('resultText');let brief='';
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const btn=form.querySelector('.send');const data=new FormData(form);brief='AURIX — PRIVATE COMMISSION\n\n'+[...data.entries()].filter(([k])=>k!=='bot-field'&&k!=='form-name').map(([k,v])=>k+': '+v).join('\n');btn.disabled=true;btn.textContent='SENDING YOUR ENQUIRY…';try{const res=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()});if(!res.ok)throw Error('Submission failed');resultText.textContent='Your enquiry has reached the AURIX atelier. We will be in touch personally.';btn.textContent='ENQUIRY SENT';}catch(err){resultText.textContent='Your brief could not be sent just now. Please copy or download it and try again shortly.';btn.disabled=false;btn.textContent='TRY AGAIN ↗';}result.classList.add('visible');result.scrollIntoView({behavior:'smooth',block:'center'});});
 document.getElementById('copyBrief').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(brief);document.getElementById('copyBrief').textContent='COPIED';}catch(e){document.getElementById('copyBrief').textContent='COPY UNAVAILABLE';}});
