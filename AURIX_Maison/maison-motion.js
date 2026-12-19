@@ -33,19 +33,53 @@
   targets.forEach(el=>observer.observe(el));
 
   const media=[...document.querySelectorAll('.scene video,.film-panel video,.bespoke-hero-film video,.collection-hero video')];
-  const mediaObserver=new IntersectionObserver(entries=>{
+  let activeVideo=null;
+  // Fetch each film only as it approaches the viewport; never decode several films at once.
+  const loadFilm=(v)=>{
+    if(v.dataset.axLoaded==='1')return;
+    const source=v.querySelector('source[data-src]');
+    if(source){source.src=source.dataset.src;source.removeAttribute('data-src');}
+    v.dataset.axLoaded='1';
+    v.preload='auto';
+    v.load();
+  };
+  const preloadObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting)loadFilm(entry.target);});
+  },{rootMargin:'650px 0px',threshold:0});
+  const playbackObserver=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       const v=entry.target;
+      const frame=v.closest('.scene,.film-panel,.bespoke-hero-film,.collection-hero');
       if(entry.isIntersecting){
-        v.closest('.scene,.film-panel,.bespoke-hero-film,.collection-hero')?.classList.add('ax-media-live');
-        if(!document.hidden) v.play?.().catch(()=>{});
+        loadFilm(v);
+        frame?.classList.add('ax-media-live');
+        if(!document.hidden){
+          if(activeVideo&&activeVideo!==v)activeVideo.pause();
+          activeVideo=v;
+          const start=()=>{if(activeVideo===v&&!document.hidden)v.play?.().catch(()=>{});};
+          if(v.readyState>=2)start();
+          else v.addEventListener('canplay',start,{once:true});
+        }
       }else{
-        v.closest('.scene,.film-panel,.bespoke-hero-film,.collection-hero')?.classList.remove('ax-media-live');
+        frame?.classList.remove('ax-media-live');
         v.pause?.();
+        if(activeVideo===v)activeVideo=null;
       }
     });
-  },{threshold:.16});
-  media.forEach(v=>mediaObserver.observe(v));
+  },{threshold:.18});
+  media.forEach(v=>{
+    v.removeAttribute('autoplay');
+    v.preload='none';
+    preloadObserver.observe(v);
+    playbackObserver.observe(v);
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){activeVideo?.pause();activeVideo=null;}
+    else{
+      const visible=media.find(v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;});
+      if(visible&&visible.dataset.axLoaded==='1'){activeVideo=visible;visible.play?.().catch(()=>{});}
+    }
+  });
 
   let queued=false;
   const paint=()=>{
