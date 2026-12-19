@@ -25,7 +25,7 @@ a{color:inherit}
 .top-commission{border-bottom:1px solid rgba(199,174,131,.7);padding-bottom:7px}
 .scroll-progress{position:fixed;z-index:40;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#8f7651,#e5d1a9,#9e8155);pointer-events:none}
 .opening{height:100svh;min-height:650px;position:relative;display:flex;align-items:flex-end;padding:0 clamp(1.5rem,9vw,9rem) clamp(5rem,11vh,9rem);overflow:hidden;isolation:isolate}
-.opening:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,7,.78),rgba(9,9,7,.05) 75%),linear-gradient(0deg,rgba(9,9,7,.65),transparent 58%),var(--scene-one) 63% center/cover no-repeat;transform:scale(1.04);animation:opening-drift 2.2s var(--ease) both;z-index:-1}
+.opening:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,7,.78),rgba(9,9,7,.05) 75%),linear-gradient(0deg,rgba(9,9,7,.65),transparent 58%),url('./media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png') 63% center/cover no-repeat;transform:scale(1.04);animation:opening-drift 2.2s var(--ease) both;z-index:-1}
 .opening:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 38%,rgba(205,177,128,.12),transparent 45%);pointer-events:none}
 .opening-copy{position:relative;max-width:900px;z-index:1}
 .kicker{font-size:.59rem;letter-spacing:.28em;text-transform:uppercase;color:var(--champagne)}
@@ -43,6 +43,14 @@ a{color:inherit}
 .film-stage:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(8,8,7,.72),rgba(8,8,7,.04) 76%),linear-gradient(0deg,rgba(8,8,7,.66),transparent 60%);pointer-events:none}
 .scene{position:absolute;inset:0;opacity:0;transform:scale(1.04);background-position:center;background-size:cover;will-change:opacity,transform;transition:opacity 1.1s var(--ease),transform .9s var(--ease);filter:saturate(.82)}
 .scene.active{opacity:1;transform:scale(1.015)}
+.scene{filter:blur(8px) saturate(.78);transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),transform 2.2s cubic-bezier(.16,1,.3,1),filter 1.35s ease}
+.scene.active{filter:blur(0) saturate(.96)}
+.scene-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.94;transform:scale(1.035);transition:transform 7s cubic-bezier(.16,1,.3,1),opacity 1.3s ease;filter:contrast(1.03) saturate(.86)}
+.scene.active .scene-film{transform:scale(1.12);opacity:1}
+.scene-one .scene-film{object-position:58% center}
+.scene-two .scene-film{object-position:55% center}
+.scene-three .scene-film{object-position:48% center}
+
 .scene-one{background-image:var(--scene-one)}
 .scene-two{background-image:var(--scene-two)}
 .scene-three{background-image:var(--scene-three);background-position:43% center}\n.scene-one{background-position:62% center}.scene-two{background-position:61% center}
@@ -113,7 +121,7 @@ a{color:inherit}
 </section>
 <section class="film" id="the-pieces" aria-label="The AURIX pieces">
 <div class="film-stage" aria-hidden="true">
-<div class="scene scene-one active"></div><div class="scene scene-two"></div><div class="scene scene-three"></div>
+<div class="scene scene-one active"><video class="scene-film" muted playsinline loop preload="metadata" poster="./media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png"><source src="./media/studio.mp4" type="video/mp4"></video></div><div class="scene scene-two"><video class="scene-film" muted playsinline loop preload="metadata" poster="./media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png"><source src="./media/cushion.mp4" type="video/mp4"></video></div><div class="scene scene-three"><video class="scene-film" muted playsinline loop preload="metadata" poster="./media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png"><source src="./media/hands.mp4" type="video/mp4"></video></div>
 <div class="stage-grain"></div><div class="stage-index" id="stage-index">01 / 03</div>
 <div class="stage-caption active" id="stage-caption"><span class="kicker">01 · THE EVERYDAY ICON</span><h2>Essential</h2><p>Pure form. Effortless comfort. A considered companion for the everyday, with nothing unnecessary and nothing overlooked.</p></div>
 </div>
@@ -153,9 +161,17 @@ a{color:inherit}
  let active=-1,queued=false,captionTimer=0;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const playScene=(n)=>{
+  scenes.forEach((scene,i)=>{
+   const video=scene.querySelector('video');
+   if(!video)return;
+   if(i===n){const promise=video.play();if(promise&&promise.catch)promise.catch(()=>{});}
+   else video.pause();
+  });
+ };
  const setScene=(n)=>{
   if(n===active)return;active=n;window.clearTimeout(captionTimer);
-  scenes.forEach((el,i)=>el.classList.toggle('active',i===n));
+  scenes.forEach((el,i)=>el.classList.toggle('active',i===n));\n  playScene(n);
   caption.dataset.scene=String(n);
   const c=copy[n];caption.classList.remove('active');
   captionTimer=window.setTimeout(()=>{
