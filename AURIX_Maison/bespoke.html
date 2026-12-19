@@ -973,5 +973,43 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<style id="aurix-bespoke-type-finish">
+:root{--bespoke-display:clamp(4.4rem,10.2vw,9.1rem);--bespoke-heading:clamp(2.7rem,5.35vw,5.25rem);--bespoke-section:clamp(1.55rem,2.5vw,2.25rem);--bespoke-body:clamp(.94rem,1.02vw,1.06rem);--bespoke-ease:cubic-bezier(.19,1,.22,1)}
+body{font-size:var(--bespoke-body);-webkit-font-smoothing:antialiased}
+.hero .hero-copy{max-width:760px}
+.hero .eyebrow{font-size:clamp(.62rem,.72vw,.74rem)!important;letter-spacing:.34em!important;line-height:1.7}
+body .hero h1{font-size:var(--bespoke-display)!important;line-height:.82!important;letter-spacing:-.055em!important;font-weight:300!important;max-width:8ch;margin:clamp(1.35rem,3vw,2.5rem) 0!important;text-wrap:balance}
+body .hero h1 em{color:#d0bb96!important;font-style:italic}
+body .hero p{max-width:470px;font-size:clamp(.98rem,1.12vw,1.12rem)!important;line-height:1.9!important;color:#d0cec5}
+.scroll-note{font-size:.62rem;letter-spacing:.3em;margin-top:clamp(2rem,4vw,3.2rem)}
+.intro{padding-top:clamp(5.5rem,10vw,9rem);padding-bottom:clamp(4rem,7vw,6.5rem);column-gap:clamp(3rem,9vw,9rem)}
+.intro h2,.form-head h2{font-size:var(--bespoke-heading)!important;line-height:.91!important;letter-spacing:-.045em!important;font-weight:300!important;text-wrap:balance}
+.intro p{font-size:var(--bespoke-body)!important;line-height:1.95!important;max-width:570px}
+.form-wrap{padding-top:clamp(2rem,4vw,3.5rem)}
+.form-head h2{font-size:clamp(2.7rem,5.2vw,5rem)!important}
+.section h3{font-size:var(--bespoke-section)!important;line-height:1.05!important;letter-spacing:-.025em!important}
+.section-note,.step{font-size:.65rem;letter-spacing:.22em}
+label{font-size:.64rem;letter-spacing:.19em;line-height:1.6}
+.field input,.field textarea,.field select{font-size:clamp(.95rem,1vw,1.05rem);line-height:1.6}
+.choice label strong{font-size:clamp(1.15rem,1.55vw,1.45rem);line-height:1.05}
+.choice label small{font-size:.61rem;letter-spacing:.14em;line-height:1.5}
+.summary .eyebrow,.summary span{font-size:.62rem;letter-spacing:.2em}
+.summary strong{font-size:clamp(1.45rem,2.1vw,2rem);line-height:1.15}
+.submit{font-size:.66rem;letter-spacing:.2em}
+.submit-row p{font-size:.76rem;line-height:1.85}
+.footer{font-size:.62rem;line-height:1.8}
+.ax-bespoke-reveal{opacity:0;transform:translate3d(0,30px,0);filter:blur(5px);will-change:opacity,transform,filter}
+.ax-bespoke-reveal.ax-bespoke-in{animation:axBespokeRise 1.15s var(--bespoke-ease) var(--ax-bespoke-delay,0ms) both}
+@keyframes axBespokeRise{0%{opacity:0;transform:translate3d(0,30px,0);filter:blur(5px)}70%{opacity:1;transform:translate3d(0,-2px,0);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+.hero .hero-copy{animation:axBespokeHeroIn 1.45s var(--bespoke-ease) .25s both}
+@keyframes axBespokeHeroIn{from{opacity:0;transform:translate3d(0,38px,0);filter:blur(8px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@media(max-width:700px){:root{--bespoke-display:clamp(4rem,17vw,6.3rem);--bespoke-heading:clamp(2.45rem,10vw,3.65rem);--bespoke-section:clamp(1.5rem,6vw,1.9rem)}body .hero h1{line-height:.88!important;letter-spacing:-.045em!important;max-width:7ch}.hero p{font-size:.98rem!important;max-width:34ch}.intro{padding-top:5.2rem;padding-bottom:3.5rem}.intro h2,.form-head h2{line-height:.96!important}.section h3{line-height:1.08!important}}
+@media(prefers-reduced-motion:reduce){.ax-bespoke-reveal{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.hero .hero-copy{animation:none!important}}
+</style>
+<script id="aurix-bespoke-type-finish-script">
+(()=>{const init=()=>{const targets=[...document.querySelectorAll('.intro h2,.form-head h2,.section h3,.summary,.submit-row,.hero .scroll-note')].filter(el=>!el.closest('[aria-hidden="true"],[hidden]'));const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('ax-bespoke-in'));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ax-bespoke-in');io.unobserve(entry.target)}}),{threshold:.16,rootMargin:'0px 0px -5% 0px'});targets.forEach((el,i)=>{el.classList.add('ax-bespoke-reveal');el.style.setProperty('--ax-bespoke-delay',(i%3)*105+'ms');io.observe(el)})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+</script>
+
 </body>
 </html>
