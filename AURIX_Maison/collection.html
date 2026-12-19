@@ -272,140 +272,75 @@ html{scroll-behavior:smooth}
 </section>
 <footer class="footer"><span>© AURIX · MMXXVI</span><span>Each piece has a story to tell.</span><a href="index.html">Return to the house ↑</a></footer>
 <script>
-(()=> {
- const root=document.documentElement,bar=document.querySelector('.scroll-progress'),nav=document.querySelector('.topbar');
- const scenes=[...document.querySelectorAll('.scene')],chapters=[...document.querySelectorAll('.chapter')];
- const caption=document.getElementById('stage-caption'),index=document.getElementById('stage-index');
- const copy=[
-  {eyebrow:'01 · THE EVERYDAY ICON',title:'Essential',description:'Pure form. Effortless comfort. A considered companion for the everyday, with nothing unnecessary and nothing overlooked.'},
-  {eyebrow:'02 · THE DEFINING PIECE',title:'Signature',description:'Distinctive finishes, elevated materials and unmistakable details. Designed to be noticed without ever asking for attention.'},
-  {eyebrow:'03 · THE ONE-OF-ONE',title:'Bespoke',description:'Your story, translated into form. A private design commission shaped around your references, your details and your identity.'}
- ];
- let active=-1,queued=false,captionTimer=0;
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const playScene=(n)=>{
-  scenes.forEach((scene,i)=>{
-   const video=scene.querySelector('video');
-   if(!video)return;
-   if(i===n){const promise=video.play();if(promise&&promise.catch)promise.catch(()=>{});}
-   else video.pause();
-  });
- };
- const setScene=(n)=>{
-  if(n===active)return;active=n;window.clearTimeout(captionTimer);
-  scenes.forEach((el,i)=>el.classList.toggle('active',i===n));
-  playScene(n);
-  caption.dataset.scene=String(n);
-  const c=copy[n];caption.classList.remove('active');
-  captionTimer=window.setTimeout(()=>{
-   caption.innerHTML='<span class="kicker">'+c.eyebrow+'</span><h2>'+c.title+'</h2><p>'+c.description+'</p>';
-   index.textContent=String(n+1).padStart(2,'0')+' / 03';
-   requestAnimationFrame(()=>caption.classList.add('active'));
-  },180);
- };
- const update=()=>{
-  const max=document.documentElement.scrollHeight-innerHeight;
-  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
-  nav.classList.toggle('scrolled',scrollY>60);
-  const mid=innerHeight*.52;
-  let best=0,dist=Infinity;
-  chapters.forEach((el,i)=>{
-   const r=el.getBoundingClientRect();
-   const d=Math.abs((r.top+r.height*.5)-mid);
-   if(d<dist){dist=d;best=i}
-   const progress=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);
-   const direction=i===2?1:-1;
-   const zoom=reduceMotion?1.015:1.015+progress*.105;
-   const drift=reduceMotion?0:direction*progress*innerWidth*.018;
-   scenes[i].style.transform='translate3d('+drift.toFixed(1)+'px,0,0) scale('+zoom.toFixed(3)+')';
-  });
-  setScene(best);queued=false;
- };
-
- const revealTargets=document.querySelectorAll('.intro h2,.intro p,.archive h2,.archive p,.archive-list,.closing h2,.closing p,.closing a');
- const archiveRows=[...document.querySelectorAll('.archive-row')];
- if('IntersectionObserver' in window&&!reduceMotion){
-  const rowObserver=new IntersectionObserver((entries,observer)=>{
-   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('row-visible');observer.unobserve(entry.target)}});
-  },{threshold:.35});
-  archiveRows.forEach(row=>rowObserver.observe(row));
- }else archiveRows.forEach(row=>row.classList.add('row-visible'));
- if('IntersectionObserver' in window&&!reduceMotion){
-  const revealObserver=new IntersectionObserver((entries,observer)=>{
-   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal-in');observer.unobserve(entry.target)}});
-  },{threshold:.16,rootMargin:'0px 0px -7% 0px'});
-  revealTargets.forEach(el=>revealObserver.observe(el));
- }else revealTargets.forEach(el=>el.classList.add('reveal-in'));
-
- const onScroll=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
- window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});
- update();
-})();
-</script>
-</body>
-</html <script>
 (()=>{
- const bar=document.querySelector('.scroll-progress'),nav=document.querySelector('.topbar');
- const scenes=[...document.querySelectorAll('.scene')],chapters=[...document.querySelectorAll('.chapter')];
- const caption=document.getElementById('stage-caption'),index=document.getElementById('stage-index');
+ const bar=document.querySelector('.scroll-progress');
+ const nav=document.querySelector('.topbar');
+ const scenes=[...document.querySelectorAll('.scene')];
+ const chapters=[...document.querySelectorAll('.chapter')];
+ const videos=scenes.map(scene=>scene.querySelector('video'));
+ const caption=document.getElementById('stage-caption');
+ const index=document.getElementById('stage-index');
  const copy=[
   {eyebrow:'01 · THE EVERYDAY ICON',title:'Essential',description:'A quieter kind of confidence. Sculpted for comfort, balanced in every proportion and made to move naturally through your day.',note:'FORM, WITHOUT THE NOISE',detail:'Every curve has a purpose. Every surface earns its place.'},
   {eyebrow:'02 · THE DEFINING PIECE',title:'Signature',description:'A personal point of view, expressed through material and detail. Distinctive finishes meet a silhouette that never needs to announce itself.',note:'RECOGNISED BY THE DETAILS',detail:'The finish. The feel. The unmistakable AURIX touch.'},
   {eyebrow:'03 · THE ONE-OF-ONE',title:'Bespoke',description:'An idea becomes an object that belongs to one person alone. Your references, your chosen materials, your signature — brought together by the AURIX atelier.',note:'MADE TO BE YOURS ALONE',detail:'No repeats. No second version. A piece with your story.'}
  ];
- let active=-1,queued=false,captionTimer=0;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const videos=scenes.map(el=>el.querySelector('video'));
- const paintCaption=n=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let active=-1,captionTimer=0,scrollQueued=false;
+ const setActive=n=>{
   if(n===active)return;
-  active=n;clearTimeout(captionTimer);caption.classList.remove('active');
+  active=n;
+  scenes.forEach((scene,i)=>scene.classList.toggle('active',i===n));
+  videos.forEach((video,i)=>{
+   if(!video)return;
+   if(i===n && !document.hidden && !reduce){
+    const p=video.play(); if(p && p.catch)p.catch(()=>{});
+   }else video.pause();
+  });
+  caption.classList.remove('active');
+  clearTimeout(captionTimer);
   captionTimer=setTimeout(()=>{
    const c=copy[n];
    caption.innerHTML='<span class="kicker">'+c.eyebrow+'</span><h2>'+c.title+'</h2><p>'+c.description+'</p><span class="caption-note">'+c.note+'</span><small class="caption-detail">'+c.detail+'</small>';
    index.textContent=String(n+1).padStart(2,'0')+' / 03';
    requestAnimationFrame(()=>caption.classList.add('active'));
-  },reduce?0:260);
+  },reduce?0:120);
  };
- const update=()=>{
-  const max=document.documentElement.scrollHeight-innerHeight;
-  bar.style.transform='scaleX('+(max>0?clamp(scrollY/max,0,1):0)+')';
-  nav.classList.toggle('scrolled',scrollY>60);
-  const centers=chapters.map(el=>{const r=el.getBoundingClientRect();return r.top+r.height*.5});
-  const focus=innerHeight*.52;
-  let nearest=0,nearestDist=Infinity;
-  centers.forEach((center,i)=>{const d=Math.abs(center-focus);if(d<nearestDist){nearest=i;nearestDist=d}});
-  paintCaption(nearest);
-  // Blend neighbouring scenes continuously instead of snapping at a chapter boundary.
-  const span=Math.max(1,innerHeight*.72);
-  const weights=centers.map((center,i)=>{
-   const d=Math.abs(center-focus);
-   return Math.pow(Math.max(0,1-d/span),1.65);
-  });
-  const total=weights.reduce((a,b)=>a+b,0)||1;
-  scenes.forEach((scene,i)=>{
-   const opacity=weights[i]/total;
-   scene.style.opacity=String(opacity);
-   scene.style.filter='blur('+((1-opacity)*5).toFixed(2)+'px) saturate('+(0.78+opacity*.18).toFixed(2)+')';
-   const p=clamp((innerHeight-centers[i]+span)/(innerHeight+span),0,1);
-   const drift=reduce?0:(i===1?-1:1)*(p-.5)*12;
-   const scale=reduce?1.02:1.035+p*.075;
-   scene.style.transform='translate3d('+drift.toFixed(2)+'px,0,0) scale('+scale.toFixed(3)+')';
-   if(videos[i]){
-    if(opacity>.18){if(videos[i].paused){const play=videos[i].play();if(play?.catch)play.catch(()=>{})}}
-    else if(!videos[i].paused)videos[i].pause();
-   }
-  });
-  queued=false;
- };
+ const chapterObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+  if(visible.length)setActive(chapters.indexOf(visible[0].target));
+ },{rootMargin:'-38% 0px -38% 0px',threshold:[0,.1,.25,.5,.75,1]});
+ chapters.forEach(chapter=>chapterObserver.observe(chapter));
  const revealTargets=document.querySelectorAll('.intro h2,.intro p,.archive h2,.archive p,.archive-list,.closing h2,.closing p,.closing a,.chapter-copy');
  if('IntersectionObserver'in window&&!reduce){
-  const observer=new IntersectionObserver((entries,obs)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal-in');obs.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
-  revealTargets.forEach(el=>observer.observe(el));
+  const revealObserver=new IntersectionObserver((entries,observer)=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal-in');observer.unobserve(entry.target)}});
+  },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  revealTargets.forEach(el=>revealObserver.observe(el));
  }else revealTargets.forEach(el=>el.classList.add('reveal-in'));
- const onScroll=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
- addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});update();
+ const rows=[...document.querySelectorAll('.archive-row')];
+ if('IntersectionObserver'in window&&!reduce){
+  const rowObserver=new IntersectionObserver((entries,observer)=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('row-visible');observer.unobserve(entry.target)}});
+  },{threshold:.25});
+  rows.forEach(row=>rowObserver.observe(row));
+ }else rows.forEach(row=>row.classList.add('row-visible'));
+ const updateProgress=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  nav.classList.toggle('scrolled',scrollY>60);
+  scrollQueued=false;
+ };
+ addEventListener('scroll',()=>{
+  if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateProgress)}
+ },{passive:true});
+ addEventListener('resize',updateProgress,{passive:true});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)videos.forEach(video=>video&&video.pause());
+  else if(active>=0&&!reduce){const v=videos[active];if(v){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+ });
+ updateProgress();
+ setActive(0);
 })();
 </script>
 </body>
