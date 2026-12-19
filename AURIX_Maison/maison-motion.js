@@ -6,6 +6,30 @@
   root.classList.add('ax-motion-ready');
   if(reduce){root.classList.add('ax-motion-reduced');return;}
 
+  // Non-film pages: typography travels sideways with scroll and reverses naturally.
+  // Keep the cinematic film/collection pages on their existing motion system.
+  const isNonFilmPage=!!document.querySelector('.form-wrap, .progress');
+  if(isNonFilmPage){
+    const style=document.createElement('style');
+    style.id='aurix-sideways-word-motion';
+    style.textContent=\x60
+      @supports (animation-timeline:view()) {
+        .ax-side-scroll{animation:ax-sideways-word linear both!important;animation-timeline:view(block)!important;animation-range:entry 0% exit 100%!important;transition:none!important;will-change:transform,opacity;}
+        @keyframes ax-sideways-word{
+          0%{opacity:0;transform:translate3d(76px,0,0)}
+          18%{opacity:1;transform:translate3d(0,0,0)}
+          72%{opacity:1;transform:translate3d(0,0,0)}
+          100%{opacity:0;transform:translate3d(-110px,0,0)}
+        }
+        .ax-side-scroll.ax-motion-item,.ax-side-scroll.ax-motion-item.ax-in{opacity:unset!important;filter:none!important;transform:unset!important;clip-path:none!important;}
+      }
+      @media(prefers-reduced-motion:reduce){.ax-side-scroll{animation:none!important;opacity:1!important;transform:none!important}}
+    \x60;
+    document.head.appendChild(style);
+    const words=[...document.querySelectorAll('main h1,main h2,main h3,main p,main .eyebrow,main .stepno,main .stephead p,main .hint')];
+    words.forEach(el=>el.classList.add('ax-side-scroll'));
+  }
+
   const revealSelector=[
     '.hero h1','.hero-copy h1','.collection-hero h1','.intro h1',
     '.scene-copy .chapter','.scene-copy h2','.scene-copy p','.hero-foot',
