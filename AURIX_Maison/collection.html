@@ -1021,4 +1021,90 @@ const fin=$('#finish');(fin||col).after(hs);const wall=$('#wall');wall?wall.afte
 <script id="aurix-editorial-type-motion-script">
 (()=>{const run=()=>{const titles=[...document.querySelectorAll('main h1,main h2,main h3,.hero h1,.grand-copy h1,.collection-hero h1,.maison-hero-copy h1')];if(!titles.length)return;const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){titles.forEach(el=>el.classList.add('aurix-type-in'));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('aurix-type-in');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -7% 0px'});titles.forEach((el,i)=>{el.style.animationDelay=(el.closest('.hero,.grand-copy,.collection-hero,.maison-hero-copy')?'0ms':Math.min(i%3,2)*95+'ms');io.observe(el)})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()})();
 </script>
+
+<style id="aurix-premium-type-system">
+:root{
+  --aurix-display:clamp(2.65rem,7.2vw,7.6rem);
+  --aurix-heading:clamp(1.9rem,4.35vw,4.8rem);
+  --aurix-subheading:clamp(1.12rem,2vw,1.9rem);
+  --aurix-body:clamp(.9rem,1vw,1.05rem);
+  --aurix-ease:cubic-bezier(.16,1,.3,1);
+}
+body{font-size:var(--aurix-body)}
+main h1,.aurix-grand-hero .ht h1{
+  font-size:var(--aurix-display)!important;
+  line-height:.99!important;
+  letter-spacing:clamp(.045em,.12em,.16em)!important;
+  text-indent:clamp(.045em,.12em,.16em)!important;
+  text-wrap:balance;
+}
+main h2,.jc-sec header h2,.jc-col>header h2,.je h2,.jr-tt h2,.js-tx h2{
+  font-size:var(--aurix-heading)!important;
+  line-height:1.04!important;
+  letter-spacing:clamp(.035em,.105em,.15em)!important;
+  text-wrap:balance;
+}
+main h3{font-size:var(--aurix-subheading);line-height:1.12;letter-spacing:.075em}
+main p,.aurix-media-feature p{font-size:var(--aurix-body);line-height:1.82}
+.aurix-grand-hero .hero-kicker,.hero-kicker{
+  font-size:clamp(.58rem,.72vw,.76rem)!important;
+  letter-spacing:clamp(.16em,.31em,.4em)!important;
+}
+.aurix-type-motion{
+  opacity:0;
+  transform:translate3d(0,26px,0) scale(.985);
+  filter:blur(7px);
+  clip-path:inset(0 0 13% 0);
+  will-change:opacity,transform,filter,clip-path;
+}
+.aurix-type-motion.aurix-type-in{
+  animation:aurixTitleLift 1.18s var(--aurix-ease) var(--aurix-delay,0ms) both;
+}
+@keyframes aurixTitleLift{
+  0%{opacity:0;transform:translate3d(0,26px,0) scale(.985);filter:blur(7px);clip-path:inset(0 0 13% 0)}
+  72%{opacity:1;transform:translate3d(0,-2px,0) scale(1.006);filter:blur(0);clip-path:inset(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);clip-path:inset(0)}
+}
+.aurix-copy-motion{opacity:0;transform:translate3d(0,16px,0)}
+.aurix-copy-motion.aurix-copy-in{animation:aurixCopyLift .9s var(--aurix-ease) var(--aurix-delay,0ms) both}
+@keyframes aurixCopyLift{to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:700px){
+  :root{--aurix-display:clamp(2.35rem,11vw,4.8rem);--aurix-heading:clamp(1.8rem,8vw,3.2rem)}
+  main h1,.aurix-grand-hero .ht h1{letter-spacing:.055em!important;text-indent:.055em!important;line-height:1.02!important}
+  main h2,.jc-sec header h2,.jc-col>header h2,.je h2,.jr-tt h2,.js-tx h2{letter-spacing:.055em!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .aurix-type-motion,.aurix-copy-motion{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;animation:none!important;will-change:auto}
+}
+</style>
+<script id="aurix-premium-type-motion">
+(()=> {
+  const init=()=>{
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const titles=[...document.querySelectorAll(
+      'main h1,main h2,main h3,.aurix-grand-hero h1,.aurix-media-feature h2,.je h2,.jr-tt h2,.js-tx h2,.jc-sec header h2,.jc-col>header h2,.jf-name'
+    )].filter(el=>!el.closest('[aria-hidden="true"],.jlb'));
+    const copy=[...document.querySelectorAll(
+      '.hero-kicker,.hero-manifesto,.aurix-media-feature .am-copy p,.jc-col>header p,.jc-sec header p,.je-tx p,.js-tx p'
+    )];
+    if(reduced){titles.forEach(el=>el.classList.add('aurix-type-in'));copy.forEach(el=>el.classList.add('aurix-copy-in'));return}
+    const reveal=(el,i,kind)=>{
+      el.classList.add(kind==='title'?'aurix-type-motion':'aurix-copy-motion');
+      el.style.setProperty('--aurix-delay',(kind==='title'?(i%3)*90:Math.min(i,2)*130)+'ms');
+      observer.observe(el);
+    };
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add(entry.target.classList.contains('aurix-type-motion')?'aurix-type-in':'aurix-copy-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+    titles.forEach((el,i)=>reveal(el,i,'title'));
+    copy.forEach((el,i)=>reveal(el,i,'copy'));
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body></html>
