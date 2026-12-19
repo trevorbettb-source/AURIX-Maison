@@ -1363,7 +1363,7 @@ const fix=h=>{if(h&&h.startsWith('#')){try{if(document.querySelector(h))return h
 const L=document.createElement('div');L.className='jc-l';
 L.innerHTML='<button class="jc-btn keep" id="jcOpen" aria-label="Open menu">Menu</button><a href="'+pre+'#maison">La Maison</a><a href="'+(isIdx?'#collection':'collection.html')+'">Collection</a>';
 const R=document.createElement('div');R.className='jc-r';
-R.innerHTML='<a class="dsc" href="bespoke.html">Bespoke</a><a class="dsc" href="collection.html">Discover</a>';
+R.innerHTML='<a class="dsc" href="bespoke.html">Bespoke</a>';
 const bag=$('.bag');if(bag)R.appendChild(bag);
 nav.insertBefore(L,nav.firstChild);nav.appendChild(R);
 const lbl=['I','II','III','IV','V','VI','VII','VIII','IX'];
