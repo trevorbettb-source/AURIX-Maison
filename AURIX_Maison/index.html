@@ -1804,5 +1804,66 @@ a{ text-underline-offset:5px}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<!-- AURIX final type + motion correction -->
+<style id="aurix-type-motion-correction">
+:root{
+  --ax-serif:"Cormorant Garamond",Georgia,serif;
+  --ax-sans:"Manrope",Arial,sans-serif;
+  --ax-ivory:#f2ece1;
+  --ax-champagne:#cbb48c;
+  --ax-ease:cubic-bezier(.19,1,.22,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ax-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.ht h1,.maison-heading h2,.ac-main h2,.as-head h2,.ap-copy h2,.rx h2,
+.aurix-media-feature h2,.jc-sec header h2,.jc-col>header h2,.je h2,.jr-tt h2,.js-tx h2{
+  font-family:var(--ax-serif)!important;
+  font-weight:400!important;
+  letter-spacing:-.035em!important;
+  text-transform:none!important;
+  font-kerning:normal;
+}
+.aurix-grand-hero .ht h1{
+  font-family:var(--ax-serif)!important;
+  font-size:clamp(4.6rem,10.5vw,10rem)!important;
+  line-height:.84!important;
+  letter-spacing:-.055em!important;
+  max-width:8ch!important;
+}
+main h2,.maison-heading h2,.aurix-story h2,.ap-copy h2,.rx h2{
+  font-size:clamp(3rem,6.8vw,7rem)!important;
+  line-height:.94!important;
+}
+main h3{line-height:1.12!important}
+main p,.hero-manifesto,.maison-lead,.maison-note p,.maison-pillars article p{
+  font-family:var(--ax-sans);
+  line-height:1.85!important;
+  letter-spacing:.005em;
+}
+.hero-kicker,.maison-eyebrow,.maison-topline,.ac-top,.ac-foot,.as-index,.as-eyebrow,.ap-kicker{
+  font-family:var(--ax-sans)!important;
+  letter-spacing:.22em!important;
+}
+.aurix-home-actions .btn,.btn{
+  font-family:var(--ax-sans)!important;
+  font-size:.66rem!important;
+  letter-spacing:.18em!important;
+  min-height:50px;
+}
+.ax-scroll-reveal{
+  transition:opacity 1s var(--ax-ease),transform 1.15s var(--ax-ease),filter .9s ease!important;
+}
+.ax-scroll-reveal.ax-scroll-visible{filter:blur(0);transform:translate3d(0,0,0)}
+@media(max-width:700px){
+  .aurix-grand-hero .ht h1{font-size:clamp(4.1rem,17vw,6.5rem)!important;line-height:.88!important}
+  main h2,.maison-heading h2,.aurix-story h2,.ap-copy h2,.rx h2{font-size:clamp(2.7rem,11vw,4.3rem)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ax-scroll-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
+</style>
+
 </body>
 </html>
