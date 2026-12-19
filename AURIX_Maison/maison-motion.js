@@ -95,6 +95,11 @@
       if(r.bottom<0||r.top>vh) return;
       const p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
       el.style.setProperty('--ax-scroll',p.toFixed(3));
+      if(el.classList.contains('film-panel')){
+        // Continuous film reveal tied to scroll position, not a binary intersection toggle.
+        const reveal=Math.max(0,Math.min(1,(vh*.96-r.top)/(vh*1.22)));
+        el.style.setProperty('--ax-film-reveal',reveal.toFixed(3));
+      }
     });
     queued=false;
   };
