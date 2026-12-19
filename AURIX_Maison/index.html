@@ -736,6 +736,43 @@ footer{background:#080907!important;border-top-color:#cbb58d26!important}
   .film-panel .film-caption{opacity:1!important;transform:none!important;transition:none!important}
 }
 
+
+/* AURIX CINEMA: story gives way to film through a scroll-led curtain reveal. */
+.film-panel{
+  opacity:var(--ax-film-reveal,0)!important;
+  transform:translate3d(0,calc((1 - var(--ax-film-reveal,0))*7vh),0) scale(calc(.965 + var(--ax-film-reveal,0)*.035))!important;
+  clip-path:inset(calc((1 - var(--ax-film-reveal,0))*13%) 0 0 0)!important;
+  transition:none!important;
+  will-change:opacity,transform,clip-path;
+}
+.film-panel.is-active,.film-panel.ax-media-live{
+  opacity:var(--ax-film-reveal,0)!important;
+  transform:translate3d(0,calc((1 - var(--ax-film-reveal,0))*7vh),0) scale(calc(.965 + var(--ax-film-reveal,0)*.035))!important;
+  clip-path:inset(calc((1 - var(--ax-film-reveal,0))*13%) 0 0 0)!important;
+}
+.film-panel video{
+  opacity:0!important;
+  transform:scale(calc(1.075 - var(--ax-film-reveal,0)*.06))!important;
+  transition:opacity 1.25s ease,filter 1.6s ease!important;
+}
+.film-panel.ax-film-ready video{opacity:1!important}
+.film-panel .film-caption{
+  opacity:calc(var(--ax-film-reveal,0)*var(--ax-film-reveal,0))!important;
+  transform:translate3d(0,calc((1 - var(--ax-film-reveal,0))*24px),0)!important;
+  transition:none!important;
+}
+.film-panel:before{
+  opacity:calc(var(--ax-film-reveal,0)*.75)!important;
+  transform:translateX(calc(-110% + var(--ax-film-reveal,0)*220%))!important;
+  transition:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .film-panel,.film-panel.is-active,.film-panel.ax-media-live{opacity:1!important;transform:none!important;clip-path:none!important}
+  .film-panel video{opacity:1!important;transform:none!important}
+  .film-panel .film-caption{opacity:1!important;transform:none!important}
+  .film-panel:before{display:none!important}
+}
+
 </style>
 </head>
 <body>
