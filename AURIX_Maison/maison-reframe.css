@@ -99,3 +99,28 @@ body:has(.progress) .summary{background:#e9e1d3!important;border-color:#c9b58d!i
 }
 @media(max-width:440px){body:has(.progress) .cards,body:has(.progress) .materials{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.film-panel video{transform:none!important}.story,.piece-card,.aurix-tier{transition:none!important}}
+
+
+/* AURIX MOTION SYSTEM — editorial entrances, filmic depth, seamless navigation */
+.ax-motion-item{opacity:0;transform:translate3d(0,34px,0);filter:blur(5px);transition:opacity .95s cubic-bezier(.2,.78,.18,1),transform 1.1s cubic-bezier(.2,.78,.18,1),filter 1s ease;transition-delay:var(--ax-delay,0ms);will-change:opacity,transform,filter}
+.ax-motion-item.ax-in{opacity:1;transform:translate3d(0,0,0);filter:blur(0);will-change:auto}
+.hero h1.ax-motion-item,.hero-copy h1.ax-motion-item,.collection-hero h1.ax-motion-item,.intro h1.ax-motion-item,.scene-copy h2.ax-motion-item,.story h2.ax-motion-item,.type-composition h2.ax-motion-item{transform:translate3d(0,48px,0) scale(.985);clip-path:inset(0 0 12% 0);transition-duration:1.25s}
+.hero h1.ax-motion-item.ax-in,.hero-copy h1.ax-motion-item.ax-in,.collection-hero h1.ax-motion-item.ax-in,.intro h1.ax-motion-item.ax-in,.scene-copy h2.ax-motion-item.ax-in,.story h2.ax-motion-item.ax-in,.type-composition h2.ax-motion-item.ax-in{transform:none;clip-path:inset(0)}
+.scene video,.film-panel video,.bespoke-hero-film video,.collection-hero video{transition:transform 8s cubic-bezier(.2,.78,.18,1),filter 1.8s ease!important;transform:scale(1.075)!important;filter:saturate(.72) contrast(1.06) brightness(.76)!important}
+.scene.ax-media-live video,.film-panel.ax-media-live video,.bespoke-hero-film.ax-media-live video,.collection-hero.ax-media-live video{transform:scale(1.015)!important;filter:saturate(.88) contrast(1.05) brightness(.86)!important}
+.story,.manifesto,.type-interlude,.closing,.collection-hero,.edition-panel{position:relative;isolation:isolate}
+.story:after,.manifesto:after,.type-interlude:after,.closing:after,.edition-panel:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(221,197,155,.055) 48%,transparent 72%);transform:translateX(-110%);transition:transform 1.7s cubic-bezier(.2,.78,.18,1)}
+.story:has(.ax-in):after,.manifesto:has(.ax-in):after,.type-interlude:has(.ax-in):after,.closing:has(.ax-in):after,.edition-panel:has(.ax-in):after{transform:translateX(110%)}
+.piece-card,.aurix-tier,.choice,.ax-choice{transform:perspective(900px) rotateX(var(--ax-tilt-x,0deg)) rotateY(var(--ax-tilt-y,0deg)) translateY(0);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.78,.18,1),box-shadow .55s ease,border-color .4s ease;will-change:transform}
+.piece-card:hover,.aurix-tier:hover,.choice:hover,.ax-choice:hover{box-shadow:0 24px 65px rgba(0,0,0,.2)}
+.piece-image img,.piece-image video,.aurix-tier img,.ax-preview img{transition:transform 1.4s cubic-bezier(.2,.78,.18,1),filter 1s ease}
+.piece-card:hover .piece-image img,.aurix-tier:hover img{transform:scale(1.055)}
+.cta,.btn,.ax-next,.ax-submit{position:relative;overflow:hidden}
+.cta:after,.btn:after,.ax-next:after,.ax-submit:after{content:"";position:absolute;top:-30%;bottom:-30%;left:-45%;width:28%;transform:translateX(-180%) skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);pointer-events:none}
+.cta:hover:after,.btn:hover:after,.ax-next:hover:after,.ax-submit:hover:after{transform:translateX(620%) skewX(-20deg);transition:transform .9s cubic-bezier(.2,.78,.18,1)}
+.ax-page-veil{position:fixed;inset:0;z-index:2147482000;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 48%,#3b3020 0%,#15130f 48%,#080907 100%);clip-path:inset(100% 0 0 0);transition:clip-path .48s cubic-bezier(.77,0,.18,1),opacity .25s ease,visibility .48s}
+.ax-page-veil.ax-leaving{opacity:1;visibility:visible;clip-path:inset(0)}
+body{animation:ax-page-arrive .8s ease both}
+@keyframes ax-page-arrive{from{opacity:.82}to{opacity:1}}
+@media(max-width:760px){.ax-motion-item{transform:translate3d(0,22px,0);filter:blur(3px)}.piece-card,.aurix-tier,.choice,.ax-choice{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.ax-motion-item{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.scene video,.film-panel video,.bespoke-hero-film video,.collection-hero video{transform:none!important;transition:none!important}.story:after,.manifesto:after,.type-interlude:after,.closing:after,.edition-panel:after{display:none}.ax-page-veil{display:none}body{animation:none}}
