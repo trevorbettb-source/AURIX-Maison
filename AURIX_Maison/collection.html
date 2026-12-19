@@ -330,11 +330,18 @@ html{scroll-behavior:smooth}
    requestAnimationFrame(()=>caption.classList.add('active'));
   },reduce?0:120);
  };
- const chapterObserver=new IntersectionObserver(entries=>{
-  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-  if(visible.length)setActive(chapters.indexOf(visible[0].target));
- },{rootMargin:'-38% 0px -38% 0px',threshold:[0,.1,.25,.5,.75,1]});
- chapters.forEach(chapter=>chapterObserver.observe(chapter));
+ // One deterministic chapter selector: whichever chapter crosses the viewport centre owns the film.
+ const findActiveChapter=()=>{
+  const centre=innerHeight*.5;
+  let winner=0,best=Infinity;
+  chapters.forEach((chapter,i)=>{
+   const r=chapter.getBoundingClientRect();
+   const midpoint=r.top+r.height*.5;
+   const distance=Math.abs(midpoint-centre);
+   if(distance<best){best=distance;winner=i}
+  });
+  return winner;
+ };
  const revealTargets=document.querySelectorAll('.intro h2,.intro p,.archive h2,.archive p,.archive-list,.closing h2,.closing p,.closing a,.chapter-copy');
  if('IntersectionObserver'in window&&!reduce){
   const revealObserver=new IntersectionObserver((entries,observer)=>{
@@ -353,6 +360,8 @@ html{scroll-behavior:smooth}
   const max=document.documentElement.scrollHeight-innerHeight;
   bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
   nav.classList.toggle('scrolled',scrollY>60);
+  const next=findActiveChapter();
+  if(next!==active)setActive(next);
   scrubFilm();
   scrollQueued=false;
  };
