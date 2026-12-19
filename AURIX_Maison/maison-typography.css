@@ -39,3 +39,51 @@
  .story h2.ax-type-heading{font-size:clamp(3.4rem,13.5vw,4.8rem)!important}
  .closing h2.ax-type-heading{font-size:clamp(3.8rem,14vw,5.4rem)!important}
 }
+
+/* Scroll-scrubbed cinema reveal. Values are calculated in JS for broad CSS support. */
+.film-panel{
+  --ax-film-reveal:0;
+  --ax-film-y:7vh;
+  --ax-film-scale:.965;
+  --ax-film-clip:13%;
+  --ax-film-video-scale:1.075;
+  --ax-film-caption-opacity:0;
+  --ax-film-caption-y:24px;
+  --ax-film-sheen-opacity:0;
+  --ax-film-sheen-x:-110%;
+  opacity:var(--ax-film-reveal)!important;
+  transform:translate3d(0,var(--ax-film-y),0) scale(var(--ax-film-scale))!important;
+  clip-path:inset(var(--ax-film-clip) 0 0 0)!important;
+  transition:none!important;
+  will-change:opacity,transform,clip-path;
+}
+.film-panel video{
+  transform:scale(var(--ax-film-video-scale))!important;
+  transition:filter .35s linear!important;
+  will-change:transform;
+}
+.film-panel .film-caption{
+  opacity:var(--ax-film-caption-opacity)!important;
+  transform:translate3d(0,var(--ax-film-caption-y),0)!important;
+  transition:none!important;
+}
+.film-panel:before{
+  opacity:var(--ax-film-sheen-opacity)!important;
+  transform:translateX(var(--ax-film-sheen-x))!important;
+  transition:none!important;
+  pointer-events:none;
+}
+@media(max-width:760px){
+  .film-panel{
+    opacity:1!important;
+    transform:none!important;
+    clip-path:none!important;
+  }
+  .film-panel video{transform:scale(1.025)!important}
+  .film-panel .film-caption{opacity:1!important;transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .film-panel,.film-panel video,.film-panel .film-caption{
+    opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important;
+  }
+}
