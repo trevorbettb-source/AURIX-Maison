@@ -93,6 +93,29 @@ a{color:inherit;text-decoration:none}
 .chapter-copy.reveal-in{opacity:1!important;visibility:visible!important;transform:translate3d(0,0,0)!important;transition:opacity 1.25s ease,transform 1.25s cubic-bezier(.2,.7,.2,1),visibility 0s!important}
 .chapter-copy h3,.chapter-copy p,.chapter-copy .chapter-meta,.chapter-copy .chapter-aside{animation:none!important}
 @media(prefers-reduced-motion:reduce){.chapter-copy,.chapter-copy.reveal-in{transition:none!important;transform:none!important}}
+
+/* AURIX chapter typography — deliberate, staggered entrance from the right. */
+@keyframes aurix-type-arrive{
+  from{opacity:0;transform:translate3d(30px,0,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.chapter-copy.reveal-in .chapter-meta,
+.chapter-copy.reveal-in h3,
+.chapter-copy.reveal-in p,
+.chapter-copy.reveal-in .chapter-aside{
+  animation:aurix-type-arrive 1.05s cubic-bezier(.2,.72,.2,1) both!important;
+}
+.chapter-copy.reveal-in .chapter-meta{animation-delay:.12s!important}
+.chapter-copy.reveal-in h3{animation-delay:.28s!important}
+.chapter-copy.reveal-in p{animation-delay:.48s!important}
+.chapter-copy.reveal-in .chapter-aside{animation-delay:.66s!important}
+@media(prefers-reduced-motion:reduce){
+  .chapter-copy.reveal-in .chapter-meta,
+  .chapter-copy.reveal-in h3,
+  .chapter-copy.reveal-in p,
+  .chapter-copy.reveal-in .chapter-aside{animation:none!important}
+}
+
 </style>
 
 <style>
