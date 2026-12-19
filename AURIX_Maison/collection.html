@@ -151,7 +151,8 @@ a{color:inherit}
   {eyebrow:'03 · THE ONE-OF-ONE',title:'Bespoke',description:'Your story, translated into form. A private design commission shaped around your references, your details and your identity.'}
  ];
  let active=-1,queued=false,captionTimer=0;
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));\n const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const setScene=(n)=>{
   if(n===active)return;active=n;window.clearTimeout(captionTimer);
   scenes.forEach((el,i)=>el.classList.toggle('active',i===n));
