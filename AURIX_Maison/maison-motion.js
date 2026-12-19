@@ -70,6 +70,12 @@
   media.forEach(v=>{
     v.removeAttribute('autoplay');
     v.preload='none';
+    v.addEventListener('loadeddata',()=>{
+      v.closest('.film-panel')?.classList.add('ax-film-ready');
+    },{once:true});
+    v.addEventListener('error',()=>{
+      v.closest('.film-panel')?.classList.add('ax-film-error');
+    },{once:true});
     preloadObserver.observe(v);
     playbackObserver.observe(v);
   });
