@@ -42,32 +42,24 @@
 <script>
 (()=>{const loader=document.getElementById('loader');const hide=()=>loader&&loader.classList.add('done');window.addEventListener('load',()=>setTimeout(hide,950),{once:true});setTimeout(hide,3500);
 const cards=[...document.querySelectorAll('.design-card')],theme=document.getElementById('themeInput');cards.forEach(card=>card.addEventListener('click',()=>{cards.forEach(c=>c.setAttribute('aria-pressed',String(c===card)));theme.value=card.dataset.theme;}));
-// Both films are scrubbed by page scroll: the frame follows the section's position.
+// Films play only while the visitor is actively scrolling down.
 const scrollFilms=[...document.querySelectorAll('.hero video,.film-band video')];
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&scrollFilms.length){
- let raf=0;
- const updateFilms=()=>{
-  raf=0;
-  const vh=window.innerHeight||1;
-  scrollFilms.forEach(video=>{
-   const section=video.closest('.hero,.film-band');
-   if(!section||!Number.isFinite(video.duration)||!video.duration)return;
-   const rect=section.getBoundingClientRect();
-   const progress=Math.max(0,Math.min(1,(vh-rect.top)/(vh+rect.height)));
-   const next=progress*video.duration;
-   if(Math.abs(video.currentTime-next)>.045){
-    try{video.currentTime=next;}catch(e){}
-   }
-  });
+if(scrollFilms.length){
+ let lastY=window.scrollY, stopTimer;
+ const pauseFilms=()=>scrollFilms.forEach(video=>video.pause());
+ const onScroll=()=>{
+  const y=window.scrollY, movingDown=y>lastY;
+  lastY=y;
+  clearTimeout(stopTimer);
+  if(movingDown&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   scrollFilms.forEach(video=>{if(video.paused)video.play().catch(()=>{});});
+   stopTimer=setTimeout(pauseFilms,140);
+  }else{
+   pauseFilms();
+  }
  };
- const queueFilmUpdate=()=>{if(!raf)raf=requestAnimationFrame(updateFilms);};
- scrollFilms.forEach(video=>{
-  video.pause();
-  video.addEventListener('loadedmetadata',queueFilmUpdate,{once:true});
- });
- window.addEventListener('scroll',queueFilmUpdate,{passive:true});
- window.addEventListener('resize',queueFilmUpdate,{passive:true});
- queueFilmUpdate();
+ window.addEventListener('scroll',onScroll,{passive:true});
+ pauseFilms();
 }
 const form=document.getElementById('commissionForm'),result=document.getElementById('result'),resultText=document.getElementById('resultText');let brief='';
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const btn=form.querySelector('.send');const data=new FormData(form);brief='AURIX — PRIVATE COMMISSION\n\n'+[...data.entries()].filter(([k])=>k!=='bot-field'&&k!=='form-name').map(([k,v])=>k+': '+v).join('\n');btn.disabled=true;btn.textContent='SENDING YOUR ENQUIRY…';try{const res=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()});if(!res.ok)throw Error('Submission failed');resultText.textContent='Your enquiry has reached the AURIX atelier. We will be in touch personally.';btn.textContent='ENQUIRY SENT';}catch(err){resultText.textContent='Your brief could not be sent just now. Please copy or download it and try again shortly.';btn.disabled=false;btn.textContent='TRY AGAIN ↗';}result.classList.add('visible');result.scrollIntoView({behavior:'smooth',block:'center'});});
