@@ -488,14 +488,25 @@ body main :is(h1,h2,h3).aurix-type-in em{animation:aurix-type-accent 1.2s .18s v
 <div class="links"><a href="index.html#maison">La Maison</a><a href="#pieces">The Pieces</a><a href="#edition">Your Edition</a><a href="index.html#stories">The Stories</a><a href="./bespoke.html">BESPOKE</a></div>
 <div class="right"><a class="btn" href="index.html" style="color:#eee;text-decoration:none;font-size:10px;letter-spacing:.16em">BACK TO AURIX ↗</a></div>
 </nav>
-<main>
-<section class="collection-hero"><span class="eyebrow">AURIX · THE COLLECTION · MMXXVI</span><h1>Objects of<br><em>individuality.</em></h1><p>Two expressions of extraordinary listening. Each designed with intention, finished with precision, and made to become part of your story.</p><div class="collection-actions"><a href="#pieces">Explore the pieces ↓</a><a href="#edition">Create your edition ↗</a></div></section>
-<section class="collection-intro" id="pieces"><div><span class="eyebrow">THE AURIX COLLECTION / 01—02</span><h2>Every piece has<br>a point of view.</h2></div><p>Discover the character behind each design. Explore the details, the feeling, and the philosophy that make each AURIX piece distinct.</p></section>
-<section class="piece-grid">
-<article class="piece-card reveal-piece"><div class="piece-image" style="background-image:var(--p1)"></div><div class="piece-content"><span class="number">01 / THE STATEMENT</span><h3>THE ONE</h3><p>Confident in form. Considered in every line. A defining expression of the AURIX point of view.</p><a href="index.html#collection">Discover THE ONE <span>↗</span></a></div></article>
-<article class="piece-card reveal-piece"><div class="piece-image" style="background-image:var(--p2)"></div><div class="piece-content"><span class="number">02 / THE MOVEMENT</span><h3>THE FLOW</h3><p>Designed around the rhythm of life. A quieter kind of confidence, made to move with you.</p><a href="index.html#collection">Discover THE FLOW <span>↗</span></a></div></article>
+<main class="aurix-collections-main">
+<section class="collection-hero">
+<span class="eyebrow">AURIX · THE COLLECTION · MMXXVI</span>
+<h1>Three expressions.<br><em>One identity.</em></h1>
+<p>Considered forms. Distinctive materials. A personal relationship with sound. Discover the expression that speaks to you.</p>
+<div class="collection-actions"><a href="#the-collections">Explore the collections ↓</a><a href="./bespoke.html">Commission a one-of-one ↗</a></div>
+<span class="aurix-hero-index">01 — 03 / THE HOUSE</span>
 </section>
-<section class="edition-panel reveal-piece" id="edition"><div><span class="eyebrow">MADE PERSONAL · YOUR AURIX</span><h2>Make it unmistakably yours.</h2><p>Choose the details that matter. Add your initials, select your preferred finish, and make your AURIX ownership experience personal. Each edition is presented with its own individual identity.</p></div><a href="./bespoke.html">Explore the TB Bespoke edition ↗</a></section>
+<section class="collection-intro aurix-collection-intro" id="the-collections">
+<div><span class="eyebrow">THE AURIX COLLECTION / 01—03</span><h2>Not simply chosen.<br><em>Recognised.</em></h2></div>
+<p>Three ways into the AURIX world. Each begins with the same obsession: the feeling of something made with intention.</p>
+</section>
+<section class="piece-grid aurix-tier-grid" aria-label="The three AURIX collections">
+<article class="piece-card aurix-tier aurix-essential reveal-piece"><div class="piece-image" aria-hidden="true"></div><div class="aurix-tier-top"><span>01 / THE EVERYDAY ICON</span><span>ESSENTIAL</span></div><div class="piece-content"><span class="number">A QUIETER KIND OF LUXURY</span><h3>Essential</h3><p>Pure form. Effortless comfort. A considered companion for the everyday, with nothing unnecessary and nothing overlooked.</p><a href="index.html#collection">Discover the expression <span>↗</span></a></div></article>
+<article class="piece-card aurix-tier aurix-signature reveal-piece"><div class="piece-image" aria-hidden="true"></div><div class="aurix-tier-top"><span>02 / THE DEFINING PIECE</span><span>SIGNATURE</span></div><div class="piece-content"><span class="number">THE AURIX POINT OF VIEW</span><h3>Signature</h3><p>Distinctive finishes, elevated materials and unmistakable details. Designed to be noticed without ever asking for attention.</p><a href="index.html#collection">Discover the expression <span>↗</span></a></div></article>
+<article class="piece-card aurix-tier aurix-bespoke reveal-piece"><div class="piece-image" aria-hidden="true"></div><div class="aurix-tier-top"><span>03 / THE ONE-OF-ONE</span><span>BESPOKE</span></div><div class="piece-content"><span class="number">MADE ONLY FOR ONE</span><h3>Bespoke</h3><p>Your story, translated into form. A private design commission shaped around your references, your details and your identity.</p><a href="./bespoke.html">Enter the atelier <span>↗</span></a></div></article>
+</section>
+<section class="edition-panel reveal-piece" id="edition"><div><span class="eyebrow">THE BESPOKE ATELIER · BY COMMISSION</span><h2>There will never be another.</h2><p>Begin with an idea, a memory or a feeling. The AURIX atelier will shape it into a singular headphone, finished with the details that make it yours alone.</p></div><a href="./bespoke.html">Begin your commission ↗</a></section>
+<section class="aurix-collection-signoff"><span class="eyebrow">AURIX · MADE OF YOU</span><p>Every piece has a story to tell.<br><em>Make yours unmistakable.</em></p></section>
 </main><footer class="collection-footer"><span>© AURIX · MMXXVI</span><span>Each piece has a story to tell.</span><a href="./bespoke.html" style="color:inherit;text-decoration:none">TB Bespoke ↗</a><a href="index.html" style="color:inherit;text-decoration:none">Return to the house ↑</a></footer>
 <script>
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal-piece').forEach(el=>io.observe(el));
@@ -1267,5 +1278,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+<style id="aurix-three-collections">
+.aurix-collections-main{--tier-champagne:#cdb98f}
+.aurix-collection-intro h2 em,.aurix-collection-signoff em{font-style:normal;color:#cdb98f}
+.aurix-hero-index{position:absolute;right:8vw;bottom:3rem;color:#bdb6a9;font-size:.58rem;letter-spacing:.25em;z-index:2}
+.aurix-tier-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding-top:2rem;padding-bottom:clamp(5rem,10vw,9rem)}
+.aurix-tier{min-height:clamp(520px,58vw,760px);background:#141412}
+.aurix-tier .piece-image{background-size:cover;background-position:center}
+.aurix-essential .piece-image{background-image:linear-gradient(180deg,#17191600 30%,#090a0be8 100%),var(--p2)}
+.aurix-signature .piece-image{background-image:linear-gradient(180deg,#17191600 25%,#090a0be8 100%),var(--p1)}
+.aurix-bespoke .piece-image{background-image:linear-gradient(180deg,#17191600 20%,#090a0bf0 100%),var(--p1);filter:saturate(.68) brightness(.78);background-position:62% center}
+.aurix-tier-top{position:absolute;z-index:2;top:1.35rem;left:1.4rem;right:1.4rem;display:flex;justify-content:space-between;gap:.5rem;color:#e3d8c4;font-size:.52rem;letter-spacing:.17em}
+.aurix-tier-top span:last-child{color:#cdb98f}
+.aurix-tier .piece-content{left:clamp(1.2rem,2.3vw,2.2rem);right:clamp(1.2rem,2.3vw,2.2rem);bottom:clamp(1.5rem,3vw,2.5rem)}
+.aurix-tier .piece-content h3{font-size:clamp(2.3rem,3.5vw,4rem);letter-spacing:-.035em}
+.aurix-tier .piece-content p{font-size:.78rem;max-width:29rem;min-height:5.4em}
+.aurix-tier .piece-content a{font-size:.55rem;letter-spacing:.16em;gap:1rem}
+.aurix-tier:after{background:linear-gradient(0deg,rgba(4,5,6,.97),rgba(4,5,6,.16) 75%)}
+.aurix-tier:hover .piece-image{transform:scale(1.045)}
+.aurix-collection-signoff{padding:clamp(4rem,9vw,8rem) 8vw;text-align:center;border-top:1px solid #ffffff20;background:radial-gradient(ellipse at 50% 0%,#29251e 0%,#0b0b0a 55%)}
+.aurix-collection-signoff p{font:400 clamp(2.1rem,5vw,5rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:1.5rem auto 0}
+.aurix-collections-main .edition-panel{margin-bottom:clamp(4rem,8vw,7rem)}
+@media(max-width:900px){.aurix-tier-grid{grid-template-columns:1fr 1fr}.aurix-tier:last-child{grid-column:1/-1;min-height:580px}}
+@media(max-width:620px){.aurix-tier-grid{grid-template-columns:1fr;padding-inline:6vw;gap:1rem}.aurix-tier:last-child{grid-column:auto}.aurix-tier{min-height:590px}.aurix-tier .piece-content p{min-height:0}.aurix-hero-index{right:7vw;bottom:1.5rem}.aurix-collection-signoff{padding-inline:7vw}}
+@media(prefers-reduced-motion:reduce){.aurix-tier .piece-image{transition:none!important}}
+</style>
+<script id="aurix-three-collections-motion">
+(()=>{const cards=[...document.querySelectorAll('.aurix-tier')];if(!cards.length)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver'in window)){cards.forEach(c=>c.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});cards.forEach(c=>io.observe(c))})();
+</script>
 </body>
 </html>
