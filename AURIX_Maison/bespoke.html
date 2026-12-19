@@ -70,7 +70,9 @@ body.aurix-motion-ready a:hover,body.aurix-motion-ready button:hover{transform:t
 <section class="hero"><div class="hero-copy"><div class="eyebrow">AURIX · ATELIER PRIVÉ · 01 / 01</div><h1>Made<br>of <em>you.</em></h1><p>Some objects are chosen. Others are conceived. Enter the world of AURIX Bespoke, where a personal story becomes a singular creation.</p><div class="scroll-note">BEGIN YOUR COMMISSION</div></div></section>
 <section class="intro"><div><div class="eyebrow">A PERSONAL CREATION</div><h2>There will<br>never be<br>another.</h2></div><div><p>A private commission begins with a conversation. Tell us what inspires you: a memory, a place, a milestone, a feeling. Our atelier will work with you to translate that idea into a piece that could belong to no one else.</p><p>Share as much or as little as you wish. Every detail is a starting point, not a limitation. An AURIX specialist will review your brief and guide the next steps personally.</p></div></section>
 <main class="form-wrap"><div class="form-head"><div><div class="eyebrow">THE PRIVATE BRIEF</div><h2>Your story, in form.</h2></div><div class="step">01 — 04</div></div>
-<form id="commissionForm">
+<form id="commissionForm" name="aurix-private-commission" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="aurix-private-commission">
+<p hidden><label>Leave this field empty: <input name="bot-field"></label></p>
 <section class="section"><div class="section-top"><span class="num">01</span><h3>The individual</h3><span class="section-note">A little about you</span></div><div class="fields">
 <div class="field"><label for="name">Full name *</label><input id="name" name="Full name" placeholder="As you would like it engraved" required></div>
 <div class="field"><label for="email">Email address *</label><input id="email" name="Email" type="email" placeholder="you@example.com" required></div>
@@ -99,7 +101,7 @@ body.aurix-motion-ready a:hover,body.aurix-motion-ready button:hover{transform:t
 <div class="field full"><label for="contact">Preferred way to be contacted</label><select id="contact" name="Preferred contact"><option>Email</option><option>Telephone</option><option>WhatsApp</option></select></div>
 </div></section>
 <div class="summary"><div class="eyebrow">YOUR COMMISSION AT A GLANCE</div><div><span>CREATION</span><strong id="sum-model">THE ONE</strong></div><div><span>INSPIRATION</span><strong id="sum-theme">Legacy & heritage</strong></div><div><span>FINISH</span><strong id="sum-finish">Champagne silver</strong></div><div><span>CHARACTER</span><strong id="sum-character">Understated</strong></div></div>
-<div class="submit-row"><p>Submitting this brief is an expression of interest, not a purchase or confirmed order. Your details are used to prepare a commission brief on this device. Nothing is sent to AURIX automatically; keep a copy and share it with the atelier when an official contact channel is available.</p><button class="submit" type="submit">PREPARE MY COMMISSION ↗</button></div><div class="notice" id="notice" role="status">Your private commission brief is ready. It has not been sent to AURIX. Save or copy it and share it with the atelier when an official contact channel is available.<br><div class="notice-actions"><button type="button" id="copyBrief">COPY COMMISSION BRIEF</button><button type="button" id="downloadBrief">DOWNLOAD .TXT</button><button type="button" id="printBrief">PRINT BRIEF</button></div></div>
+<div class="submit-row"><p>Your enquiry is sent directly to the AURIX atelier. Submitting is an expression of interest, not a purchase or confirmed order. Our team will review your brief and contact you about the next steps.</p><button class="submit" type="submit">PREPARE MY COMMISSION ↗</button></div><div class="notice" id="notice" role="status"><span id="noticeMessage">Your private commission brief is ready.</span><br><div class="notice-actions"><button type="button" id="copyBrief">COPY COMMISSION BRIEF</button><button type="button" id="downloadBrief">DOWNLOAD .TXT</button><button type="button" id="printBrief">PRINT BRIEF</button></div></div>
 </form></main>
 <footer class="footer"><span>© AURIX · THE ART OF THE INDIVIDUAL</span><a href="index.html">RETURN TO AURIX ↗</a><span>ATELIER PRIVÉ</span></footer>
 <script>
@@ -116,14 +118,33 @@ function updateSummary(){
 form.addEventListener('input',updateSummary);
 form.addEventListener('change',updateSummary);
 updateSummary();
-form.addEventListener('submit',e=>{
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!form.reportValidity())return;
+  const submitButton=form.querySelector('button[type="submit"]');
+  const noticeMessage=document.getElementById('noticeMessage');
   const data=new FormData(form);
-  const lines=Array.from(data.entries()).map(([key,value])=>key+': '+String(value).trim());
-  brief='AURIX — PRIVATE COMMISSION ENQUIRY\n'+'='.repeat(38)+'\n\n'+lines.join('\n')+'\n\nThis is an expression of interest, not a purchase or confirmed order.\nPrepared locally by the AURIX Bespoke Atelier. This brief has not been transmitted.';
+  const lines=Array.from(data.entries()).filter(([key])=>key!=='bot-field'&&key!=='form-name').map(([key,value])=>key+': '+String(value).trim());
+  brief='AURIX — PRIVATE COMMISSION ENQUIRY\\n'+'='.repeat(38)+'\\n\\n'+lines.join('\\n')+'\\n\\nThis is an expression of interest, not a purchase or confirmed order.';
+  submitButton.disabled=true;
+  submitButton.textContent='SENDING YOUR ENQUIRY…';
+  try{
+    const response=await fetch(form.getAttribute('action')||window.location.pathname,{
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams(data).toString()
+    });
+    if(!response.ok)throw new Error('Submission failed');
+    noticeMessage.textContent='Your enquiry has been sent to the AURIX atelier. Thank you — our team will review your brief and be in touch.';
+    submitButton.textContent='ENQUIRY SENT';
+    document.getElementById('copyBrief').textContent='COPY A BACKUP';
+  }catch(err){
+    noticeMessage.textContent='We could not send your enquiry just now. Your brief is ready below — please copy or download it and try again later.';
+    submitButton.disabled=false;
+    submitButton.textContent='TRY SENDING AGAIN ↗';
+    document.getElementById('copyBrief').textContent='COPY COMMISSION BRIEF';
+  }
   notice.classList.add('show');
-  document.getElementById('copyBrief').textContent='COPY COMMISSION BRIEF';
   notice.scrollIntoView({behavior:'smooth',block:'center'});
 });
 async function copyBrief(){
