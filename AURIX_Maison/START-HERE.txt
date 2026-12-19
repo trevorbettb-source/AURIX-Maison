@@ -1,0 +1,6 @@
+AURIX — LA MAISON (v15)
+
+Open index.html in a browser. Keep index.html, collection.html, bespoke.html AND the media folder together.
+New in v15: video sections (scroll-scrubbed 'Set down by hand' film with the AURIX signature, white studio band with the signature behind a turning headphone, ear-cup cushion video in the engraving studio).
+Stock footage: check each source's licence/attribution terms (e.g. Vecteezy free licence requires attribution).
+Fonts load from Google Fonts (internet needed for the intended typography).
