@@ -12,7 +12,7 @@
   if(isNonFilmPage){
     const style=document.createElement('style');
     style.id='aurix-sideways-word-motion';
-    style.textContent=\x60
+    style.textContent=`
       @supports (animation-timeline:view()) {
         .ax-side-scroll{animation:ax-sideways-word linear both!important;animation-timeline:view(block)!important;animation-range:entry 0% exit 100%!important;transition:none!important;will-change:transform,opacity;}
         @keyframes ax-sideways-word{
@@ -24,7 +24,7 @@
         .ax-side-scroll.ax-motion-item,.ax-side-scroll.ax-motion-item.ax-in{opacity:unset!important;filter:none!important;transform:unset!important;clip-path:none!important;}
       }
       @media(prefers-reduced-motion:reduce){.ax-side-scroll{animation:none!important;opacity:1!important;transform:none!important}}
-    \x60;
+    `;
     document.head.appendChild(style);
     const words=[...document.querySelectorAll('main h1,main h2,main h3,main p,main .eyebrow,main .stepno,main .stephead p,main .hint')];
     words.forEach(el=>el.classList.add('ax-side-scroll'));
