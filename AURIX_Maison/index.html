@@ -178,6 +178,10 @@ header::before,header::after{content:none!important;display:none!important}
 </head>
 <body>
 <style id="aurix-manifesto">
+/* Restore native document scrolling on the Maison page */
+html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;position:static!important}
+#aurix-opening.entered{display:none!important;pointer-events:none!important}
+#preloader.done{display:none!important;pointer-events:none!important}
 /* AURIX — continuous editorial opening */
 #aurix-opening{position:fixed;inset:0;z-index:3000;background:#17140f;color:#eee8dd;overflow:hidden;opacity:1;visibility:visible;transition:opacity 1.15s ease,visibility 1.15s}
 #aurix-opening.entered{opacity:0;visibility:hidden;pointer-events:none}
