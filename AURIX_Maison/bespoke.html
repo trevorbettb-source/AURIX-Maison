@@ -215,41 +215,67 @@
 .packaging-reveal p{position:relative;max-width:520px;font-size:11px;line-height:1.95;color:#d2c8b8;margin:0 0 12px}
 .packaging-reveal .packaging-signoff{display:block;position:relative;margin-top:25px;padding-top:17px;border-top:1px solid rgba(211,190,157,.3);font:italic 18px/1.4 var(--serif);color:#d7c19d}
 </style><style id="aurix-windmill-transitions">
-.aurix-page-windmill{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:0;overflow:hidden;transform:translateZ(0)}
-.aurix-page-windmill::before{content:"";position:absolute;inset:-12%;background:conic-gradient(from 0deg at 50% 50%,#2b241c 0deg 88deg,#e9e1d3 90deg 178deg,#b79a70 180deg 268deg,#403326 270deg 358deg);transform:rotate(0deg) scale(1.12);box-shadow:0 0 90px #17130f30}
-.aurix-page-windmill::after{content:"";position:absolute;width:clamp(54px,8vw,104px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #f4ecdfaa;border-radius:50%;box-shadow:0 0 0 10px #f4ecdf12,0 0 55px #17130f30}
-.aurix-page-windmill.is-out{opacity:1}
-.aurix-page-windmill.is-out::before{animation:aurix-windmill-close .72s cubic-bezier(.7,0,.2,1) both}
-.aurix-page-windmill.is-in{opacity:1;animation:aurix-windmill-fade .92s cubic-bezier(.2,.7,.2,1) .08s both}
-.aurix-page-windmill.is-in::before{transform:rotate(90deg) scale(1.12);animation:aurix-windmill-open .92s cubic-bezier(.2,.7,.2,1) .08s both}
-@keyframes aurix-windmill-close{0%{transform:rotate(-35deg) scale(.72)}55%{transform:rotate(28deg) scale(1.03)}100%{transform:rotate(90deg) scale(1.18)}}
-@keyframes aurix-windmill-open{0%{transform:rotate(-90deg) scale(1.18)}100%{transform:rotate(0deg) scale(.72)}}
-@keyframes aurix-windmill-fade{0%{opacity:1}76%{opacity:1}100%{opacity:0}}
-
-.aurix-page-film{position:fixed;inset:0;z-index:2147483001;pointer-events:none;overflow:hidden;background:transparent;isolation:isolate}
-.aurix-page-film::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#17130f 0%,#282016 48%,#100e0b 100%);clip-path:inset(0 0 100% 0);will-change:clip-path}
-.aurix-page-film::after{content:"";position:absolute;top:-15%;bottom:-15%;left:-30%;width:clamp(90px,18vw,240px);background:linear-gradient(90deg,transparent,#d8b98b22 25%,#f0d7adbb 50%,#d8b98b22 75%,transparent);filter:blur(9px);opacity:0;transform:skewX(-12deg);will-change:transform,opacity}
-.aurix-page-film .film-rail{position:absolute;left:0;width:100%;height:17px;z-index:2;background:repeating-linear-gradient(90deg,transparent 0 12px,#c9b18d 12px 22px,transparent 22px 35px);opacity:0;transform:scaleX(.82);transition:none}
-.aurix-page-film .film-rail-top{top:0;border-bottom:1px solid #c9b18d55}
-.aurix-page-film .film-rail-bottom{bottom:0;border-top:1px solid #c9b18d55}
-.aurix-page-film .film-timecode{position:absolute;z-index:3;left:clamp(22px,5vw,72px);bottom:clamp(24px,5vh,55px);font:9px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9c5a5;opacity:0}
-.aurix-page-film.is-out::before{animation:aurix-film-cover .76s cubic-bezier(.76,0,.2,1) both}
-.aurix-page-film.is-out::after{opacity:1;animation:aurix-film-light .76s cubic-bezier(.2,.7,.2,1) both}
-.aurix-page-film.is-out .film-rail{opacity:.7;transform:scaleX(1);transition:opacity .2s ease .28s,transform .5s cubic-bezier(.2,.7,.2,1) .18s}
-.aurix-page-film.is-out .film-timecode{animation:aurix-film-caption .76s ease both}
-.aurix-page-film.is-in::before{clip-path:inset(0);animation:aurix-film-open .98s cubic-bezier(.2,.7,.2,1) both}
-.aurix-page-film.is-in::after{opacity:1;animation:aurix-film-light .98s cubic-bezier(.2,.7,.2,1) reverse both}
-.aurix-page-film.is-in .film-rail{opacity:.65;transform:scaleX(1);animation:aurix-film-rails-out .98s ease both}
-.aurix-page-film.is-in .film-timecode{animation:aurix-film-caption-out .98s ease both}
-@keyframes aurix-film-cover{0%{clip-path:inset(0 0 100% 0)}58%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0)}}
-@keyframes aurix-film-open{0%{clip-path:inset(0)}100%{clip-path:inset(0 0 100% 0)}}
-@keyframes aurix-film-light{0%{transform:translateX(0) skewX(-12deg);opacity:0}25%{opacity:.95}100%{transform:translateX(150vw) skewX(-12deg);opacity:0}}
-@keyframes aurix-film-caption{0%,35%{opacity:0;transform:translateY(8px)}70%,100%{opacity:.85;transform:translateY(0)}}
-@keyframes aurix-film-caption-out{0%,45%{opacity:.85}100%{opacity:0;transform:translateY(-5px)}}
-@keyframes aurix-film-rails-out{0%,35%{opacity:.65}100%{opacity:0;transform:scaleX(.9)}}
-@media(prefers-reduced-motion:reduce){.aurix-page-film,.aurix-page-film::before,.aurix-page-film::after{display:none!important;animation:none!important}}
-
-@media(prefers-reduced-motion:reduce){.aurix-page-windmill,.aurix-page-windmill::before{animation:none!important;display:none!important}}
+.aurix-transition{position:fixed;inset:0;z-index:2147483005;pointer-events:none;overflow:hidden;isolation:isolate;opacity:1}
+.aurix-transition__field{position:absolute;inset:0;background:#17130f;opacity:0}
+.aurix-transition__wing{position:absolute;inset:0;background:linear-gradient(115deg,#17130f,#302519 52%,#17130f);will-change:transform,clip-path}
+.aurix-transition__wing--left{transform:translateX(-102%)}
+.aurix-transition__wing--right{transform:translateX(102%)}
+.aurix-transition__flap{position:absolute;inset:0;background:linear-gradient(145deg,#e9dfcf,#b99b72 70%,#8e7250);clip-path:polygon(0 0,100% 0,50% 54%);transform-origin:top center;transform:rotateX(-92deg);backface-visibility:hidden}
+.aurix-transition__fold{position:absolute;inset:0;background:linear-gradient(155deg,#cbb18c,#f0e8db 48%,#8e7250);clip-path:polygon(0 100%,50% 45%,100% 100%);opacity:0}
+.aurix-transition__ring{position:absolute;left:50%;top:50%;width:min(58vw,62vh);aspect-ratio:1;border:1px solid #d8bd91; border-radius:50%;transform:translate(-50%,-50%) scale(.12);opacity:0;box-shadow:0 0 0 18px #d8bd9110,0 0 0 42px #d8bd9108}
+.aurix-transition__ring:nth-child(2){width:min(78vw,82vh);border-color:#f0dfc1aa}
+.aurix-transition__ring:nth-child(3){width:min(104vw,108vh);border-color:#d8bd9144}
+.aurix-transition__beam{position:absolute;top:-15%;bottom:-15%;left:-45%;width:34vw;min-width:150px;background:linear-gradient(90deg,transparent,#d8bd9120 25%,#f4e6cecc 50%,#d8bd9120 75%,transparent);filter:blur(8px);transform:skewX(-14deg) translateX(0);opacity:0}
+.aurix-transition__caption{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:10px/1.4 Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#e8d6b8;white-space:nowrap;opacity:0}
+.aurix-transition--collection .aurix-transition__wing{background:linear-gradient(90deg,#17130f,#2b2118 50%,#17130f)}
+.aurix-transition--bespoke .aurix-transition__field{background:radial-gradient(ellipse at 50% 55%,#493522 0%,#241a12 58%,#120f0b 100%);opacity:1}
+.aurix-transition--sound .aurix-transition__field{background:radial-gradient(circle at center,#493b2c 0%,#211a13 48%,#100e0b 100%)}
+.aurix-transition--maison .aurix-transition__field{background:linear-gradient(110deg,#120f0c,#332719 50%,#120f0c)}
+.aurix-transition.is-out.aurix-transition--collection .aurix-transition__wing--left{animation:aurix-gallery-in .78s cubic-bezier(.72,0,.18,1) both}
+.aurix-transition.is-out.aurix-transition--collection .aurix-transition__wing--right{animation:aurix-gallery-in-r .78s cubic-bezier(.72,0,.18,1) both}
+.aurix-transition.is-in.aurix-transition--collection .aurix-transition__wing--left{animation:aurix-gallery-out .92s cubic-bezier(.2,.72,.18,1) both}
+.aurix-transition.is-in.aurix-transition--collection .aurix-transition__wing--right{animation:aurix-gallery-out-r .92s cubic-bezier(.2,.72,.18,1) both}
+.aurix-transition.is-out.aurix-transition--bespoke .aurix-transition__field{animation:aurix-envelope-field .82s ease both}
+.aurix-transition.is-out.aurix-transition--bespoke .aurix-transition__flap{animation:aurix-envelope-close .82s cubic-bezier(.65,0,.2,1) both}
+.aurix-transition.is-out.aurix-transition--bespoke .aurix-transition__fold{animation:aurix-envelope-fold .82s ease .08s both}
+.aurix-transition.is-in.aurix-transition--bespoke .aurix-transition__field{opacity:1;animation:aurix-envelope-field-out .96s ease both}
+.aurix-transition.is-in.aurix-transition--bespoke .aurix-transition__flap{transform:rotateX(0);animation:aurix-envelope-open .96s cubic-bezier(.2,.72,.18,1) both}
+.aurix-transition.is-in.aurix-transition--bespoke .aurix-transition__fold{animation:aurix-envelope-fold-out .96s ease both}
+.aurix-transition.is-out.aurix-transition--sound .aurix-transition__field{animation:aurix-sound-field .8s ease both}
+.aurix-transition.is-out.aurix-transition--sound .aurix-transition__ring{animation:aurix-sound-expand .8s cubic-bezier(.12,.68,.18,1) both}
+.aurix-transition.is-out.aurix-transition--sound .aurix-transition__ring:nth-child(2){animation-delay:.06s}
+.aurix-transition.is-out.aurix-transition--sound .aurix-transition__ring:nth-child(3){animation-delay:.12s}
+.aurix-transition.is-in.aurix-transition--sound .aurix-transition__field{opacity:1;animation:aurix-sound-field-out .95s ease both}
+.aurix-transition.is-in.aurix-transition--sound .aurix-transition__ring{opacity:.9;transform:translate(-50%,-50%) scale(1.6);animation:aurix-sound-contract .95s cubic-bezier(.2,.72,.18,1) both}
+.aurix-transition.is-in.aurix-transition--sound .aurix-transition__ring:nth-child(2){animation-delay:.06s}
+.aurix-transition.is-in.aurix-transition--sound .aurix-transition__ring:nth-child(3){animation-delay:.12s}
+.aurix-transition.is-out.aurix-transition--maison .aurix-transition__field{animation:aurix-maison-field .82s ease both}
+.aurix-transition.is-out.aurix-transition--maison .aurix-transition__beam{animation:aurix-maison-beam .82s cubic-bezier(.2,.7,.2,1) both}
+.aurix-transition.is-in.aurix-transition--maison .aurix-transition__field{opacity:1;animation:aurix-maison-field-out 1s ease both}
+.aurix-transition.is-in.aurix-transition--maison .aurix-transition__beam{opacity:.9;animation:aurix-maison-beam-in 1s cubic-bezier(.2,.7,.2,1) both}
+.aurix-transition.is-out .aurix-transition__caption{animation:aurix-transition-caption .8s ease both}
+.aurix-transition.is-in .aurix-transition__caption{animation:aurix-transition-caption-out .9s ease both}
+@keyframes aurix-gallery-in{to{transform:translateX(0)}}
+@keyframes aurix-gallery-in-r{to{transform:translateX(0)}}
+@keyframes aurix-gallery-out{to{transform:translateX(-102%)}}
+@keyframes aurix-gallery-out-r{to{transform:translateX(102%)}}
+@keyframes aurix-envelope-field{0%{opacity:0}35%,100%{opacity:1}}
+@keyframes aurix-envelope-close{0%{transform:rotateX(-92deg)}55%{transform:rotateX(12deg)}100%{transform:rotateX(0)}}
+@keyframes aurix-envelope-open{0%{transform:rotateX(0)}100%{transform:rotateX(-92deg)}}
+@keyframes aurix-envelope-fold{0%,25%{opacity:0}100%{opacity:.85}}
+@keyframes aurix-envelope-fold-out{0%{opacity:.85}100%{opacity:0}}
+@keyframes aurix-envelope-field-out{0%{opacity:1}100%{opacity:0}}
+@keyframes aurix-sound-field{0%{opacity:0}45%,100%{opacity:1}}
+@keyframes aurix-sound-expand{0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}45%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
+@keyframes aurix-sound-contract{0%{opacity:.9;transform:translate(-50%,-50%) scale(1.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(.12)}}
+@keyframes aurix-sound-field-out{0%{opacity:1}100%{opacity:0}}
+@keyframes aurix-maison-field{0%{opacity:0;clip-path:inset(0 0 100% 0)}55%{opacity:1;clip-path:inset(0)}100%{opacity:1;clip-path:inset(0)}}
+@keyframes aurix-maison-field-out{0%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(0 0 100% 0)}}
+@keyframes aurix-maison-beam{0%{opacity:0;transform:skewX(-14deg) translateX(0)}28%{opacity:1}100%{opacity:0;transform:skewX(-14deg) translateX(180vw)}}
+@keyframes aurix-maison-beam-in{0%{opacity:0;transform:skewX(-14deg) translateX(-150vw)}35%{opacity:1}100%{opacity:0;transform:skewX(-14deg) translateX(180vw)}}
+@keyframes aurix-transition-caption{0%,30%{opacity:0;transform:translate(-50%,-42%)}65%,100%{opacity:.86;transform:translate(-50%,-50%)}}
+@keyframes aurix-transition-caption-out{0%,35%{opacity:.86}100%{opacity:0;transform:translate(-50%,-58%)}}
+@media(prefers-reduced-motion:reduce){.aurix-transition{display:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -642,28 +668,28 @@ const downloadButton=document.getElementById('downloadBrief');if(downloadButton)
 </script><script id="aurix-page-navigation">
 (()=> {
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const filmPages=['index.html','collection.html','bespoke.html','atelier.html'];
- const isFilmPage=path=>{const name=(path||'').split('/').pop().toLowerCase();return !name||filmPages.includes(name)};
- const filmKey='aurix-page-transition';
- const make=(type)=>{
-  const cls=type==='film'?'aurix-page-film':'aurix-page-windmill';
-  let el=document.querySelector('.'+cls);
-  if(!el){el=document.createElement('div');el.className=cls;el.setAttribute('aria-hidden','true');
-   if(type==='film')el.innerHTML='<div class="film-rail film-rail-top"></div><div class="film-rail film-rail-bottom"></div><div class="film-timecode">AURIX &nbsp; / &nbsp; A study in sound</div>';
-   document.body.appendChild(el);
-  }return el;
+ const key='aurix-transition-destination';
+ const pageFor=path=>{const name=(path||'').split('/').pop().toLowerCase();if(name==='collection.html')return 'collection';if(name==='bespoke.html')return 'bespoke';if(name==='atelier.html')return 'sound';return 'maison'};
+ const labels={maison:'AURIX  /  MAISON',collection:'AURIX  /  THE COLLECTION',sound:'AURIX  /  SOUND ROOM',bespoke:'AURIX  /  BESPOKE'};
+ const build=page=>{
+  const el=document.createElement('div');el.className='aurix-transition aurix-transition--'+page;el.setAttribute('aria-hidden','true');
+  let visual='';
+  if(page==='collection')visual='<span class="aurix-transition__wing aurix-transition__wing--left"></span><span class="aurix-transition__wing aurix-transition__wing--right"></span>';
+  else if(page==='bespoke')visual='<span class="aurix-transition__field"></span><span class="aurix-transition__flap"></span><span class="aurix-transition__fold"></span>';
+  else if(page==='sound')visual='<span class="aurix-transition__field"></span><span class="aurix-transition__ring"></span><span class="aurix-transition__ring"></span><span class="aurix-transition__ring"></span>';
+  else visual='<span class="aurix-transition__field"></span><span class="aurix-transition__beam"></span>';
+  el.innerHTML=visual+'<span class="aurix-transition__caption">'+labels[page]+'</span>';document.body.appendChild(el);return el;
  };
- const incoming=sessionStorage.getItem(filmKey);
- if(!reduce&&incoming){sessionStorage.removeItem(filmKey);const el=make(incoming);el.classList.add('is-in');window.setTimeout(()=>el.remove(),incoming==='film'?1120:1150)}
+ const incoming=sessionStorage.getItem(key);
+ if(!reduce&&incoming){sessionStorage.removeItem(key);const el=build(incoming);el.classList.add('is-in');window.setTimeout(()=>el.remove(),1050)}
  document.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('a[href]');
   if(!a||reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
-  const u=new URL(a.href,location.href);
+  let u;try{u=new URL(a.href,location.href)}catch(_){return}
   if(u.origin!==location.origin||!u.pathname.toLowerCase().endsWith('.html')||(u.pathname===location.pathname&&u.hash)||u.href===location.href)return;
-  const type=(isFilmPage(location.pathname)||isFilmPage(u.pathname))?'film':'windmill';
-  e.preventDefault();sessionStorage.setItem(filmKey,type);
-  const el=make(type);el.classList.add('is-out');
-  window.setTimeout(()=>{location.href=u.href},type==='film'?760:680);
+  const destination=pageFor(u.pathname);e.preventDefault();sessionStorage.setItem(key,destination);
+  const el=build(destination);el.classList.add('is-out');
+  window.setTimeout(()=>{location.href=u.href},destination==='collection'?790:destination==='bespoke'?830:destination==='sound'?800:820);
  },true);
 })();
 </script>
