@@ -190,17 +190,28 @@ header::before,header::after{content:none!important;display:none!important}
 .manifesto-question{font:400 clamp(3.3rem,8.7vw,9rem)/.94 var(--serif);letter-spacing:-.045em;max-width:12ch;margin:0 auto;color:#eee5d6;opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(34px);}
 .manifesto-question em{color:#c9ad80;display:inline-block;}
 .manifesto-screen .manifesto-index{margin-top:42px;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:#a99a83;opacity:0;transform:translateY(12px);}
+/* Every chapter has a different entrance language. */
 .manifesto-screen.is-active .manifesto-kicker{animation:manifesto-kicker-in .8s cubic-bezier(.2,.75,.2,1) .12s forwards}
-.manifesto-screen.is-active .manifesto-question{animation:manifesto-type-reveal 1.25s cubic-bezier(.16,1,.3,1) .28s forwards}
-.manifesto-screen.is-active .manifesto-question em{animation:manifesto-accent-in 1.1s cubic-bezier(.16,1,.3,1) .72s both}
 .manifesto-screen.is-active .manifesto-index{animation:manifesto-kicker-in .75s cubic-bezier(.2,.75,.2,1) .82s forwards}
+.manifesto-screen:nth-of-type(1).is-active .manifesto-question{animation:manifesto-first-arrive 1.45s cubic-bezier(.16,1,.3,1) .22s both}
+.manifesto-screen:nth-of-type(2) .manifesto-question{clip-path:inset(0 100% 0 0);transform:translateX(-3vw);opacity:0}
+.manifesto-screen:nth-of-type(2).is-active .manifesto-question{animation:manifesto-curtain-arrive 1.25s cubic-bezier(.77,0,.18,1) .2s both}
+.manifesto-screen:nth-of-type(3) .manifesto-question{clip-path:circle(0% at 50% 50%);transform:scale(.88);opacity:0}
+.manifesto-screen:nth-of-type(3).is-active .manifesto-question{animation:manifesto-orbit-arrive 1.5s cubic-bezier(.16,1,.3,1) .18s both}
+.manifesto-screen.is-active .manifesto-question em{animation:manifesto-accent-in 1.1s cubic-bezier(.16,1,.3,1) .72s both}
 @keyframes manifesto-kicker-in{to{opacity:1;transform:translateY(0)}}
-@keyframes manifesto-type-reveal{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(34px)}65%{opacity:1}100%{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+@keyframes manifesto-first-arrive{0%{opacity:0;filter:blur(16px);letter-spacing:.08em;transform:translateY(42px) scale(.97)}65%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);letter-spacing:-.045em;transform:translateY(0) scale(1)}}
+@keyframes manifesto-curtain-arrive{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-3vw)}70%{opacity:1}100%{opacity:1;clip-path:inset(0);transform:translateX(0)}}
+@keyframes manifesto-orbit-arrive{0%{opacity:0;clip-path:circle(0% at 50% 50%);transform:scale(.88);filter:blur(10px)}70%{opacity:1;filter:blur(0)}100%{opacity:1;clip-path:circle(75% at 50% 50%);transform:scale(1);filter:blur(0)}}
 @keyframes manifesto-accent-in{0%{transform:translateY(12px);filter:brightness(1.8)}100%{transform:translateY(0);filter:brightness(1)}}
 .manifesto-final .manifesto-content{width:min(100%,1000px)}
+.manifesto-final:before{inset:0;border:0;border-top:1px solid #c4a77a25;border-bottom:1px solid #c4a77a25;transform:scaleX(0);transform-origin:center}
+.manifesto-final.is-active:before{animation:manifesto-frame-open 1.2s cubic-bezier(.16,1,.3,1) .1s forwards}
+@keyframes manifesto-frame-open{to{transform:scaleX(1)}}
 .manifesto-wordmark{font:400 clamp(5.5rem,16vw,15rem)/.78 var(--serif);letter-spacing:-.075em;margin:0;color:#e8ddca;opacity:0;transform:scale(.94);clip-path:inset(0 0 100% 0)}
-.manifesto-final.is-active .manifesto-wordmark{animation:manifesto-type-reveal 1.35s cubic-bezier(.16,1,.3,1) .2s forwards,manifesto-wordmark-space 1.4s cubic-bezier(.16,1,.3,1) .2s both}
+.manifesto-final.is-active .manifesto-wordmark{animation:manifesto-brand-arrive 1.7s cubic-bezier(.16,1,.3,1) .16s both}
 @keyframes manifesto-wordmark-space{to{letter-spacing:-.045em;transform:scale(1)}}
+@keyframes manifesto-brand-arrive{0%{opacity:0;filter:blur(22px);letter-spacing:.22em;transform:scale(1.16)}55%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);letter-spacing:-.045em;transform:scale(1)}}
 .manifesto-line{font:italic clamp(1.2rem,2.5vw,2rem) var(--serif);color:#c9ad80;margin:30px 0 46px;opacity:0;transform:translateY(16px)}
 .manifesto-final.is-active .manifesto-line{animation:manifesto-kicker-in .9s cubic-bezier(.2,.75,.2,1) .75s forwards}
 .manifesto-final.is-active .manifesto-enter{animation:manifesto-kicker-in .9s cubic-bezier(.2,.75,.2,1) 1s forwards;opacity:0}
@@ -222,11 +233,8 @@ header::before,header::after{content:none!important;display:none!important}
  <section class="manifesto-screen" data-index="03">
   <div class="manifesto-content"><div class="manifesto-kicker">A different possibility</div><h2 class="manifesto-question">What if your identity could become a <em>creation?</em></h2><div class="manifesto-index">03 — Imagine the individual</div></div><div class="manifesto-scroll">Scroll to continue ↓</div>
  </section>
- <section class="manifesto-screen" data-index="04">
-  <div class="manifesto-content"><div class="manifesto-kicker">Made without a second</div><h2 class="manifesto-question">What if the piece you wear existed <em>only once?</em></h2><div class="manifesto-index">04 — One owner. One creation.</div></div><div class="manifesto-scroll">Scroll to discover ↓</div>
- </section>
- <section class="manifesto-screen manifesto-final" data-index="05">
-  <div class="manifesto-content"><div class="manifesto-kicker">The art of being the only one</div><h2 class="manifesto-wordmark">AURIX</h2><p class="manifesto-line">An expression of you. Created for one.</p><button class="manifesto-enter" id="aurix-enter">Enter the world of AURIX <span aria-hidden="true">↗</span></button></div>
+ <section class="manifesto-screen manifesto-final" data-index="04">
+  <div class="manifesto-content"><div class="manifesto-kicker">A maison for the individual</div><h2 class="manifesto-wordmark">Meet AURIX</h2><p class="manifesto-line">The art of being the only one. An expression of you, created for one.</p><button class="manifesto-enter" id="aurix-enter">Enter the world of AURIX <span aria-hidden="true">↗</span></button></div>
  </section>
 </div>
 <div id="progress"></div>
