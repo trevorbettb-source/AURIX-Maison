@@ -205,21 +205,17 @@ header::before,header::after{content:none!important;display:none!important}
  <div><span class="eyebrow reveal">THE AURIX PHILOSOPHY</span><h2 class="display reveal">The finest things<br>never need to<br><em>announce themselves.</em></h2></div>
  <div class="manifesto-copy reveal"><p>We believe exceptional design lives in the moments you notice for yourself: the weight of a finish, the softness of leather, the precision of a line, the quiet confidence of something made with intention.</p><p>Not excess. Not noise. Just a feeling that everything is exactly where it should be.</p><div class="small-note">A DIFFERENT FREQUENCY · AURIX</div></div>
 </section>
-<section class="film-chapter" data-scrub aria-label="The craft, revealed">
+<section class="film-chapter" aria-label="The craft, revealed">
  <div class="film-frame"><video muted playsinline preload="none" poster="media/aurix-film-poster.jpg"><source data-src="media/hands.mp4" type="video/mp4"></video></div>
  <div class="film-caption"><div><span class="film-index">02 — THE CRAFT</span><h2>Made with<br><em>intention.</em></h2></div><p>Every line, surface and finish is considered. The craft is not an afterthought. It is the point.</p></div>
-</section>
-<section class="film-chapter" data-scrub aria-label="The AURIX headphone, revealed">
- <div class="film-frame"><video muted playsinline preload="none" poster="https://raw.githubusercontent.com/trevorbettb-source/AURIX-Maison/main/AURIX-Maison-main/AURIX_Maison/media/aurix-film-poster.jpg"><source data-src="https://raw.githubusercontent.com/trevorbettb-source/AURIX-Maison/main/AURIX-Maison-main/AURIX_Maison/media/aurix-film.mp4" type="video/mp4"></video></div>
- <div class="film-caption"><div><span class="film-index">03 — THE OBJECT</span><h2>Form follows<br><em>feeling.</em></h2></div><p>An AURIX piece is more than something you wear. It is an object shaped around the way you listen.</p></div>
 </section>
 <section class="materials section-pad" id="materials">
  <div class="material-image reveal"><img src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="AURIX headphones, shown in close detail" loading="lazy"></div>
  <div class="material-copy"><span class="eyebrow reveal">03 — MATERIALS, CONSIDERED</span><h2 class="display reveal">Feel the<br><em>difference.</em></h2><p class="reveal">From the touch of the cushion to the quiet glow of a metal finish, every material brings its own character. The smallest details are often the ones that stay with you.</p><a class="text-link reveal" href="atelier.html">Enter the Sound Room <span>↗</span></a></div>
 </section>
-<section class="film-chapter" data-scrub aria-label="A closer look at materials">
+<section class="film-chapter" aria-label="A closer look at materials">
  <div class="film-frame"><video muted playsinline preload="none" poster="https://raw.githubusercontent.com/trevorbettb-source/AURIX-Maison/main/AURIX-Maison-main/AURIX_Maison/media/aurix-cup-poster.jpg"><source data-src="https://raw.githubusercontent.com/trevorbettb-source/AURIX-Maison/main/AURIX-Maison-main/AURIX_Maison/media/aurix-cup.mp4" type="video/mp4"></video></div>
- <div class="film-caption"><div><span class="film-index">04 — THE TOUCH</span><h2>Details make<br><em>the difference.</em></h2></div><p>Texture. Comfort. Finish. A considered experience, from the first touch to the last detail.</p></div>
+ <div class="film-caption"><div><span class="film-index">03 — THE TOUCH</span><h2>Details make<br><em>the difference.</em></h2></div><p>Texture. Comfort. Finish. A considered experience, from the first touch to the last detail.</p></div>
 </section>
 <section class="destinations section-pad" id="discover">
  <div class="section-heading"><div><span class="eyebrow reveal">THE AURIX WORLD</span><h2 class="display reveal">Find your<br><em>expression.</em></h2></div><p class="reveal">Four ways into the world of AURIX. Each one reveals a different part of the story.</p></div>
@@ -263,35 +259,56 @@ header::before,header::after{content:none!important;display:none!important}
   }else{video.pause();card.classList.remove('film-live')}
  }),{threshold:.2,rootMargin:'80px'});
  destinationFilms.forEach(video=>destinationIO.observe(video));
- const scrubPanels=[...document.querySelectorAll('[data-scrub]')];
- const loadScrub=v=>{if(v.dataset.loaded)return;const s=v.querySelector('source[data-src]');if(s){s.src=s.dataset.src;s.removeAttribute('data-src')}v.dataset.loaded='1';v.load()};
- const preloadIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const v=e.target.querySelector('video');if(v)loadScrub(v)}}),{rootMargin:'100% 0px'});
- scrubPanels.forEach(p=>preloadIO.observe(p));
- let scheduled=false;
- const updateScrub=()=>{
-  const vh=innerHeight||1;
-  scrubPanels.forEach(panel=>{
-   const r=panel.getBoundingClientRect(),video=panel.querySelector('video');
-   if(!video||!video.duration||!Number.isFinite(video.duration))return;
-   const span=vh+r.height;
-   const p=Math.max(0,Math.min(1,(vh-r.top)/span));
-   const eased=p*p*(3-2*p);
-   const target=eased*Math.max(0,video.duration-.08);
-   if(Math.abs(video.currentTime-target)>.045){try{video.currentTime=target}catch(e){}}
-   panel.style.setProperty('--clip',((1-eased)*9).toFixed(2)+'%');
-   panel.style.setProperty('--frame-scale',(1.025-eased*.025).toFixed(4));
-   panel.classList.toggle('scrub-ready',p>.02&&p<.99);
-  });
+ const chapterVideos=[...document.querySelectorAll('.film-chapter video')];
+ const loadChapter=v=>{
+  if(v.dataset.loaded==='1')return;
+  const source=v.querySelector('source[data-src]');
+  if(source){source.src=source.dataset.src;source.removeAttribute('data-src')}
+  v.dataset.loaded='1';
+  v.loop=true;
+  v.muted=true;
+  v.playsInline=true;
+  v.load();
+ };
+ const chapterIO=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  const video=entry.target;
+  if(entry.isIntersecting){
+   loadChapter(video);
+   if(!reduce&&!document.hidden)video.play().catch(()=>{});
+  }else video.pause();
+ }),{threshold:.16,rootMargin:'120px 0px'});
+ chapterVideos.forEach(video=>{
+  video.loop=true;
+  video.muted=true;
+  video.playsInline=true;
+  video.addEventListener('error',()=>video.closest('.film-chapter')?.classList.add('film-error'),{once:true});
+  chapterIO.observe(video);
+ });
+ const updatePageChrome=()=>{
   const max=document.documentElement.scrollHeight-innerHeight;
   progress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,max)))+')';
   header.classList.toggle('scrolled',scrollY>80);
-  scheduled=false;
  };
- const onScroll=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(updateScrub)}};
- addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});
- scrubPanels.forEach(panel=>{const v=panel.querySelector('video');v?.addEventListener('loadedmetadata',updateScrub);v?.addEventListener('error',()=>panel.classList.add('film-error'),{once:true})});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)hero?.pause();else if(hero&&document.querySelector('.hero').getBoundingClientRect().bottom>0)hero.play().catch(()=>{});updateScrub()});
- updateScrub();
+ let chromeQueued=false;
+ const onScroll=()=>{
+  if(!chromeQueued){
+   chromeQueued=true;
+   requestAnimationFrame(()=>{updatePageChrome();chromeQueued=false});
+  }
+ };
+ addEventListener('scroll',onScroll,{passive:true});
+ addEventListener('resize',updatePageChrome,{passive:true});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){chapterVideos.forEach(v=>v.pause());hero?.pause();}
+  else{
+   if(hero&&document.querySelector('.hero').getBoundingClientRect().bottom>0)hero.play().catch(()=>{});
+   chapterVideos.forEach(v=>{
+    const r=v.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight&&!reduce)v.play().catch(()=>{});
+   });
+  }
+ });
+ updatePageChrome();
 })();
 </script>
 <script id="aurix-page-navigation">
