@@ -211,10 +211,6 @@ header::before,header::after{content:none!important;display:none!important}
  <div class="material-image reveal"><img src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="AURIX headphones, shown in close detail" loading="lazy"></div>
  <div class="material-copy"><span class="eyebrow reveal">03 — MATERIALS, CONSIDERED</span><h2 class="display reveal">Feel the<br><em>difference.</em></h2><p class="reveal">From the touch of the cushion to the quiet glow of a metal finish, every material brings its own character. The smallest details are often the ones that stay with you.</p><a class="text-link reveal" href="atelier.html">Enter the Sound Room <span>↗</span></a></div>
 </section>
-<section class="film-chapter" aria-label="A closer look at materials">
- <div class="film-frame"><video muted playsinline preload="none" poster="https://raw.githubusercontent.com/trevorbettb-source/AURIX-Maison/main/AURIX-Maison-main/AURIX_Maison/media/aurix-cup-poster.jpg"><source data-src="https://raw.githubusercontent.com/trevorbettb-source/AURIX-Maison/main/AURIX-Maison-main/AURIX_Maison/media/aurix-cup.mp4" type="video/mp4"></video></div>
- <div class="film-caption"><div><span class="film-index">03 — THE TOUCH</span><h2>Details make<br><em>the difference.</em></h2></div><p>Texture. Comfort. Finish. A considered experience, from the first touch to the last detail.</p></div>
-</section>
 <section class="destinations section-pad" id="discover">
  <div class="section-heading"><div><span class="eyebrow reveal">THE AURIX WORLD</span><h2 class="display reveal">Find your<br><em>expression.</em></h2></div><p class="reveal">Four ways into the world of AURIX. Each one reveals a different part of the story.</p></div>
  <div class="destination-grid">
@@ -247,7 +243,7 @@ header::before,header::after{content:none!important;display:none!important}
  else{const revealIO=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealIO.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});revealEls.forEach((el,i)=>{el.style.setProperty('--delay',(i%3)*100+'ms');revealIO.observe(el)})}
  const hero=document.getElementById('heroFilm');
  const attachSource=v=>{if(v.dataset.loaded)return;const s=v.querySelector('source[data-src]');if(s){s.src=s.dataset.src;s.removeAttribute('data-src')}v.dataset.loaded='1';v.load()};
- if(hero){attachSource(hero);const playHero=()=>{if(!reduce&&!document.hidden)hero.play().catch(()=>{})};hero.addEventListener('canplay',playHero,{once:true});if(hero.readyState>=2)playHero();const heroIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelector('.hero').classList.add('live');playHero()}else{hero.pause();document.querySelector('.hero').classList.remove('live')}}),{threshold:.08});heroIO.observe(document.querySelector('.hero'))}
+ if(hero){attachSource(hero);const playHero=()=>{if(!reduce&&!document.hidden){hero.play().catch(()=>{});document.querySelector('.hero')?.classList.add('live')}};hero.addEventListener('canplay',playHero,{once:true});if(hero.readyState>=2)playHero()}
  const destinationFilms=[...document.querySelectorAll('.destination video')];
  const destinationIO=new IntersectionObserver(entries=>entries.forEach(entry=>{
   const video=entry.target,card=video.closest('.destination');
@@ -266,21 +262,19 @@ header::before,header::after{content:none!important;display:none!important}
   v.loop=true;
   v.muted=true;
   v.playsInline=true;
+  v.preload='auto';
   v.load();
  };
- const chapterIO=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  const video=entry.target;
-  if(entry.isIntersecting){
-   loadChapter(video);
-   if(!reduce&&!document.hidden)video.play().catch(()=>{});
-  }else video.pause();
- }),{threshold:.16,rootMargin:'120px 0px'});
  chapterVideos.forEach(video=>{
   video.loop=true;
   video.muted=true;
   video.playsInline=true;
+  video.preload='auto';
   video.addEventListener('error',()=>video.closest('.film-chapter')?.classList.add('film-error'),{once:true});
-  chapterIO.observe(video);
+  loadChapter(video);
+  const playFilm=()=>{if(!reduce&&!document.hidden)video.play().catch(()=>{});};
+  if(video.readyState>=2)playFilm();
+  else video.addEventListener('canplay',playFilm,{once:true});
  });
  const updatePageChrome=()=>{
   const max=document.documentElement.scrollHeight-innerHeight;
@@ -300,10 +294,7 @@ header::before,header::after{content:none!important;display:none!important}
   if(document.hidden){chapterVideos.forEach(v=>v.pause());hero?.pause();}
   else{
    if(hero&&document.querySelector('.hero').getBoundingClientRect().bottom>0)hero.play().catch(()=>{});
-   chapterVideos.forEach(v=>{
-    const r=v.getBoundingClientRect();
-    if(r.bottom>0&&r.top<innerHeight&&!reduce)v.play().catch(()=>{});
-   });
+   if(!reduce)chapterVideos.forEach(v=>v.play().catch(()=>{}));
   }
  });
  updatePageChrome();
