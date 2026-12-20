@@ -410,10 +410,10 @@ a{color:inherit;text-decoration:none}
   {src:'./media/aurix-film-3-scene-3.mp4',kicker:'03 · THE ONE-OF-ONE',title:'Bespoke',description:'An idea becomes an object that belongs to one person alone. Your references, your chosen materials, your signature — brought together by the AURIX atelier.'}
  ];
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let active=-1,scrollFrame=0,idleTimer=0,scrolling=false;
+ let active=-1,previousActive=-1,scrollFrame=0,idleTimer=0,scrolling=false;
  const videos=films.map((f,i)=>{
   const v=document.createElement('video');v.className='film-video';v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.src=f.src;stage.appendChild(v);
-  v.addEventListener('canplay',()=>{v.dataset.ready='true';if(i===active){v.classList.add('ready');if(scrolling)playWhileScrolling()}});
+  v.addEventListener('canplay',()=>{v.dataset.ready='true';if(i===active){v.classList.add('ready');if(previousActive>=0)videos[previousActive].classList.remove('ready');if(scrolling)playWhileScrolling()}});
   v.addEventListener('play',()=>{if(i!==active||!scrolling||reduced)v.pause()});
   return v;
  });
@@ -424,9 +424,9 @@ a{color:inherit;text-decoration:none}
  };
  const loadChapter=n=>{
   if(n===active)return;
-  const previous=active;active=n;
+  const previous=active;previousActive=previous;active=n;
   if(previous>=0)videos[previous].pause();
-  videos.forEach((v,i)=>v.classList.toggle('ready',i===n&&v.dataset.ready==='true'));
+  if(videos[n].dataset.ready==='true'){videos.forEach((v,i)=>v.classList.toggle('ready',i===n));previousActive=-1;}
   const f=films[n];caption.kicker.textContent=f.kicker;caption.title.textContent=f.title;caption.description.textContent=f.description;caption.index.textContent=String(n+1).padStart(2,'0')+' / 03';
   chapters.forEach((chapter,i)=>chapter.querySelector('.chapter-copy').classList.toggle('reveal-in',i===n));
   if(scrolling)playWhileScrolling();
