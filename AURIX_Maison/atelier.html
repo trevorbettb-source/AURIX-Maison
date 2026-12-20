@@ -242,7 +242,7 @@ footer{padding:24px 6vw;display:flex;justify-content:space-between;gap:20px;flex
 }
 </style>
 
-</head>
+\n<style id="sound-room-film-sequence">\n.chamber-film-sequence{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}\n.chamber-film-sequence .chamber-background-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.6s cubic-bezier(.2,.7,.2,1);filter:brightness(.58) saturate(.72) contrast(1.08)}\n.chamber-film-sequence .chamber-background-film.is-active{opacity:.68}\n.chamber-film-sequence .chamber-background-film-next{opacity:0}\n.chamber-film-sequence .chamber-background-film-next.is-active{opacity:.68}\n@media(max-width:700px){.chamber-film-sequence .chamber-background-film{object-position:58% center}.chamber-film-sequence .chamber-background-film.is-active{opacity:.56}}\n@media(prefers-reduced-motion:reduce){.chamber-film-sequence{display:none!important}}\n</style>\n</head>
 <body>
 <header class="topbar"><a class="wordmark" href="index.html">AURIX</a><nav class="nav"><a href="index.html">Maison</a><a href="collection.html">Collection</a><a href="atelier.html" aria-current="page">Sound Room</a><a href="bespoke.html">Bespoke ↗</a></nav></header>
 <main>
@@ -253,7 +253,7 @@ footer{padding:24px 6vw;display:flex;justify-content:space-between;gap:20px;flex
 </section>
 <section class="section intro"><div><div class="kicker">01 / THE LISTENING RITUAL</div><h2 class="section-title">Sound is<br><em>personal.</em></h2></div><div class="intro-copy"><p>There is no single way to listen. Some moments ask for depth. Others call for balance, space or quiet detail. The Sound Room is a place to discover the character you are drawn to — and the craft behind every AURIX piece.</p><p>Choose a listening character below. Each selection reveals its own point of view.</p></div></section>
 <section class="chamber" id="listening-chamber">
-<video class="chamber-background-film" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="media/vecteezy_close-up-view-of-an-audio-speaker-in-dark-tone-setting-with_71999978.mp4" type="video/mp4"></video>
+<div class="chamber-film-sequence" aria-hidden="true"><video class="chamber-background-film is-active" autoplay muted playsinline preload="auto"><source src="media/vecteezy_close-up-view-of-an-audio-speaker-in-dark-tone-setting-with_71999978.mp4" type="video/mp4"></video><video class="chamber-background-film chamber-background-film-next" muted playsinline preload="metadata"><source src="media/vecteezy_detail-of-monitor-with-playback-of-audio-files-from-music_5254910.mp4" type="video/mp4"></video></div>
 <div class="chamber-head"><div><div class="kicker">02 / THE LISTENING CHAMBER</div><h2 class="section-title">Choose a<br><em>feeling.</em></h2></div><p>Three listening characters. One personal point of view. Turn the dial and watch the room respond.</p></div>
 <div class="chamber-console">
 <div class="chamber-visual"><div class="chamber-typography" id="sound-orb"><span class="chamber-typography-index">AURIX / SOUND STUDY</span><div class="chamber-typography-title">Sound is<br><em>personal.</em></div><div class="orb-label" id="orb-label">LOW FREQUENCY / WARMTH</div></div></div>
@@ -305,7 +305,7 @@ if(hero&&object&&matchMedia('(hover:hover) and (pointer:fine)').matches){hero.ad
  apply("deep");
 })();
 </script>
-<script src="maison-motion.js" defer></script>
+\n<script id="sound-room-film-sequence-controller">\n(()=>{const films=[...document.querySelectorAll(".chamber-film-sequence video")];if(films.length!==2)return;let current=0,busy=false;const play=async i=>{try{films[i].currentTime=0;await films[i].play()}catch(e){}};films[0].addEventListener("ended",async()=>{if(busy)return;busy=true;const next=1-current;await play(next);films[next].classList.add("is-active");films[current].classList.remove("is-active");current=next;busy=false;});films[1].addEventListener("ended",async()=>{if(busy)return;busy=true;const next=1-current;await play(next);films[next].classList.add("is-active");films[current].classList.remove("is-active");current=next;busy=false;});films.forEach(v=>{v.loop=false;v.addEventListener("error",()=>{v.classList.remove("is-active")})});play(0);})();\n</script>\n<script src="maison-motion.js" defer></script>
 <script id="aurix-page-navigation">
 (()=> {
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
