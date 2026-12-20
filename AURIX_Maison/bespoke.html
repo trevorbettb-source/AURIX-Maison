@@ -266,6 +266,7 @@
 <p hidden><label>Leave empty<input name="bot-field"></label></p>
 <input type="hidden" id="themeInput" name="Theme" value="Legacy & heritage">
 <input type="hidden" id="commissionRecord" name="Commission summary" value="">
+<input type="hidden" id="listeningPreference" name="Listening preference" value="Not selected">
 <div class="commission-layout is-story-step">
   <div class="story-film" aria-hidden="true"><video class="story-film-video" autoplay muted loop playsinline preload="metadata"><source src="media/aurix-discovery-muted.mp4" type="video/mp4"></video><div class="story-film-shade"></div></div>
   <aside class="live-record" aria-live="polite">
@@ -282,6 +283,7 @@
     <div><dt>CUSHIONS</dt><dd id="summaryCushion">Black leather</dd></div>
     <div><dt>PERSONAL MARK</dt><dd id="summaryEngraving">To be defined</dd></div>
     <div><dt>PRESENTATION</dt><dd id="summaryBox">Midnight black</dd></div>
+    <div><dt>LISTENING DIRECTION</dt><dd id="summaryListening">Not selected</dd></div>
   </dl>
   <p class="record-note">Photographic material references. Final colour and texture may vary by supplier, lighting and production sample.</p>
 </aside>
@@ -665,4 +667,20 @@ const downloadButton=document.getElementById('downloadBrief');if(downloadButton)
  },true);
 })();
 </script>
+<script id="aurix-sound-room-brief-bridge">
+(()=> {
+ const allowed={deep:"Deep",balanced:"Balanced",airy:"Airy"};
+ const selected=new URLSearchParams(location.search).get("listening");
+ if(!selected||!allowed[selected.toLowerCase()])return;
+ const value=allowed[selected.toLowerCase()];
+ const field=document.getElementById("listeningPreference");
+ const summary=document.getElementById("summaryListening");
+ if(field)field.value=value;
+ if(summary)summary.textContent=value;
+ const intro=document.querySelector(".brief-top p");
+ if(intro){const note=document.createElement("span");note.className="sound-room-brief-note";note.textContent="Sound Room direction carried into this commission: "+value+".";intro.appendChild(note);}
+})();
+</script>
+<style>.sound-room-brief-note{display:block;margin-top:12px;padding-top:12px;border-top:1px solid #b9a990;color:#98784c;font-size:10px;letter-spacing:.04em}</style>
+
 </body></html>
