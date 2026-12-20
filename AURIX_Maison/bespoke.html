@@ -215,7 +215,7 @@
 .packaging-reveal p{position:relative;max-width:520px;font-size:11px;line-height:1.95;color:#d2c8b8;margin:0 0 12px}
 .packaging-reveal .packaging-signoff{display:block;position:relative;margin-top:25px;padding-top:17px;border-top:1px solid rgba(211,190,157,.3);font:italic 18px/1.4 var(--serif);color:#d7c19d}
 </style><style id="aurix-windmill-transitions">
-.aurix-transition{position:fixed;inset:0;z-index:2147483005;pointer-events:none;overflow:hidden;isolation:isolate;opacity:1}
+.aurix-transition{position:fixed;inset:0;perspective:1200px;z-index:2147483005;pointer-events:none;overflow:hidden;isolation:isolate;opacity:1}
 .aurix-transition__field{position:absolute;inset:0;background:#17130f;opacity:0}
 .aurix-transition__wing{position:absolute;inset:0;background:linear-gradient(115deg,#17130f,#302519 52%,#17130f);will-change:transform,clip-path}
 .aurix-transition__wing--left{transform:translateX(-102%)}
@@ -257,8 +257,8 @@
 .aurix-transition.is-in .aurix-transition__caption{animation:aurix-transition-caption-out .9s ease both}
 @keyframes aurix-gallery-in{to{transform:translateX(0)}}
 @keyframes aurix-gallery-in-r{to{transform:translateX(0)}}
-@keyframes aurix-gallery-out{to{transform:translateX(-102%)}}
-@keyframes aurix-gallery-out-r{to{transform:translateX(102%)}}
+@keyframes aurix-gallery-out{from{transform:translateX(0)}to{transform:translateX(-102%)}}
+@keyframes aurix-gallery-out-r{from{transform:translateX(0)}to{transform:translateX(102%)}}
 @keyframes aurix-envelope-field{0%{opacity:0}35%,100%{opacity:1}}
 @keyframes aurix-envelope-close{0%{transform:rotateX(-92deg)}55%{transform:rotateX(12deg)}100%{transform:rotateX(0)}}
 @keyframes aurix-envelope-open{0%{transform:rotateX(0)}100%{transform:rotateX(-92deg)}}
