@@ -503,14 +503,14 @@ body main :is(h1,h2,h3).aurix-type-in em{animation:aurix-type-accent 1.2s .18s v
 @media(max-width:700px){.maison-intro,.aurix-story,.rt{background-attachment:scroll!important}}
 </style>
 <style id="aurix-film-css">
-#film.fm{padding:0;height:270svh;position:relative;background:#050506}
-.fm-st{position:sticky;top:0;height:100svh;overflow:hidden;--ix:16%;--iy:22%;--p:0}
+#film.fm{padding:0;height:100svh;min-height:640px;position:relative;background:#050506}
+.fm-st{position:relative;height:100svh;min-height:640px;overflow:hidden;--ix:0%;--iy:0%;--p:0}
 .fm-ghost{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(5rem,23vw,24rem)/1 Italiana,serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(216,184,140,.22);opacity:calc(1 - var(--p)*1.6);pointer-events:none;white-space:nowrap}
 .fm-glow{position:absolute;left:var(--ix);top:var(--iy);width:calc(100% - 2*var(--ix));height:calc(100% - 2*var(--iy));filter:blur(64px) saturate(1.5);transform:scale(1.28);opacity:calc(.8 - var(--p)*.8);pointer-events:none}
 .fm-win{position:absolute;inset:0;clip-path:inset(var(--iy) var(--ix));background:#000}
-.fm-v{width:100%;height:100%;object-fit:cover;display:block;transform:scale(calc(1.14 - var(--p)*.14))}
+.fm-v{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
 .fm-win::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 42%)}
-.fm-cap{position:absolute;left:clamp(1.2rem,4vw,3.5rem);right:1.2rem;bottom:6.2rem;z-index:2;opacity:clamp(0,calc((var(--p) - .5)*2.6),1);pointer-events:none}
+.fm-cap{position:absolute;left:clamp(1.2rem,4vw,3.5rem);right:1.2rem;bottom:6.2rem;z-index:2;opacity:1;pointer-events:none}
 .fm-t{font:400 clamp(2.2rem,6.4vw,6rem)/1 Italiana,serif;margin:0 0 .7rem;transition:opacity .5s}
 .fm-l{margin:0;color:#e8e2d8;font-size:clamp(.9rem,1.4vw,1.15rem);max-width:34ch;transition:opacity .5s}
 .fm-cap.sw .fm-t,.fm-cap.sw .fm-l{opacity:0}
@@ -1398,16 +1398,16 @@ const col=$('.jc-col'),V=window.JCV;if(!col||!V)return;
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const url=async k=>{const s=V[k];if(!s.startsWith('data:'))return s;const b=await (await fetch(s)).blob();return URL.createObjectURL(b)};
 function lazy(el,key,cb){let d=0;new IntersectionObserver((a,o)=>{if(a[0].isIntersecting&&!d){d=1;o.disconnect();url(key).then(u=>{const v=$('video',el);v.src=u;v.load();cb&&cb(v)})}},{rootMargin:'1400px'}).observe(el)}
-/* 1. Hands: scroll-scrubbed film with the signature landing at the end */
+/* 1. Hands: continuous atelier film; the signature arrives with the film's own timing */
 const hs=document.createElement('section');hs.className='jc-hands';hs.id='craft';
 const LN=[['Set down by hand.','Every pair'],['Checked. Polished. Signed.','Before it leaves the atelier']];
-hs.innerHTML='<div class="jh-st"><video muted playsinline preload="auto" aria-label="AURIX narrated film"></video><div class="jh-tx">'+LN.map(l=>'<div class="jh-l">'+l[0]+'<small>'+l[1]+'</small></div>').join('')+'</div><div class="jh-sig"><i role="img" aria-label="AURIX"></i><p>Made of you</p></div><button class="jh-audio" type="button" aria-label="Enable film sound">Enable sound</button><div class="jh-wm" aria-hidden="true"></div></div>';
-const st=$('.jh-st',hs),hv=$('video',hs),ls=$('.jh-l',hs),sg=$('.jh-sig',hs);let dur=0,tgt=0,cur=0,hp=0;
+hs.innerHTML='<div class="jh-st"><video muted loop playsinline preload="auto" aria-label="AURIX narrated film"></video><div class="jh-tx">'+LN.map(l=>'<div class="jh-l">'+l[0]+'<small>'+l[1]+'</small></div>').join('')+'</div><div class="jh-sig"><i role="img" aria-label="AURIX"></i><p>Made of you</p></div><button class="jh-audio" type="button" aria-label="Enable film sound">Enable sound</button><div class="jh-wm" aria-hidden="true"></div></div>';
+const st=$('.jh-st',hs),hv=$('video',hs),lines=$$('.jh-l',hs),sg=$('.jh-sig',hs);
+const syncHands=()=>{const p=hv.duration?hv.currentTime/hv.duration:0;lines[0].classList.toggle('on',p<.44);lines[1].classList.toggle('on',p>=.44&&p<.78);const final=p>=.78;sg.classList.toggle('on',final);st.classList.toggle('fin',final)};
 const audio=$('.jh-audio',hs);audio.addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted){hv.play().catch(()=>{});audio.textContent='Mute film';audio.setAttribute('aria-label','Mute film sound')}else{audio.textContent='Enable sound';audio.setAttribute('aria-label','Enable film sound')}});
-lazy(hs,'hands',v=>{v.addEventListener('loadedmetadata',()=>{dur=v.duration||0});if(v.readyState>0)dur=v.duration});
-function hpr(){const b=hs.getBoundingClientRect();hp=Math.min(1,Math.max(0,-b.top/(hs.offsetHeight-innerHeight)));tgt=hp;ls[0].classList.toggle('on',hp>.04&&hp<.34);ls[1].classList.toggle('on',hp>=.38&&hp<.7);const f=hp>=.74;sg.classList.toggle('on',f);st.classList.toggle('fin',f)}
-addEventListener('scroll',hpr,{passive:true});hpr();
-(function f(){requestAnimationFrame(f);if(!dur||rm||!hv.muted)return;cur+=(Math.min(tgt,.995)*.82-cur)*.14;const t=Math.min(dur-.05,Math.max(0,cur*dur/.82));if(Math.abs(hv.currentTime-t)>.025)hv.currentTime=t})();
+lazy(hs,'hands',v=>{v.loop=true;v.muted=true;v.playsInline=true;v.addEventListener('timeupdate',syncHands);if(!rm)v.play().catch(()=>{});syncHands()});
+const handsIO=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){if(!rm)hv.play().catch(()=>{})}else hv.pause()}),{threshold:.18});
+handsIO.observe(hs);
 /* 2. Studio: black signature behind a rotating headphone (multiply blend) */
 const ss=document.createElement('section');ss.className='jc-studio';ss.id='studio';
 ss.innerHTML='<div class="js-sig" aria-hidden="true"></div><video muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><div class="js-tx"><h2>Seen from every side.</h2><p>Signed in every direction</p></div><div class="js-wm" aria-hidden="true"></div>';
@@ -1701,22 +1701,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="aurix-atelier-link-style">.aurix-atelier-link{position:fixed;z-index:9998;right:26px;bottom:24px;padding:15px 21px;background:#26231f;color:#f7f2e9;border:1px solid #a68a61;font:500 9px/1 Manrope,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px #0002;transition:transform .3s,background .3s}.aurix-atelier-link:hover{transform:translateY(-4px);background:#a68a61}.aurix-atelier-link span{margin-left:12px;font-size:13px}@media(max-width:600px){.aurix-atelier-link{right:14px;bottom:14px;padding:14px 16px;font-size:8px}}</style><a class="aurix-atelier-link" href="atelier.html">Compose your piece <span>↗</span></a>
 <script id="aurix-film-js">(function(){
 var s=document.getElementById('film');if(!s)return;
-var st=s.querySelector('.fm-st'),v=s.querySelector('video'),cap=s.querySelector('.fm-cap'),T=s.querySelector('.fm-t'),L=s.querySelector('.fm-l'),btn=s.querySelector('.fm-snd'),lab=btn.querySelector('span'),tl=s.querySelector('.fm-tl'),cv=s.querySelector('canvas'),gx=cv.getContext('2d');
+var v=s.querySelector('video'),cap=s.querySelector('.fm-cap'),T=s.querySelector('.fm-t'),L=s.querySelector('.fm-l'),btn=s.querySelector('.fm-snd'),lab=btn.querySelector('span'),tl=s.querySelector('.fm-tl'),cv=s.querySelector('canvas'),gx=cv.getContext('2d');
 var CH=[[0,'The form','Brushed metal and leather, lit like jewellery.'],[8,'The detail','Carbon, brass and a signature on every surface.'],[16,'The listener','Made for the moment the world goes quiet.'],[24,'The craft','Stitched leather that gives. Metal that stays.'],[32,'The signature','Beyond sound. Beyond ordinary.']];
-var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=matchMedia('(max-width:700px)'),cur=-1,heard=0,vis=0,tgt=rm?1:0,p=tgt,seg=[];
-CH.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.title=c[1];b.setAttribute('aria-label',c[1]);b.onclick=function(){v.currentTime=c[0]+.05;if(v.paused)v.play().catch(function(){})};tl.appendChild(b);seg.push(b)});
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=-1,vis=false,seg=[];
+CH.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.title=c[1];b.setAttribute('aria-label',c[1]);b.onclick=function(){v.currentTime=c[0]+.05;if(v.paused&&!rm)v.play().catch(function(){})};tl.appendChild(b);seg.push(b)});
 function chap(t){var i=0;CH.forEach(function(c,k){if(t>=c[0])i=k});
  if(i!==cur){cap.classList.add('sw');setTimeout(function(){T.textContent=CH[i][1];L.textContent=CH[i][2];cap.classList.remove('sw')},cur<0?0:260);cur=i}
  var d=v.duration||40;seg.forEach(function(b,k){var a=CH[k][0],e=k<CH.length-1?CH[k+1][0]:d;b.style.setProperty('--f',Math.max(0,Math.min(1,(t-a)/(e-a))))})}
-function frame(){var r=s.getBoundingClientRect(),vh=innerHeight;if(!rm)tgt=Math.max(0,Math.min(1,-r.top/(vh*.85)));
- p+=(tgt-p)*.12;if(Math.abs(tgt-p)<.001)p=tgt;
- var sx=mob.matches?5:16,sy=mob.matches?30:22;st.style.setProperty('--ix',sx*(1-p)+'%');st.style.setProperty('--iy',sy*(1-p)+'%');st.style.setProperty('--p',p.toFixed(3));
- vis=r.bottom>0&&r.top<vh;if(vis){if(v.paused&&!rm&&!v.dataset.hold)v.play().catch(function(){})}else if(!v.paused)v.pause();
- requestAnimationFrame(frame)}
-setInterval(function(){if(vis&&!v.paused){try{gx.drawImage(v,0,0,48,27)}catch(e){}}chap(v.currentTime||0)},110);
-btn.onclick=function(){var on=v.muted;if(on){v.muted=false;if(!heard){v.currentTime=0;heard=1}v.dataset.hold='';v.play().catch(function(){})}else{v.muted=true}
+var filmIO=new IntersectionObserver(function(entries){entries.forEach(function(entry){vis=entry.isIntersecting;if(vis&&!rm){v.play().catch(function(){})}else if(!vis){v.pause()}})},{threshold:.2});
+filmIO.observe(s);
+v.addEventListener('timeupdate',function(){chap(v.currentTime||0);if(vis){try{gx.drawImage(v,0,0,48,27)}catch(e){}}});
+btn.onclick=function(){var on=v.muted;if(on){v.muted=false;if(vis&&!rm)v.play().catch(function(){})}else{v.muted=true}
  btn.setAttribute('aria-pressed',on);lab.textContent=on?'Sound on':'Play with sound'};
-chap(0);requestAnimationFrame(frame);
+chap(0);
 })();</script>
 </body>
 </html>
