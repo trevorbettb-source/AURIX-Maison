@@ -371,11 +371,13 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
   const max=Math.max(1,campaignScroll.scrollHeight-campaignScroll.clientHeight);
   const p=campaignScroll.scrollTop/max;
   scenes.forEach((scene,i)=>{
-   const center=sceneStops[i],fadeIn=smoothstep(center-.17,center-.045,p),fadeOut=i===scenes.length-1?1:1-smoothstep(center+.045,center+.17,p);
+   const center=sceneStops[i];
+    const fadeIn=i===0?1:smoothstep(center-.17,center-.045,p);
+    const fadeOut=i===0?1-smoothstep(.035,.235,p):(i===scenes.length-1?1:1-smoothstep(center+.045,center+.17,p));
    const opacity=Math.min(fadeIn,fadeOut);
-   const reveal=smoothstep(center-.13,center+.025,p);
+   const reveal=i===0?1:smoothstep(center-.13,center+.025,p);
    let x=0,y=(1-fadeIn)*42-fadeOut*35,scale=.975+opacity*.025,blur=(1-opacity)*7;
-   if(i===0){x=(1-fadeIn)*-88-fadeOut*-36;scale=.965+opacity*.035;blur=(1-opacity)*5}
+   if(i===0){x=fadeOut*-36;scale=.965+opacity*.035;blur=(1-opacity)*5}
    if(i===1){x=(1-fadeIn)*112-fadeOut*42;y=(1-fadeIn)*8-fadeOut*32;scale=.98+opacity*.02}
    if(i===2){y=(1-fadeIn)*88-fadeOut*64;scale=.88+opacity*.12;blur=(1-opacity)*10}
    if(i===3){y=(1-fadeIn)*48;scale=.84+opacity*.16;blur=(1-opacity)*8}
@@ -386,7 +388,7 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
    scene.style.pointerEvents=opacity>.85?'auto':'none';
    const heading=scene.querySelector('h1,h2'),kicker=scene.querySelector('.campaign-kicker'),copy=scene.querySelector('p'),cta=scene.querySelector('.campaign-enter');
    if(heading){
-    if(i===0){heading.style.clipPath='inset(0 '+((1-reveal)*100)+'% 0 0)';heading.style.opacity=String(.35+.65*reveal)}
+    if(i===0){heading.style.clipPath='inset(0 0% 0 0)';heading.style.opacity='1'}
     if(i===1){heading.style.transform='translate3d('+((1-reveal)*74)+'px,0,0)';heading.style.opacity=String(reveal)}
     if(i===2){heading.style.transform='scale('+(0.88+reveal*.12)+')';heading.style.opacity=String(reveal)}
     if(i===3){heading.style.letterSpacing=(.24-reveal*.33)+'em';heading.style.opacity=String(reveal)}
