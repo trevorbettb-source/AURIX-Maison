@@ -73,7 +73,29 @@
 .record-details{margin:0;display:grid;gap:13px}.record-details div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.record-details dt{font-size:7px}.record-details dd{margin:0;text-align:right;font-size:10px;color:#443d32;max-width:58%}
 .record-note{font-size:9px;line-height:1.7;color:#8a7d6c;margin:20px 0 0}
 .commission-workspace{min-width:0}.step-progress{margin:0 0 42px}.progress-copy{display:flex;justify-content:space-between;gap:15px;font-size:8px;letter-spacing:.18em;color:#826d4e;margin-bottom:12px}.progress-track{height:2px;background:#c8b9a4}.progress-track span{display:block;width:20%;height:2px;background:#29251f;transition:width .5s cubic-bezier(.2,.78,.18,1)}
-.commission-step{display:none;min-height:360px;animation:stepIn .55s cubic-bezier(.2,.78,.18,1) both}.commission-step.is-active{display:block}@keyframes stepIn{from{opacity:0;transform:translateY(13px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.commission-step{display:none;min-height:360px;animation:stepIn .55s cubic-bezier(.2,.78,.18,1) both}.commission-step.is-active{display:block}
+/* Begin with meaning — cinematic film replaces the material photograph for the opening story step. */
+.commission-layout.is-story-step{grid-template-columns:minmax(0,1fr)}
+.commission-layout.is-story-step .live-record{display:none}
+.commission-layout.is-story-step .commission-workspace{width:100%;max-width:1120px;margin:0 auto}
+.commission-step[data-step="0"]{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(570px,72vh,820px);padding:clamp(38px,7vw,88px);display:none;background:#171713;color:#f3eee5}
+.commission-step[data-step="0"].is-active{display:block}
+.story-film{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#171713}
+.story-film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.story-film-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,12,.76),rgba(14,14,12,.28) 68%,rgba(14,14,12,.42)),linear-gradient(0deg,rgba(12,12,10,.55),transparent 55%)}
+.commission-step[data-step="0"] .step-eyebrow{color:#d0b88f}
+.commission-step[data-step="0"] h3{color:#f4efe6;font-size:clamp(54px,8vw,104px);max-width:780px}
+.commission-step[data-step="0"] h3 em{color:#d6c19e}
+.commission-step[data-step="0"] .step-intro{color:rgba(246,240,230,.84);font-size:13px;max-width:560px}
+.commission-step[data-step="0"] .field{max-width:760px}
+.commission-step[data-step="0"] .field label{color:#e4d7c2}
+.commission-step[data-step="0"] .field textarea{color:#f5f0e7;background:rgba(20,20,17,.42);border:1px solid rgba(232,218,194,.48);backdrop-filter:blur(8px)}
+.commission-step[data-step="0"] .field textarea::placeholder{color:rgba(245,239,229,.62)}
+.commission-layout.is-story-step .step-progress{max-width:1120px;margin:0 auto 22px}
+.commission-layout.is-story-step .progress-copy{color:#8e7858}
+@media(max-width:700px){.commission-step[data-step="0"]{padding:34px 22px;min-height:620px}.commission-step[data-step="0"] h3{font-size:clamp(48px,13vw,72px)}.story-film-video{object-position:center}}
+@media(prefers-reduced-motion:reduce){.story-film-video{display:none}}
+@keyframes stepIn{from{opacity:0;transform:translateY(13px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
 .step-eyebrow{font-size:8px;letter-spacing:.2em;color:#92764b;margin-bottom:17px}.commission-step h3{font:300 clamp(39px,5vw,65px)/.95 var(--serif);letter-spacing:-.035em;color:#262119;margin:0 0 14px}.commission-step h3 em{color:#987b4e}.step-intro{font-size:11px;line-height:1.9;color:#74695a;max-width:470px;margin:0 0 35px}
 .commission-step .field{margin-bottom:30px}.commission-step .field textarea{min-height:105px}.engraving-preview{padding:22px 24px;border:1px solid #c7b69e;background:#eee4d6;display:flex;align-items:center;justify-content:space-between;gap:20px}.engraving-preview strong{font:italic 28px var(--serif);color:#3b3024;max-width:60%;overflow-wrap:anywhere;text-align:right}
 .step-controls{border-top:1px solid #bdae98;padding-top:24px;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px}.step-controls button{background:transparent;border:1px solid #9c896f;padding:15px 20px;font-size:8px;letter-spacing:.18em;color:#554a3a;min-width:120px}.step-controls .step-next{background:#27251f;color:#f2ece2;border-color:#27251f}.step-controls button:disabled{opacity:.35;cursor:not-allowed}
@@ -132,6 +154,7 @@
     <div class="step-progress"><div class="progress-copy"><span id="stepCounter">01 / 05</span><span id="stepTitle">THE STORY</span></div><div class="progress-track"><span id="progressFill"></span></div></div>
 
     <section class="commission-step is-active" data-step="0" aria-label="Your inspiration">
+      <div class="story-film" aria-hidden="true"><video class="story-film-video" autoplay muted loop playsinline preload="metadata"><source src="media/aurix-discovery-muted.mp4" type="video/mp4"></video><div class="story-film-shade"></div></div>
       <div class="step-eyebrow">01 — INSPIRATION</div><h3>Begin with <em>meaning.</em></h3>
       <p class="step-intro">Every one-of-one begins somewhere. Tell us what inspired yours.</p>
       <div class="field"><label for="story">The story behind your piece</label><textarea id="story" name="Story" placeholder="A person, a place, a memory, a milestone — what should this piece hold?"></textarea></div>
@@ -322,9 +345,14 @@ const form=document.getElementById('commissionForm'),result=document.getElementB
 const steps=[...document.querySelectorAll('.commission-step')],stepCounter=document.getElementById('stepCounter'),stepTitle=document.getElementById('stepTitle'),progressFill=document.getElementById('progressFill'),back=document.getElementById('stepBack'),next=document.getElementById('stepNext');
 let currentStep=0,brief='';
 const stepNames=['THE STORY','MATERIALS','YOUR SIGNATURE','PRESENTATION','THE COLLECTOR'];
+const commissionLayout=document.querySelector('.commission-layout');
 const showStep=index=>{
  currentStep=Math.max(0,Math.min(index,steps.length-1));
  steps.forEach((step,i)=>step.classList.toggle('is-active',i===currentStep));
+ if(commissionLayout)commissionLayout.classList.toggle('is-story-step',currentStep===0);
+ const storyVideo=document.querySelector('.story-film-video');
+ if(storyVideo){if(currentStep===0&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const p=storyVideo.play();if(p&&p.catch)p.catch(()=>{});}else storyVideo.pause();}
+
  stepCounter.textContent=String(currentStep+1).padStart(2,'0')+' / 05';
  stepTitle.textContent=stepNames[currentStep];
  progressFill.style.width=((currentStep+1)/steps.length*100)+'%';
