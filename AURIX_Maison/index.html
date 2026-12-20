@@ -191,6 +191,15 @@ header::before,header::after{content:none!important;display:none!important}
 .manifesto-question em{color:#c9ad80;display:inline-block;}
 .manifesto-screen .manifesto-index{margin-top:42px;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:#a99a83;opacity:0;transform:translateY(12px);}
 /* Every chapter has a different entrance language. */
+/* Visibility failsafe for the opening and the final brand reveal. */
+.manifesto-screen[data-index="01"].is-active .manifesto-content,
+.manifesto-screen.manifesto-final.is-active .manifesto-content{visibility:visible!important;opacity:1!important}
+.manifesto-screen[data-index="01"] .manifesto-question{opacity:0;clip-path:none;transform:none;filter:blur(12px)}
+.manifesto-screen[data-index="01"].is-active .manifesto-question{animation:manifesto-first-arrive 1.45s cubic-bezier(.16,1,.3,1) .22s both!important}
+.manifesto-screen.manifesto-final .manifesto-wordmark{display:block;opacity:0;clip-path:none;filter:blur(18px);transform:scale(1.08)}
+.manifesto-screen.manifesto-final.is-active .manifesto-wordmark{animation:manifesto-brand-arrive 1.7s cubic-bezier(.16,1,.3,1) .16s forwards!important}
+.manifesto-screen.manifesto-final.is-active .manifesto-line{animation:manifesto-kicker-in .9s cubic-bezier(.2,.75,.2,1) .75s forwards!important}
+.manifesto-screen.manifesto-final.is-active .manifesto-enter{animation:manifesto-kicker-in .9s cubic-bezier(.2,.75,.2,1) 1s forwards!important}
 .manifesto-screen.is-active .manifesto-kicker{animation:manifesto-kicker-in .8s cubic-bezier(.2,.75,.2,1) .12s forwards}
 .manifesto-screen.is-active .manifesto-index{animation:manifesto-kicker-in .75s cubic-bezier(.2,.75,.2,1) .82s forwards}
 .manifesto-screen:nth-of-type(1).is-active .manifesto-question{animation:manifesto-first-arrive 1.45s cubic-bezier(.16,1,.3,1) .22s both}
