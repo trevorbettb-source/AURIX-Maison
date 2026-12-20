@@ -177,45 +177,35 @@ header::before,header::after{content:none!important;display:none!important}
 </head>
 <body>
 <style id="aurix-manifesto">
-/* A suspenseful typographic teaser — no campaign footage or product montage. */
-#aurix-opening{position:fixed;inset:0;z-index:3000;background:#100e0b;color:#f4eee4;overflow:hidden;opacity:1;visibility:visible;transition:opacity 1.15s cubic-bezier(.22,.7,.2,1),visibility 1.15s}
+/* AURIX teaser — typography only. Quiet, deliberate, and restrained. */
+#aurix-opening{position:fixed;inset:0;z-index:3000;background:#17140f;color:#eee8dd;overflow:hidden;opacity:1;visibility:visible;transition:opacity .8s ease,visibility .8s}
 #aurix-opening.entered{opacity:0;visibility:hidden;pointer-events:none}
-#aurix-opening:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 52% 48%,#45332135 0%,#1b1711 48%,#100e0b 78%);pointer-events:none}
-#aurix-opening:after{content:"";position:absolute;inset:22px;border:1px solid #c5a77922;pointer-events:none}
-.campaign-top{position:absolute;z-index:10;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:34px clamp(24px,5vw,76px);font:500 9px 'DM Sans',Arial,sans-serif;letter-spacing:.22em;color:#eee5d8}
-.campaign-top span:first-child{font:400 25px 'Italiana',Georgia,serif;letter-spacing:.04em}
-.campaign-top span:last-child{font-size:8px;color:#bca887}
+.campaign-top{position:absolute;z-index:10;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:34px clamp(24px,5vw,76px);font:400 9px 'DM Sans',Arial,sans-serif;letter-spacing:.18em;color:#d9d0c2}
+.campaign-top span:first-child{font:400 24px 'Italiana',Georgia,serif;letter-spacing:.03em;color:#eee8dd}
+.campaign-top span:last-child{font-size:8px;color:#b9ad9a}
 .campaign-scenes{position:absolute;inset:0}
-.campaign-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .95s ease,visibility .95s}
+.campaign-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .75s ease,visibility .75s}
 .campaign-scene.is-active{opacity:1;visibility:visible;pointer-events:auto}
-.campaign-scene:before{content:"";position:absolute;width:min(54vw,68vh);aspect-ratio:1;border:1px solid #c5a77918;border-radius:50%;transform:scale(.72);opacity:0;transition:transform 2s cubic-bezier(.16,.7,.12,1),opacity 1.3s}
-.campaign-scene.is-active:before{transform:scale(1.12);opacity:1}
-.campaign-scene:after{content:"";position:absolute;left:50%;top:50%;width:1px;height:0;background:linear-gradient(transparent,#c5a77999,transparent);transform:translate(-50%,-50%);transition:height 1.25s ease .25s}
-.campaign-scene.is-active:after{height:min(58vh,560px)}
-.campaign-copy{position:relative;z-index:2;width:min(1050px,82vw);text-align:center;opacity:0;transform:translateY(28px);transition:opacity .8s ease .25s,transform 1.2s cubic-bezier(.16,.7,.12,1) .2s}
+.campaign-copy{width:min(1000px,84vw);text-align:center;opacity:0;transform:translateY(8px);transition:opacity .75s ease .15s,transform .75s ease .15s}
 .campaign-scene.is-active .campaign-copy{opacity:1;transform:translateY(0)}
-.campaign-kicker{display:block;margin-bottom:clamp(24px,4vh,42px);font:500 9px 'DM Sans',Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#c6a779}
-.campaign-copy h1,.campaign-copy h2{margin:0;color:#f4eee4;font:400 clamp(3.7rem,9.6vw,9.4rem)/.9 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em}
-.campaign-copy h1 em,.campaign-copy h2 em{font-style:italic;color:#c9ad82}
-.campaign-copy p{margin:30px auto 0;color:#cfc2ae;font:400 clamp(1rem,1.55vw,1.3rem)/1.5 'Cormorant Garamond',Georgia,serif;letter-spacing:.035em}
-.campaign-caption,.campaign-index{position:absolute;z-index:3;bottom:35px;font:400 8px 'DM Sans',Arial,sans-serif;letter-spacing:.22em;color:#a99a83}
-.campaign-caption{left:clamp(28px,5vw,76px)}.campaign-index{right:clamp(28px,5vw,76px)}
-.campaign-scene[data-scene="0"] .campaign-copy{transform:translateY(42px);clip-path:inset(0 0 100% 0);transition:opacity .65s ease .1s,transform 1.1s cubic-bezier(.16,.7,.12,1) .15s,clip-path 1.15s cubic-bezier(.16,.7,.12,1) .15s}
-.campaign-scene[data-scene="0"].is-active .campaign-copy{transform:translateY(0);clip-path:inset(0)}
-.campaign-scene[data-scene="1"] .campaign-copy h2{transform:translateX(-3vw);opacity:0;transition:transform 1.15s cubic-bezier(.16,.7,.12,1) .18s,opacity .9s ease .18s}
-.campaign-scene[data-scene="1"].is-active .campaign-copy h2{transform:translateX(0);opacity:1}
-.campaign-scene[data-scene="2"] .campaign-copy h2{transform:scale(.9);filter:blur(9px);transition:transform 1.4s cubic-bezier(.16,.7,.12,1) .15s,filter 1.2s ease .15s}
-.campaign-scene[data-scene="2"].is-active .campaign-copy h2{transform:scale(1);filter:blur(0)}
-.campaign-end .campaign-copy{width:min(900px,86vw)}
-.campaign-copy .campaign-wordmark{font:400 clamp(6rem,17vw,15rem)/.78 'Italiana',Georgia,serif;letter-spacing:-.06em}
-.campaign-end .campaign-kicker{letter-spacing:.42em}
-.campaign-enter{margin-top:48px;appearance:none;border:0;border-bottom:1px solid #c7aa80;background:transparent;color:#f4eee4;padding:0 0 13px;font:500 9px 'DM Sans',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:letter-spacing .4s,color .4s,padding .4s}
-.campaign-enter:hover{letter-spacing:.34em;color:#d6bd98;padding-left:8px;padding-right:8px}
-.campaign-progress{position:absolute;z-index:12;left:50%;bottom:35px;display:flex;gap:8px;transform:translateX(-50%)}
-.campaign-progress i{display:block;width:18px;height:1px;background:#f4eee438;transition:width .55s,background .55s}
-.campaign-progress i.is-current{width:38px;background:#c6a779}
-@media(max-width:700px){#aurix-opening:after{inset:12px}.campaign-top{padding:25px 24px}.campaign-top span:first-child{font-size:22px}.campaign-top span:last-child{font-size:7px}.campaign-copy{width:calc(100% - 48px)}.campaign-copy h1,.campaign-copy h2{font-size:clamp(3.5rem,14vw,6.3rem);line-height:.94}.campaign-copy p{max-width:28ch;margin-top:23px}.campaign-kicker{font-size:8px;letter-spacing:.25em}.campaign-caption,.campaign-index{bottom:25px;font-size:7px}.campaign-caption{left:25px}.campaign-index{right:25px}.campaign-progress{bottom:55px}.campaign-scene:before{width:78vw}}
-@media(prefers-reduced-motion:reduce){.campaign-scene,.campaign-copy,.campaign-scene:before,.campaign-scene:after,.campaign-copy h2{transition:none!important}}
+.campaign-kicker{display:block;margin-bottom:30px;font:400 9px 'DM Sans',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b9ad9a}
+.campaign-copy h1,.campaign-copy h2{margin:0;color:#eee8dd;font:400 clamp(3.3rem,8.4vw,7.8rem)/.98 'Cormorant Garamond',Georgia,serif;letter-spacing:-.025em}
+.campaign-copy h1 em,.campaign-copy h2 em{font-style:italic;color:#c7b69b}
+.campaign-copy p{margin:25px auto 0;color:#c8beb0;font:400 clamp(1rem,1.5vw,1.25rem)/1.5 'Cormorant Garamond',Georgia,serif;letter-spacing:.015em}
+.campaign-caption,.campaign-index{position:absolute;bottom:34px;font:400 8px 'DM Sans',Arial,sans-serif;letter-spacing:.16em;color:#a99f91}
+.campaign-caption{left:clamp(25px,5vw,70px)}.campaign-index{right:clamp(25px,5vw,70px)}
+.campaign-end .campaign-copy{width:min(850px,86vw)}
+.campaign-copy .campaign-wordmark{font:400 clamp(5.5rem,15vw,12rem)/.9 'Italiana',Georgia,serif;letter-spacing:-.04em}
+.campaign-enter{margin-top:42px;appearance:none;border:0;border-bottom:1px solid #a99a83;background:transparent;color:#eee8dd;padding:0 0 10px;font:400 9px 'DM Sans',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:color .25s,border-color .25s}
+.campaign-enter:hover{color:#c7b69b;border-color:#c7b69b}
+.campaign-progress{display:none}
+@media(max-width:700px){
+ .campaign-top{padding:25px 24px}.campaign-top span:first-child{font-size:21px}.campaign-top span:last-child{font-size:7px}
+ .campaign-copy{width:calc(100% - 48px)}.campaign-copy h1,.campaign-copy h2{font-size:clamp(3.1rem,12vw,5.6rem);line-height:1.02}
+ .campaign-copy p{max-width:28ch;margin-top:21px}.campaign-kicker{font-size:8px;letter-spacing:.16em}
+ .campaign-caption,.campaign-index{bottom:25px;font-size:7px}.campaign-caption{left:24px}.campaign-index{right:24px}
+}
+@media(prefers-reduced-motion:reduce){.campaign-scene,.campaign-copy{transition:none!important}}
 </style>
 <div id="aurix-opening" aria-label="AURIX introduction">
  <div class="campaign-top"><span>AURIX</span><span>AN EXPRESSION OF ONE</span></div>
