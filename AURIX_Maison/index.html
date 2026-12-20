@@ -177,12 +177,15 @@ header::before,header::after{content:none!important;display:none!important}
 </head>
 <body>
 <style id="aurix-manifesto">
-/* AURIX opening: a typographic campaign, composed as one unfolding thought. */
+/* AURIX opening: a scroll-led typographic campaign. */
 #aurix-opening{position:fixed;inset:0;z-index:3000;background:#17140f;color:#eee8dd;overflow:hidden;opacity:1;visibility:visible;transition:opacity 1s ease,visibility 1s}
 #aurix-opening.entered{opacity:0;visibility:hidden;pointer-events:none}
-.campaign-top{position:absolute;z-index:10;top:0;left:0;right:0;padding:34px clamp(24px,5vw,76px);font:400 22px 'Italiana',Georgia,serif;letter-spacing:.04em;color:#eee8dd}
+.campaign-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.campaign-scroll::-webkit-scrollbar{display:none}
+.campaign-track{height:400vh;position:relative}
+.campaign-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#17140f}
 .campaign-scenes{position:absolute;inset:0}
-.campaign-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .9s ease,visibility .9s}
+.campaign-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .7s ease,visibility .7s}
 .campaign-scene.is-active{visibility:visible;opacity:1;pointer-events:auto}
 .campaign-copy{width:min(1120px,84vw);position:relative}
 .campaign-kicker{display:block;margin-bottom:clamp(24px,4vh,42px);font:400 9px 'DM Sans',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b9ad9a}
@@ -191,14 +194,13 @@ header::before,header::after{content:none!important;display:none!important}
 .campaign-copy p{margin:28px 0 0;color:#c8beb0;font:400 clamp(1rem,1.5vw,1.25rem)/1.5 'Cormorant Garamond',Georgia,serif;letter-spacing:.015em}
 .campaign-scene .campaign-copy>*{opacity:0}
 .campaign-scene.is-active .campaign-copy>*{animation:campaign-arrive .9s cubic-bezier(.2,.75,.2,1) both}
-.campaign-scene.is-active .campaign-kicker{animation-delay:.12s}
-.campaign-scene.is-active .campaign-copy h1,.campaign-scene.is-active .campaign-copy h2{animation-delay:.28s}
-.campaign-scene.is-active .campaign-copy p{animation-delay:.72s}
-@keyframes campaign-arrive{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-/* Each question has its own editorial composition and entrance. */
+.campaign-scene.is-active .campaign-kicker{animation-delay:.1s}
+.campaign-scene.is-active .campaign-copy h1,.campaign-scene.is-active .campaign-copy h2{animation-delay:.26s}
+.campaign-scene.is-active .campaign-copy p{animation-delay:.68s}
+@keyframes campaign-arrive{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .campaign-scene[data-scene="0"] .campaign-copy{padding-left:clamp(0px,7vw,100px)}
 .campaign-scene[data-scene="0"] h1{max-width:10ch}
-.campaign-scene[data-scene="0"].is-active h1{animation:campaign-first .95s cubic-bezier(.2,.75,.2,1) .22s both}
+.campaign-scene[data-scene="0"].is-active h1{animation:campaign-first 1s cubic-bezier(.2,.75,.2,1) .2s both}
 @keyframes campaign-first{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-24px)}to{opacity:1;clip-path:inset(0);transform:translateX(0)}}
 .campaign-scene[data-scene="1"] .campaign-copy{width:min(1000px,80vw);margin-left:auto;text-align:right}
 .campaign-scene[data-scene="1"] h2{max-width:11ch;margin-left:auto;font-size:clamp(3.8rem,9.4vw,9.5rem)}
@@ -216,9 +218,8 @@ header::before,header::after{content:none!important;display:none!important}
 .campaign-end .campaign-copy p{margin-top:30px}
 .campaign-enter{margin-top:48px;appearance:none;border:0;border-bottom:1px solid #a99a83;background:transparent;color:#eee8dd;padding:0 0 11px;font:400 9px 'DM Sans',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s,letter-spacing .3s}
 .campaign-enter:hover{color:#c7b69b;border-color:#c7b69b;letter-spacing:.28em}
-.campaign-progress,.campaign-caption,.campaign-index{display:none!important}
+.campaign-progress,.campaign-caption,.campaign-index,.campaign-top{display:none!important}
 @media(max-width:700px){
- .campaign-top{padding:26px 24px;font-size:20px}
  .campaign-copy,.campaign-scene[data-scene="1"] .campaign-copy{width:calc(100% - 48px);margin:0;text-align:left;padding:0}
  .campaign-copy h1,.campaign-copy h2,.campaign-scene[data-scene="1"] h2{font-size:clamp(3.35rem,13vw,6.2rem);line-height:.94;max-width:12ch;margin:0}
  .campaign-scene[data-scene="2"] .campaign-copy{text-align:center}
@@ -230,12 +231,17 @@ header::before,header::after{content:none!important;display:none!important}
 @media(prefers-reduced-motion:reduce){.campaign-scene,.campaign-copy>*{transition:none!important;animation:none!important}.campaign-scene.is-active .campaign-copy>*{opacity:1}}
 </style>
 <div id="aurix-opening" aria-label="AURIX introduction">
- <div class="campaign-top">AURIX</div>
- <div class="campaign-scenes">
-  <section class="campaign-scene is-active" data-scene="0"><div class="campaign-copy"><span class="campaign-kicker">A question of identity</span><h1>Why should your headpiece look like <em>everyone else's?</em></h1><p>Some things were never meant to be ordinary.</p></div></section>
-  <section class="campaign-scene" data-scene="1"><div class="campaign-copy"><span class="campaign-kicker">Think about it</span><h2>Why wear something never made <em>with you in mind?</em></h2><p>What if every detail began with you?</p></div></section>
-  <section class="campaign-scene" data-scene="2"><div class="campaign-copy"><span class="campaign-kicker">Imagine the possibility</span><h2>What if your identity could become <em>a creation?</em></h2><p>And what if there could never be another?</p></div></section>
-  <section class="campaign-scene campaign-end" data-scene="3"><div class="campaign-copy"><span class="campaign-kicker">For those who were never meant to follow</span><h2 class="campaign-wordmark">AURIX</h2><p>The art of being the only one.</p><button class="campaign-enter" id="aurix-enter">Enter the maison <span aria-hidden="true">↗</span></button></div></section>
+ <div class="campaign-scroll" id="campaign-scroll">
+  <div class="campaign-track">
+   <div class="campaign-stage">
+    <div class="campaign-scenes">
+     <section class="campaign-scene is-active" data-scene="0"><div class="campaign-copy"><span class="campaign-kicker">A question of identity</span><h1>Why should your headpiece look like <em>everyone else's?</em></h1><p>Some things were never meant to be ordinary.</p></div></section>
+     <section class="campaign-scene" data-scene="1"><div class="campaign-copy"><span class="campaign-kicker">Think about it</span><h2>Why wear something never made <em>with you in mind?</em></h2><p>What if every detail began with you?</p></div></section>
+     <section class="campaign-scene" data-scene="2"><div class="campaign-copy"><span class="campaign-kicker">Imagine the possibility</span><h2>What if your identity could become <em>a creation?</em></h2><p>And what if there could never be another?</p></div></section>
+     <section class="campaign-scene campaign-end" data-scene="3"><div class="campaign-copy"><span class="campaign-kicker">For those who were never meant to follow</span><h2 class="campaign-wordmark">AURIX</h2><p>The art of being the only one.</p><button class="campaign-enter" id="aurix-enter">Enter the maison <span aria-hidden="true">↗</span></button></div></section>
+    </div>
+   </div>
+  </div>
  </div>
 </div>
 <div id="progress"></div>
@@ -299,20 +305,29 @@ header::before,header::after{content:none!important;display:none!important}
  const opening=document.getElementById('aurix-opening');
  const enter=document.getElementById('aurix-enter');
  const scenes=[...document.querySelectorAll('.campaign-scene')];
- const progressMarks=[...document.querySelectorAll('.campaign-progress i')];
- let campaignTimer=null,sceneIndex=0;
+ const campaignScroll=document.getElementById('campaign-scroll');
+ let sceneIndex=-1,scrollTick=false;
  const showCampaignScene=(next)=>{
+  next=Math.max(0,Math.min(scenes.length-1,next));
+  if(next===sceneIndex)return;
   sceneIndex=next;
   scenes.forEach((scene,i)=>scene.classList.toggle('is-active',i===next));
-  progressMarks.forEach((mark,i)=>mark.classList.toggle('is-current',i===next));
-  if(campaignTimer)clearTimeout(campaignTimer);
-  if(next<3)campaignTimer=setTimeout(()=>showCampaignScene(next+1),next===0?5700:next===1?5600:5900);
  };
+ const syncCampaignToScroll=()=>{
+  if(scrollTick)return;
+  scrollTick=true;
+  requestAnimationFrame(()=>{
+   const height=campaignScroll?.clientHeight||innerHeight;
+   showCampaignScene(Math.round((campaignScroll?.scrollTop||0)/height));
+   scrollTick=false;
+  });
+ };
+ campaignScroll?.addEventListener('scroll',syncCampaignToScroll,{passive:true});
  if(scenes.length)showCampaignScene(0);
  enter?.addEventListener('click',()=>{
   if(enter.disabled)return;
   enter.disabled=true;
-  if(campaignTimer)clearTimeout(campaignTimer);
+  if(campaignScroll)campaignScroll.style.overflow='hidden';
   opening?.classList.add('entered');
   preloader?.classList.remove('waiting','done');
   const begin=()=>setTimeout(finish,reduce?100:1550);
