@@ -36,6 +36,30 @@ main{max-width:1240px;margin:auto;padding:60px 6vw 100px}.intro{display:grid;gri
 @keyframes aurix-windmill-close{0%{transform:rotate(-35deg) scale(.72)}55%{transform:rotate(28deg) scale(1.03)}100%{transform:rotate(90deg) scale(1.18)}}
 @keyframes aurix-windmill-open{0%{transform:rotate(-90deg) scale(1.18)}100%{transform:rotate(0deg) scale(.72)}}
 @keyframes aurix-windmill-fade{0%{opacity:1}76%{opacity:1}100%{opacity:0}}
+
+.aurix-page-film{position:fixed;inset:0;z-index:2147483001;pointer-events:none;overflow:hidden;background:transparent;isolation:isolate}
+.aurix-page-film::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#17130f 0%,#282016 48%,#100e0b 100%);clip-path:inset(0 0 100% 0);will-change:clip-path}
+.aurix-page-film::after{content:"";position:absolute;top:-15%;bottom:-15%;left:-30%;width:clamp(90px,18vw,240px);background:linear-gradient(90deg,transparent,#d8b98b22 25%,#f0d7adbb 50%,#d8b98b22 75%,transparent);filter:blur(9px);opacity:0;transform:skewX(-12deg);will-change:transform,opacity}
+.aurix-page-film .film-rail{position:absolute;left:0;width:100%;height:17px;z-index:2;background:repeating-linear-gradient(90deg,transparent 0 12px,#c9b18d 12px 22px,transparent 22px 35px);opacity:0;transform:scaleX(.82);transition:none}
+.aurix-page-film .film-rail-top{top:0;border-bottom:1px solid #c9b18d55}
+.aurix-page-film .film-rail-bottom{bottom:0;border-top:1px solid #c9b18d55}
+.aurix-page-film .film-timecode{position:absolute;z-index:3;left:clamp(22px,5vw,72px);bottom:clamp(24px,5vh,55px);font:9px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9c5a5;opacity:0}
+.aurix-page-film.is-out::before{animation:aurix-film-cover .76s cubic-bezier(.76,0,.2,1) both}
+.aurix-page-film.is-out::after{opacity:1;animation:aurix-film-light .76s cubic-bezier(.2,.7,.2,1) both}
+.aurix-page-film.is-out .film-rail{opacity:.7;transform:scaleX(1);transition:opacity .2s ease .28s,transform .5s cubic-bezier(.2,.7,.2,1) .18s}
+.aurix-page-film.is-out .film-timecode{animation:aurix-film-caption .76s ease both}
+.aurix-page-film.is-in::before{clip-path:inset(0);animation:aurix-film-open .98s cubic-bezier(.2,.7,.2,1) both}
+.aurix-page-film.is-in::after{opacity:1;animation:aurix-film-light .98s cubic-bezier(.2,.7,.2,1) reverse both}
+.aurix-page-film.is-in .film-rail{opacity:.65;transform:scaleX(1);animation:aurix-film-rails-out .98s ease both}
+.aurix-page-film.is-in .film-timecode{animation:aurix-film-caption-out .98s ease both}
+@keyframes aurix-film-cover{0%{clip-path:inset(0 0 100% 0)}58%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0)}}
+@keyframes aurix-film-open{0%{clip-path:inset(0)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes aurix-film-light{0%{transform:translateX(0) skewX(-12deg);opacity:0}25%{opacity:.95}100%{transform:translateX(150vw) skewX(-12deg);opacity:0}}
+@keyframes aurix-film-caption{0%,35%{opacity:0;transform:translateY(8px)}70%,100%{opacity:.85;transform:translateY(0)}}
+@keyframes aurix-film-caption-out{0%,45%{opacity:.85}100%{opacity:0;transform:translateY(-5px)}}
+@keyframes aurix-film-rails-out{0%,35%{opacity:.65}100%{opacity:0;transform:scaleX(.9)}}
+@media(prefers-reduced-motion:reduce){.aurix-page-film,.aurix-page-film::before,.aurix-page-film::after{display:none!important;animation:none!important}}
+
 @media(prefers-reduced-motion:reduce){.aurix-page-windmill,.aurix-page-windmill::before{animation:none!important;display:none!important}}
 </style>
 </head>
@@ -74,7 +98,32 @@ main{max-width:1240px;margin:auto;padding:60px 6vw 100px}.intro{display:grid;gri
 (()=>{const state={model:'THE ONE',material:'Black leather',wrapping:'Midnight black'};let step=0;const steps=[...document.querySelectorAll('.step')],bars=[...document.querySelectorAll('.progress span')];function render(){steps.forEach((s,i)=>s.classList.toggle('active',i===step));bars.forEach((b,i)=>b.classList.toggle('active',i<=step));if(step===3){document.getElementById('sum-model').textContent=state.model;document.getElementById('sum-material').textContent=state.material;document.getElementById('sum-wrap').textContent=state.wrapping;document.getElementById('sum-signature').textContent=document.getElementById('signature').value||'Not specified';document.getElementById('summary-title').textContent=state.model;window.scrollTo({top:0,behavior:'smooth'})}}function choose(group,key){document.querySelectorAll('#'+group+' .choice').forEach(b=>{b.classList.toggle('selected',b.dataset.value===state[key])})}document.querySelectorAll('#models .choice').forEach(b=>b.addEventListener('click',()=>{state.model=b.dataset.value;choose('models','model')}));document.querySelectorAll('#materials .choice').forEach(b=>b.addEventListener('click',()=>{state.material=b.dataset.value;choose('materials','material')}));document.querySelectorAll('#wrappings .choice').forEach(b=>b.addEventListener('click',()=>{state.wrapping=b.dataset.value;choose('wrappings','wrapping')}));document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{if(step<3){step++;render()}}));document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>{if(step>0){step--;render()}}));document.getElementById('signature').addEventListener('input',e=>{document.getElementById('sum-signature').textContent=e.target.value||'Not specified'});document.getElementById('send').addEventListener('click',()=>{const name=document.getElementById('customer').value.trim(),email=document.getElementById('email').value.trim();if(!name||!email||!document.getElementById('email').checkValidity()){alert('Please enter your name and a valid email address.');return}const rows=[['Name',name],['Email',email],['Location',document.getElementById('location').value],['Piece',state.model],['Material',state.material],['Presentation',state.wrapping],['Personal detail',document.getElementById('signature').value||'Not specified']];const body=rows.map(([k,v])=>k+': '+v).join('\n');const subject='AURIX private composition enquiry — '+name;window.location.href='mailto:trevorbettb@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});render()})();
 </script>
 <script src="maison-motion.js" defer></script>
-<script id="aurix-windmill-navigation">
-(()=>{const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;const key='aurix-windmill-enter';const make=()=>{let el=document.querySelector('.aurix-page-windmill');if(!el){el=document.createElement('div');el.className='aurix-page-windmill';el.setAttribute('aria-hidden','true');document.body.appendChild(el)}return el};if(!reduce&&sessionStorage.getItem(key)==='1'){sessionStorage.removeItem(key);const el=make();el.classList.add('is-in');window.setTimeout(()=>el.remove(),1150)}document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!u.pathname.toLowerCase().endsWith('.html')||(u.pathname===location.pathname&&u.hash))return;if(u.href===location.href)return;e.preventDefault();sessionStorage.setItem(key,'1');const el=make();el.classList.add('is-out');window.setTimeout(()=>{location.href=u.href},680)},true)})();
+<script id="aurix-page-navigation">
+(()=> {
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const filmPages=['index.html','collection.html','bespoke.html'];
+ const isFilmPage=path=>{const name=(path||'').split('/').pop().toLowerCase();return !name||filmPages.includes(name)};
+ const filmKey='aurix-page-transition';
+ const make=(type)=>{
+  const cls=type==='film'?'aurix-page-film':'aurix-page-windmill';
+  let el=document.querySelector('.'+cls);
+  if(!el){el=document.createElement('div');el.className=cls;el.setAttribute('aria-hidden','true');
+   if(type==='film')el.innerHTML='<div class="film-rail film-rail-top"></div><div class="film-rail film-rail-bottom"></div><div class="film-timecode">AURIX &nbsp; / &nbsp; A study in sound</div>';
+   document.body.appendChild(el);
+  }return el;
+ };
+ const incoming=sessionStorage.getItem(filmKey);
+ if(!reduce&&incoming){sessionStorage.removeItem(filmKey);const el=make(incoming);el.classList.add('is-in');window.setTimeout(()=>el.remove(),incoming==='film'?1120:1150)}
+ document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
+  const u=new URL(a.href,location.href);
+  if(u.origin!==location.origin||!u.pathname.toLowerCase().endsWith('.html')||(u.pathname===location.pathname&&u.hash)||u.href===location.href)return;
+  const type=(isFilmPage(location.pathname)||isFilmPage(u.pathname))?'film':'windmill';
+  e.preventDefault();sessionStorage.setItem(filmKey,type);
+  const el=make(type);el.classList.add('is-out');
+  window.setTimeout(()=>{location.href=u.href},type==='film'?760:680);
+ },true);
+})();
 </script>
 </body></html>
