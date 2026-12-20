@@ -130,6 +130,19 @@ footer{padding:24px 6vw;display:flex;justify-content:space-between;gap:20px;flex
 @media(max-width:760px){.hero{min-height:760px;height:94svh;align-items:flex-end}.hero-image{right:-20%;top:9%;width:120%;height:62%;object-position:center;opacity:.68}.hero:after{width:105vw;right:-20%;top:35%}.hero-orbit{width:100vw;right:-22%;top:34%}.hero-copy{width:100%;padding:0 7vw 13vh}.hero h1{font-size:clamp(4.8rem,16vw,7rem)}.hero-stamp{top:19%;right:7%;font-size:11px}.hero-index{bottom:24px;right:7vw}.chamber{padding:80px 6vw}.chamber-head{display:block}.chamber-head p{margin-top:24px}.chamber-console{grid-template-columns:1fr}.chamber-visual{min-height:330px;border-right:0;border-bottom:1px solid #c4a4772b}.sound-orb{width:min(65vw,300px)}.chamber-controls{padding:32px 25px}.chamber-controls h3{font-size:4.2rem}.dial-options{gap:5px}.dial-option{font-size:8px;letter-spacing:.04em;min-height:58px}.engineering img{box-shadow:12px 12px 0 #d2c2aa}}
 @media(prefers-reduced-motion:reduce){.hero:after,.hero-orbit,.sound-orb:before,.sound-orb:after,.orb-sweep{animation:none!important}}
 </style>
+<style id="sound-room-purpose">
+.sound-direction{padding:clamp(75px,9vw,125px) clamp(26px,9vw,145px);background:#e9e1d3;color:#211d18;position:relative;overflow:hidden}
+.sound-direction:after{content:"A";position:absolute;right:4vw;bottom:-.45em;font:42vw/.8 var(--serif);color:#211d1808;pointer-events:none}
+.direction-index,.direction-label{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#98784c}
+.direction-main{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:9vw;align-items:end;margin-top:38px}
+.direction-main h2{font:400 clamp(4.8rem,10vw,9.5rem)/.82 var(--serif);letter-spacing:-.05em;margin:18px 0 22px}
+.direction-main>div:first-child>p{max-width:440px;color:#62594d;font-size:13px;line-height:2}
+.direction-action{max-width:430px;padding:28px 0 0;border-top:1px solid #b9a990}
+.direction-action p{font-size:12px;line-height:2;color:#62594d;margin:0 0 25px}
+.direction-action a{display:inline-block;padding:0 0 10px;border-bottom:1px solid #98784c;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#211d18}
+.direction-foot{position:relative;z-index:1;display:flex;gap:30px;margin-top:70px;padding-top:18px;border-top:1px solid #c9bba7;color:#8a7c69;font-size:8px;letter-spacing:.2em}
+@media(max-width:760px){.sound-direction{padding:75px 7vw}.direction-main{grid-template-columns:1fr;gap:30px}.direction-main h2{font-size:5.5rem}.direction-foot{gap:14px;justify-content:space-between;font-size:7px;margin-top:45px}}
+</style>
 </head>
 <body>
 <header class="topbar"><a class="wordmark" href="index.html">AURIX</a><nav class="nav"><a href="index.html">Maison</a><a href="collection.html">Collection</a><a href="atelier.html" aria-current="page">Sound Room</a><a href="bespoke.html">Bespoke ↗</a></nav></header>
@@ -148,8 +161,15 @@ footer{padding:24px 6vw;display:flex;justify-content:space-between;gap:20px;flex
 <div class="dial-options" role="group" aria-label="Select listening character"><button class="dial-option" data-tone="deep" aria-pressed="true">01 &nbsp; Deep</button><button class="dial-option" data-tone="balanced" aria-pressed="false">02 &nbsp; Balanced</button><button class="dial-option" data-tone="airy" aria-pressed="false">03 &nbsp; Airy</button></div>
 <div class="chamber-meta"><span>THE AURIX SOUND STUDY</span><span id="chamber-code">01 / 03</span></div></div>
 </div>
-<p class="chamber-footnote">An immersive visual interpretation of three sound moods — not an audio test or a claim about measured headphone tuning. Original AURIX listening samples will complete this experience.</p>
-</section><section class="section engineering"><img src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="Close detail of AURIX headphone craftsmanship" loading="lazy"><div class="engineering-copy"><div class="kicker">03 / BEHIND THE EXPERIENCE</div><h2 class="section-title">The feeling<br>is in the <em>details.</em></h2><p>Materials, fit, proportion and acoustic engineering belong to the same conversation. The Sound Room will bring those details closer — from the touch of the cushions to the decisions inside the earcup.</p><p>We will only present verified AURIX specifications here. No invented driver sizes, codecs or technical claims.</p></div></section>
+<p class="chamber-footnote">These are listening preferences, not claims about measured headphone tuning. Your selection gives the AURIX atelier a creative starting point.</p>
+</section>
+<section class="sound-direction" id="your-direction" aria-live="polite">
+  <div class="direction-index">YOUR SOUND DIRECTION · AURIX / 04</div>
+  <div class="direction-main"><div><span class="direction-label">YOU ARE DRAWN TO</span><h2 id="sound-direction-name">Deep.</h2><p id="sound-direction-copy">A warm, enveloping atmosphere. We will use this as a creative reference when shaping your one-of-one.</p></div>
+  <div class="direction-action"><p>Your choice travels with you. The atelier will see it as part of your private commission brief — alongside your story, materials and personal details.</p><a id="sound-direction-cta" href="bespoke.html?listening=Deep">Carry this into my commission ↗</a></div></div>
+  <div class="direction-foot"><span>01 / DISCOVER</span><span>02 / DEFINE</span><span>03 / CREATE</span></div>
+</section>
+<section class="section engineering"><img src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="Close detail of AURIX headphone craftsmanship" loading="lazy"><div class="engineering-copy"><div class="kicker">03 / BEHIND THE EXPERIENCE</div><h2 class="section-title">The feeling<br>is in the <em>details.</em></h2><p>Materials, fit, proportion and acoustic engineering belong to the same conversation. The Sound Room will bring those details closer — from the touch of the cushions to the decisions inside the earcup.</p><p>We will only present verified AURIX specifications here. No invented driver sizes, codecs or technical claims.</p></div></section>
 <section class="closing"><div class="kicker">04 / YOUR NEXT DISCOVERY</div><h2 class="section-title">Find the piece<br>that feels <em>like yours.</em></h2><p>Now that you have found the character you are drawn to, discover the collection — or imagine something entirely your own.</p><a href="collection.html">Discover the collection &nbsp; ↗</a></section>
 </main>
 <footer><span>© AURIX · MAISON DE SON</span><span>CRAFTED WITH INTENTION</span><a href="bespoke.html">Begin a private commission ↗</a></footer>
@@ -173,6 +193,16 @@ const buttons=[...document.querySelectorAll('[data-tone]')],title=document.getEl
 buttons.forEach(button=>button.addEventListener('click',()=>{const v=states[button.dataset.tone];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));title.textContent=v.title;copy.textContent=v.copy;label.textContent=v.label;code.textContent=v.code;orb.style.filter=v.filter;orb.style.setProperty('--orb-glow',v.glow);orb.animate([{transform:'scale(.94) rotate(-5deg)',opacity:.65},{transform:'scale(1) rotate(0)',opacity:1}],{duration:750,easing:'cubic-bezier(.2,.8,.2,1)'});}));
 const hero=document.querySelector('.hero'),object=document.querySelector('.hero-image');
 if(hero&&object&&matchMedia('(hover:hover) and (pointer:fine)').matches){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;object.style.transform='translate3d('+(-x*16)+'px,'+(-y*13)+'px,0) scale(1.015)';});hero.addEventListener('pointerleave',()=>object.style.transform='');}
+})();
+</script>
+<script id="sound-room-purpose-link">
+(()=> {
+ const names={deep:"Deep",balanced:"Balanced",airy:"Airy"};
+ const copy={deep:"A warm, enveloping atmosphere. We will use this as a creative reference when shaping your one-of-one.",balanced:"A composed, natural atmosphere. We will use this as a creative reference when shaping your one-of-one.",airy:"A lighter, more spacious atmosphere. We will use this as a creative reference when shaping your one-of-one."};
+ const heading=document.getElementById("sound-direction-name"),description=document.getElementById("sound-direction-copy"),link=document.getElementById("sound-direction-cta");
+ function apply(value){const key=names[value]?value:"deep";if(heading)heading.textContent=names[key]+".";if(description)description.textContent=copy[key];if(link)link.href="bespoke.html?listening="+encodeURIComponent(names[key]);}
+ document.querySelectorAll("[data-tone]").forEach(button=>button.addEventListener("click",()=>apply(button.dataset.tone)));
+ apply("deep");
 })();
 </script>
 <script src="maison-motion.js" defer></script>
