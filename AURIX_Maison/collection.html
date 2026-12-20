@@ -39,6 +39,10 @@ a{color:inherit;text-decoration:none}
 .intro>p{color:#5d554a;max-width:390px}
 .film{position:relative}
 .film-stage{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;background:#14120e}
+.film-video-stack{position:absolute;inset:0;z-index:0;overflow:hidden}
+.film-stage:after{z-index:1}
+.film-grain{z-index:2}
+.film-video{z-index:0;display:block;pointer-events:none}
 .film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s cubic-bezier(.2,.7,.2,1);filter:brightness(.68) saturate(.82);will-change:opacity}
 .film-video.ready{opacity:1}
 .film-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,12,10,.72),rgba(13,12,10,.12) 75%),linear-gradient(0deg,rgba(13,12,10,.62),transparent 42%)}
@@ -399,73 +403,70 @@ a{color:inherit;text-decoration:none}
 <footer class="footer"><span>© AURIX · MMXXVI</span><span>Each piece has a story to tell.</span><a href="index.html">Return to the house ↑</a></footer>
 <script>
 (()=>{
- const chapters=[...document.querySelectorAll('.chapter')];
- const stage=document.querySelector('.film-video-stack');
+ const chapters=[...document.querySelectorAll('#the-pieces .chapter')];
+ const stage=document.querySelector('#the-pieces .film-video-stack');
  const bar=document.querySelector('.scroll-progress');
  const nav=document.querySelector('.topbar');
  const caption={kicker:document.getElementById('stage-kicker'),title:document.getElementById('stage-title'),description:document.getElementById('stage-description'),index:document.getElementById('stage-index')};
- const films=[
-  {src:'./media/studio.mp4',kicker:'01 · THE EVERYDAY ICON',title:'Essential',description:'Pure form. Effortless comfort. A considered companion for the everyday, with nothing unnecessary and nothing overlooked.'},
-  {src:'./media/aurix-film-3-scene-1.mp4',kicker:'02 · THE DEFINING PIECE',title:'Signature',description:'A personal point of view, expressed through material and detail. Distinctive finishes meet a silhouette that never needs to announce itself.'},
-  {src:'./media/aurix-film-3-scene-3.mp4',kicker:'03 · THE ONE-OF-ONE',title:'Bespoke',description:'An idea becomes an object that belongs to one person alone. Your references, your chosen materials, your signature — brought together by the AURIX atelier.'}
- ];
- let active=0,frame=0;
- const started=new Set();
+ if(!stage||!chapters.length)return;
+ const films=chapters.map((chapter,i)=>({
+  src:chapter.dataset.video,
+  kicker:chapter.querySelector('.chapter-meta')?.textContent||'',
+  title:['Essential','Signature','Bespoke'][i]||'AURIX',
+  description:chapter.querySelector('p')?.textContent||''
+ }));
+ let active=-1,frame=0;
  const videos=films.map((film,index)=>{
   const video=document.createElement('video');
   video.className='film-video';
-  video.muted=true;video.defaultMuted=true;video.playsInline=true;video.preload='auto';video.loop=true;
+  video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload=index===0?'auto':'metadata';
   video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');
-  video.src=film.src;stage.appendChild(video);
-  video.addEventListener('canplay',()=>{if(index===0&&!started.has(0))selectFilm(0)});
+  video.src=film.src;
+  stage.appendChild(video);
   return video;
  });
- function updateCaption(index){
+ function selectFilm(index){
+  if(index<0||index>=videos.length||index===active)return;
+  const previous=active;
+  active=index;
+  const next=videos[index];
+  next.classList.add('ready');
+  if(next.readyState<2)next.load();
+  next.play().catch(()=>{});
+  if(previous>=0)videos[previous].classList.remove('ready');
   const film=films[index];
   caption.kicker.textContent=film.kicker;
   caption.title.textContent=film.title;
   caption.description.textContent=film.description;
-  caption.index.textContent=String(index+1).padStart(2,'0')+' / 03';
- }
- function selectFilm(index){
-  if(index<0||index>=videos.length)return;
-  active=index;
-  videos.forEach((video,i)=>video.classList.toggle('ready',i===index));
-  const video=videos[index];
-  if(!started.has(index)){
-   started.add(index);
-   video.currentTime=0;
-  }
-  video.play().catch(()=>{});
-  updateCaption(index);
+  caption.index.textContent=String(index+1).padStart(2,'0')+' / '+String(films.length).padStart(2,'0');
   chapters.forEach((chapter,i)=>chapter.querySelector('.chapter-copy')?.classList.toggle('reveal-in',i===index));
  }
- function nearestChapter(){
-  const mid=innerHeight*.52;let chosen=0,dist=Infinity;
+ function findCurrentChapter(){
+  const focus=innerHeight*.52;
+  let chosen=0,best=Number.POSITIVE_INFINITY;
   chapters.forEach((chapter,i)=>{
    const rect=chapter.getBoundingClientRect();
-   const d=Math.abs(rect.top+rect.height*.5-mid);
-   if(d<dist){dist=d;chosen=i}
+   const center=rect.top+Math.min(rect.height,innerHeight)*.5;
+   const distance=Math.abs(center-focus);
+   if(distance<best){best=distance;chosen=i;}
   });
   return chosen;
  }
  function onScroll(){
   frame=0;
   const y=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;
-  bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
-  nav.classList.toggle('scrolled',y>60);
-  const next=nearestChapter();
-  if(next!==active)selectFilm(next);
+  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+  nav?.classList.toggle('scrolled',y>60);
+  selectFilm(findCurrentChapter());
  }
- addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(onScroll)},{passive:true});
- addEventListener('resize',()=>{if(!frame)frame=requestAnimationFrame(onScroll)},{passive:true});
+ function requestUpdate(){if(!frame)frame=requestAnimationFrame(onScroll);}
+ addEventListener('scroll',requestUpdate,{passive:true});
+ addEventListener('resize',requestUpdate,{passive:true});
  document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden)videos.forEach((video,i)=>{if(started.has(i))video.play().catch(()=>{})});
+  if(!document.hidden&&active>=0)videos[active].play().catch(()=>{});
  });
- updateCaption(0);
  selectFilm(0);
  onScroll();
- // Scroll selects the visible film and crossfades the image; playback itself is never scrubbed or paused.
 })();
 </script>
 
