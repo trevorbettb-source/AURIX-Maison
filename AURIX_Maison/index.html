@@ -192,12 +192,11 @@ header::before,header::after{content:none!important;display:none!important}
 .campaign-copy h1,.campaign-copy h2{margin:0;color:#eee8dd;font:400 clamp(4rem,10.2vw,10.5rem)/.82 'Cormorant Garamond',Georgia,serif;letter-spacing:-.055em}
 .campaign-copy em{font-style:italic;color:#c7b69b}
 .campaign-copy p{margin:30px 0 0;color:#c8beb0;font:400 clamp(1rem,1.45vw,1.25rem)/1.55 'Cormorant Garamond',Georgia,serif;letter-spacing:.015em}
-.campaign-scene[data-scene="0"]{align-items:flex-end;justify-content:flex-start;padding:0 8vw 15vh}
-.campaign-scene[data-scene="0"] .campaign-copy{max-width:1100px}
-.campaign-scene[data-scene="0"] .campaign-kicker{margin-left:1vw}
-.campaign-scene[data-scene="0"] h1{font-size:clamp(4.4rem,11.5vw,11.5rem);max-width:10ch}
-.campaign-scene[data-scene="0"] h1 span{display:block}
-.campaign-scene[data-scene="0"] h1 em{display:inline-block;margin-left:1.2em}
+.campaign-scene[data-scene="0"]{align-items:center;justify-content:flex-start;padding:8vh 9vw}
+.campaign-scene[data-scene="0"] .campaign-copy{max-width:1180px}
+.campaign-scene[data-scene="0"] .campaign-kicker{margin-left:0}
+.campaign-scene[data-scene="0"] h1{font-size:clamp(4.2rem,9.4vw,9.6rem);max-width:12ch;line-height:.86}
+.campaign-scene[data-scene="0"] h1 em{display:inline;font-family:'Italiana',Georgia,serif;font-weight:400;margin-left:0}
 .campaign-scene[data-scene="1"]{justify-content:flex-end;text-align:right}
 .campaign-scene[data-scene="1"] .campaign-copy{width:min(1000px,84vw)}
 .campaign-scene[data-scene="1"] h2{font-size:clamp(4rem,9.6vw,9.8rem);max-width:10ch;margin-left:auto}
@@ -219,9 +218,8 @@ header::before,header::after{content:none!important;display:none!important}
 .campaign-progress,.campaign-caption,.campaign-index,.campaign-top{display:none!important}
 @media(max-width:700px){
  .campaign-scene{padding:8vh 25px}
- .campaign-scene[data-scene="0"]{padding:0 25px 15vh}
- .campaign-scene[data-scene="0"] h1{font-size:clamp(4rem,15vw,7rem);line-height:.88}
- .campaign-scene[data-scene="0"] h1 em{margin-left:.25em}
+ .campaign-scene[data-scene="0"]{padding:8vh 25px;align-items:center}
+ .campaign-scene[data-scene="0"] h1{font-size:clamp(3.6rem,12.5vw,6.8rem);line-height:.92;max-width:12ch}
  .campaign-scene[data-scene="1"]{text-align:left}
  .campaign-scene[data-scene="1"] .campaign-copy{width:100%}
  .campaign-scene[data-scene="1"] h2{font-size:clamp(3.8rem,14vw,6.5rem);margin:0}
@@ -237,7 +235,7 @@ header::before,header::after{content:none!important;display:none!important}
   <div class="campaign-track">
    <div class="campaign-stage">
     <div class="campaign-scenes">
-     <section class="campaign-scene" data-scene="0"><div class="campaign-copy"><span class="campaign-kicker">A question of identity</span><h1><span>Why should your</span><span>headpiece look like</span><em>everyone else's?</em></h1><p>Some things were never meant to be ordinary.</p></div></section>
+     <section class="campaign-scene" data-scene="0"><div class="campaign-copy"><span class="campaign-kicker">A question of identity</span><h1>Why should your headpiece<br>look like <em>everyone else's?</em></h1><p>Some things were never meant to be ordinary.</p></div></section>
      <section class="campaign-scene" data-scene="1"><div class="campaign-copy"><span class="campaign-kicker">Consider this</span><h2>Why wear something never made <em>with you in mind?</em></h2><p>What if every detail began with you?</p></div></section>
      <section class="campaign-scene" data-scene="2"><div class="campaign-copy"><span class="campaign-kicker">A different possibility</span><h2>What if your identity could become <em>a creation?</em></h2><p>And what if there could never be another?</p></div></section>
      <section class="campaign-scene campaign-end" data-scene="3"><div class="campaign-copy"><span class="campaign-kicker">For those who were never meant to follow</span><h2 class="campaign-wordmark">AURIX</h2><p>The art of being the only one.</p><button class="campaign-enter" id="aurix-enter">Enter the maison <span aria-hidden="true">↗</span></button></div></section>
