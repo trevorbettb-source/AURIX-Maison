@@ -670,7 +670,7 @@ const downloadButton=document.getElementById('downloadBrief');if(downloadButton)
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const key='aurix-transition-destination';
  const pageFor=path=>{const name=(path||'').split('/').pop().toLowerCase();if(name==='collection.html')return 'collection';if(name==='bespoke.html')return 'bespoke';if(name==='atelier.html')return 'sound';return 'maison'};
- const labels={maison:'AURIX  /  MAISON',collection:'AURIX  /  THE COLLECTION',sound:'AURIX  /  SOUND ROOM',bespoke:'AURIX  /  BESPOKE'};
+ const labels={maison:'AURIX  /  MAISON',collection:'AURIX  /  PIECES',sound:'AURIX  /  SOUND ROOM',bespoke:'AURIX  /  BESPOKE'};
  const build=page=>{
   const el=document.createElement('div');el.className='aurix-transition aurix-transition--'+page;el.setAttribute('aria-hidden','true');
   let visual='';
