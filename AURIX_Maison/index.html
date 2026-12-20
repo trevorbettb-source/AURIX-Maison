@@ -317,7 +317,7 @@ header::before,header::after{content:none!important;display:none!important}
   const max=Math.max(1,campaignScroll.scrollHeight-campaignScroll.clientHeight);
   const p=campaignScroll.scrollTop/max;
   scenes.forEach((scene,i)=>{
-   const center=sceneStops[i],fadeIn=smoothstep(center-.17,center-.045,p),fadeOut=1-smoothstep(center+.045,center+.17,p);
+   const center=sceneStops[i],fadeIn=smoothstep(center-.17,center-.045,p),fadeOut=i===scenes.length-1?1:1-smoothstep(center+.045,center+.17,p);
    const opacity=Math.min(fadeIn,fadeOut);
    const local=(p-center)/.17;
    let x=0,y=(1-fadeIn)*42-fadeOut*35,scale=.975+opacity*.025,blur=(1-opacity)*7;
