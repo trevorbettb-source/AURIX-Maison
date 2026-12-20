@@ -183,8 +183,9 @@ header::before,header::after{content:none!important;display:none!important}
 .manifesto-screen{height:100svh;min-height:620px;position:relative;display:grid;place-items:center;padding:100px 9vw 90px;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;text-align:center;isolation:isolate}
 .manifesto-screen:before{content:"";position:absolute;inset:8%;border:1px solid #c4a77a20;pointer-events:none}
 .manifesto-screen:after{content:attr(data-index);position:absolute;right:7vw;bottom:7vh;font:italic 14px var(--serif);letter-spacing:.12em;color:#b99a6977}
-.manifesto-screen .manifesto-content{width:min(100%,1100px);position:relative;z-index:1;opacity:.16;transform:translateY(48px) scale(.985);filter:blur(8px);transition:opacity 1s var(--ease),transform 1.15s var(--ease),filter 1s var(--ease)}
-.manifesto-screen.is-active .manifesto-content{opacity:1;transform:none;filter:none}
+.manifesto-screen .manifesto-content{width:min(100%,1100px);position:relative;z-index:1;opacity:0;transform:translateY(34px) scale(.985);filter:blur(12px);transition:opacity .85s var(--ease),transform 1s var(--ease),filter .85s var(--ease);will-change:opacity,transform,filter}
+.manifesto-screen.is-active .manifesto-content{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.manifesto-screen:not(.is-active) .manifesto-content{pointer-events:none}
 .manifesto-kicker{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:#b99a69;margin-bottom:clamp(32px,7vh,70px)}
 .manifesto-question{font:400 clamp(3.3rem,8.7vw,9rem)/.94 var(--serif);letter-spacing:-.045em;max-width:12ch;margin:0 auto;color:#eee5d6}
 .manifesto-question em{color:#c9ad80}
