@@ -183,23 +183,34 @@ header::before,header::after{content:none!important;display:none!important}
 .manifesto-screen{height:100svh;min-height:620px;position:relative;display:grid;place-items:center;padding:100px 9vw 90px;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;text-align:center;isolation:isolate}
 .manifesto-screen:before{content:"";position:absolute;inset:8%;border:1px solid #c4a77a20;pointer-events:none}
 .manifesto-screen:after{content:attr(data-index);position:absolute;right:7vw;bottom:7vh;font:italic 14px var(--serif);letter-spacing:.12em;color:#b99a6977}
-.manifesto-screen .manifesto-content{width:min(100%,1100px);position:relative;z-index:1;opacity:0;transform:translateY(34px) scale(.985);filter:blur(12px);transition:opacity .85s var(--ease),transform 1s var(--ease),filter .85s var(--ease);will-change:opacity,transform,filter}
-.manifesto-screen.is-active .manifesto-content{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-.manifesto-screen:not(.is-active) .manifesto-content{pointer-events:none}
-.manifesto-kicker{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:#b99a69;margin-bottom:clamp(32px,7vh,70px)}
-.manifesto-question{font:400 clamp(3.3rem,8.7vw,9rem)/.94 var(--serif);letter-spacing:-.045em;max-width:12ch;margin:0 auto;color:#eee5d6}
-.manifesto-question em{color:#c9ad80}
-.manifesto-screen .manifesto-index{margin-top:42px;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:#a99a83}
+.manifesto-screen .manifesto-content{width:min(100%,1100px);position:relative;z-index:1;opacity:1;transform:none;filter:none}
+.manifesto-screen:not(.is-active) .manifesto-content{visibility:hidden;pointer-events:none}
+.manifesto-screen.is-active .manifesto-content{visibility:visible}
+.manifesto-kicker{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:#b99a69;margin-bottom:clamp(32px,7vh,70px);opacity:0;transform:translateY(14px);}
+.manifesto-question{font:400 clamp(3.3rem,8.7vw,9rem)/.94 var(--serif);letter-spacing:-.045em;max-width:12ch;margin:0 auto;color:#eee5d6;opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(34px);}
+.manifesto-question em{color:#c9ad80;display:inline-block;}
+.manifesto-screen .manifesto-index{margin-top:42px;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:#a99a83;opacity:0;transform:translateY(12px);}
+.manifesto-screen.is-active .manifesto-kicker{animation:manifesto-kicker-in .8s cubic-bezier(.2,.75,.2,1) .12s forwards}
+.manifesto-screen.is-active .manifesto-question{animation:manifesto-type-reveal 1.25s cubic-bezier(.16,1,.3,1) .28s forwards}
+.manifesto-screen.is-active .manifesto-question em{animation:manifesto-accent-in 1.1s cubic-bezier(.16,1,.3,1) .72s both}
+.manifesto-screen.is-active .manifesto-index{animation:manifesto-kicker-in .75s cubic-bezier(.2,.75,.2,1) .82s forwards}
+@keyframes manifesto-kicker-in{to{opacity:1;transform:translateY(0)}}
+@keyframes manifesto-type-reveal{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(34px)}65%{opacity:1}100%{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+@keyframes manifesto-accent-in{0%{transform:translateY(12px);filter:brightness(1.8)}100%{transform:translateY(0);filter:brightness(1)}}
 .manifesto-final .manifesto-content{width:min(100%,1000px)}
-.manifesto-wordmark{font:400 clamp(5.5rem,16vw,15rem)/.78 var(--serif);letter-spacing:-.075em;margin:0;color:#e8ddca}
-.manifesto-line{font:italic clamp(1.2rem,2.5vw,2rem) var(--serif);color:#c9ad80;margin:30px 0 46px}
+.manifesto-wordmark{font:400 clamp(5.5rem,16vw,15rem)/.78 var(--serif);letter-spacing:-.075em;margin:0;color:#e8ddca;opacity:0;transform:scale(.94);clip-path:inset(0 0 100% 0)}
+.manifesto-final.is-active .manifesto-wordmark{animation:manifesto-type-reveal 1.35s cubic-bezier(.16,1,.3,1) .2s forwards,manifesto-wordmark-space 1.4s cubic-bezier(.16,1,.3,1) .2s both}
+@keyframes manifesto-wordmark-space{to{letter-spacing:-.045em;transform:scale(1)}}
+.manifesto-line{font:italic clamp(1.2rem,2.5vw,2rem) var(--serif);color:#c9ad80;margin:30px 0 46px;opacity:0;transform:translateY(16px)}
+.manifesto-final.is-active .manifesto-line{animation:manifesto-kicker-in .9s cubic-bezier(.2,.75,.2,1) .75s forwards}
+.manifesto-final.is-active .manifesto-enter{animation:manifesto-kicker-in .9s cubic-bezier(.2,.75,.2,1) 1s forwards;opacity:0}
 .manifesto-enter{appearance:none;border:1px solid #c9ad80;background:transparent;color:#f1e7d6;padding:20px 30px;min-height:58px;font:400 9px var(--sans);letter-spacing:.23em;text-transform:uppercase;cursor:pointer;transition:background .45s,color .45s,letter-spacing .45s,transform .45s}
 .manifesto-enter:hover{background:#c9ad80;color:#171512;letter-spacing:.28em;transform:translateY(-3px)}
 .manifesto-scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:#a99a83;white-space:nowrap}
 #preloader.waiting{opacity:0;visibility:hidden;pointer-events:none}
 #preloader{z-index:3100}
 @media(max-width:700px){.manifesto-screen{min-height:580px;padding:90px 25px 80px}.manifesto-screen:before{inset:5%}.manifesto-question{font-size:clamp(3.2rem,13vw,5.8rem)}.manifesto-screen:after{right:8vw;bottom:6vh}}
-@media(prefers-reduced-motion:reduce){#aurix-opening{scroll-behavior:auto}.manifesto-screen .manifesto-content{opacity:1;transform:none;filter:none;transition:none}}
+@media(prefers-reduced-motion:reduce){#aurix-opening{scroll-behavior:auto}.manifesto-screen .manifesto-content,.manifesto-kicker,.manifesto-question,.manifesto-screen .manifesto-index,.manifesto-wordmark,.manifesto-line,.manifesto-enter{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;clip-path:none!important;animation:none!important}}
 </style>
 <div id="aurix-opening" aria-label="AURIX introduction">
  <section class="manifesto-screen is-active" data-index="01">
