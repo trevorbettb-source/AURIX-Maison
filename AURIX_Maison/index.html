@@ -240,16 +240,59 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
  .campaign-copy .campaign-wordmark{font-size:clamp(6rem,25vw,10rem)}
 }
 @media(prefers-reduced-motion:reduce){.campaign-scroll{scroll-behavior:auto}.campaign-scene{filter:none!important;transform:none!important}}
+
+/* AURIX campaign — quiet tension, editorial scale, distinct reveals */
+#aurix-opening{background:#17140f;color:#eee8dd}
+.campaign-stage{background:#17140f}
+.campaign-stage:before{background:radial-gradient(ellipse at 72% 48%,#8a704022 0%,transparent 46%),linear-gradient(112deg,#17140f 0%,#211b14 58%,#18150f 100%)}
+.campaign-stage:after{content:"";position:absolute;inset:clamp(14px,2.2vw,30px);border:1px solid #c9b99a22;pointer-events:none}
+.campaign-scene:before{content:attr(data-ghost);position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(12rem,32vw,34rem)/.7 'Italiana',Georgia,serif;letter-spacing:-.09em;color:#eee8dd;opacity:.035;white-space:nowrap;pointer-events:none}
+.campaign-copy{z-index:1}
+.campaign-kicker{display:flex;align-items:center;gap:14px;color:#c5b69e;letter-spacing:.3em;font-size:8px}
+.campaign-kicker:before{content:"";display:block;width:34px;height:1px;background:#b99a69;opacity:.8}
+.campaign-copy h1,.campaign-copy h2{font-size:clamp(4.6rem,10.1vw,10.8rem);line-height:.8;letter-spacing:-.065em;text-wrap:balance}
+.campaign-copy em{color:#c9b18b}
+.campaign-copy p{font-size:clamp(1.05rem,1.5vw,1.35rem);color:#d0c5b5;max-width:34ch}
+.campaign-scene[data-scene="0"] .campaign-copy{max-width:1120px}
+.campaign-scene[data-scene="0"] h1{font-size:clamp(4.8rem,10vw,10.4rem);max-width:11ch;line-height:.82}
+.campaign-scene[data-scene="0"] .campaign-kicker{margin-bottom:clamp(28px,5vh,54px)}
+.campaign-scene[data-scene="0"] p{margin-left:5px}
+.campaign-scene[data-scene="1"] .campaign-copy{width:min(1060px,86vw)}
+.campaign-scene[data-scene="1"] h2{font-size:clamp(4.4rem,9.2vw,9.6rem);max-width:10ch;line-height:.83}
+.campaign-scene[data-scene="1"] .campaign-kicker{justify-content:flex-end}
+.campaign-scene[data-scene="1"] p{margin-right:5px}
+.campaign-scene[data-scene="2"] .campaign-copy{width:min(1240px,92vw)}
+.campaign-scene[data-scene="2"] h2{font-size:clamp(4.8rem,11.3vw,11.7rem);max-width:10ch;line-height:.79}
+.campaign-scene[data-scene="2"] .campaign-kicker{justify-content:center}
+.campaign-scene[data-scene="2"] p{margin:42px auto 0}
+.campaign-end .campaign-kicker{justify-content:center}
+.campaign-copy .campaign-wordmark{font-size:clamp(8rem,24vw,22rem);line-height:.66;letter-spacing:-.09em;color:#eee8dd}
+.campaign-end .campaign-copy p{font-size:clamp(1.2rem,2vw,1.7rem);letter-spacing:.08em;color:#c9b18b}
+.campaign-enter{margin-top:clamp(42px,7vh,76px);padding:0 0 15px;border-bottom:1px solid #b99a69;color:#eee8dd;letter-spacing:.25em}
+.campaign-enter span{display:inline-block;margin-left:18px;color:#c9b18b;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.campaign-enter:hover{letter-spacing:.32em}
+.campaign-enter:hover span{transform:translate(5px,-4px)}
+@media(max-width:700px){
+ .campaign-stage:after{inset:12px}
+ .campaign-scene:before{font-size:58vw}
+ .campaign-scene[data-scene="0"] h1{font-size:clamp(3.9rem,13vw,6.8rem);line-height:.9}
+ .campaign-scene[data-scene="1"] .campaign-kicker{justify-content:flex-start}
+ .campaign-scene[data-scene="1"] h2{font-size:clamp(3.8rem,13.4vw,6.7rem);max-width:10ch}
+ .campaign-scene[data-scene="2"] h2{font-size:clamp(4rem,14.4vw,7.2rem)}
+ .campaign-scene[data-scene="2"] .campaign-kicker{justify-content:center}
+ .campaign-copy p{max-width:27ch}
+ .campaign-end .campaign-copy p{font-size:1.05rem}
+}
 </style>
 <div id="aurix-opening" aria-label="AURIX introduction">
  <div class="campaign-scroll" id="campaign-scroll">
   <div class="campaign-track">
    <div class="campaign-stage">
     <div class="campaign-scenes">
-     <section class="campaign-scene" data-scene="0"><div class="campaign-copy"><span class="campaign-kicker">A question of identity</span><h1>Why should your headpiece<br>look like <em>everyone else's?</em></h1><p>Some things were never meant to be ordinary.</p></div></section>
-     <section class="campaign-scene" data-scene="1"><div class="campaign-copy"><span class="campaign-kicker">Consider this</span><h2>Why wear something never made <em>with you in mind?</em></h2><p>What if every detail began with you?</p></div></section>
-     <section class="campaign-scene" data-scene="2"><div class="campaign-copy"><span class="campaign-kicker">A different possibility</span><h2>What if your identity could become <em>a creation?</em></h2><p>And what if there could never be another?</p></div></section>
-     <section class="campaign-scene campaign-end" data-scene="3"><div class="campaign-copy"><span class="campaign-kicker">For those who were never meant to follow</span><h2 class="campaign-wordmark">AURIX</h2><p>The art of being the only one.</p><button class="campaign-enter" id="aurix-enter">Enter the maison <span aria-hidden="true">↗</span></button></div></section>
+     <section class="campaign-scene" data-scene="0" data-ghost="ONE"><div class="campaign-copy"><span class="campaign-kicker">A question of identity</span><h1>Why should your headpiece<br>look like <em>everyone else's?</em></h1><p>Some things were never meant to be ordinary.</p></div></section>
+     <section class="campaign-scene" data-scene="1" data-ghost="YOURS"><div class="campaign-copy"><span class="campaign-kicker">Consider this</span><h2>Why wear something never made <em>with you in mind?</em></h2><p>What if every detail began with you?</p></div></section>
+     <section class="campaign-scene" data-scene="2" data-ghost="ONLY"><div class="campaign-copy"><span class="campaign-kicker">A different possibility</span><h2>What if your identity could become <em>a creation?</em></h2><p>And what if there could never be another?</p></div></section>
+     <section class="campaign-scene campaign-end" data-scene="3" data-ghost="AURIX"><div class="campaign-copy"><span class="campaign-kicker">For those who were never meant to follow</span><h2 class="campaign-wordmark">AURIX</h2><p>The art of being the only one.</p><button class="campaign-enter" id="aurix-enter">Enter the maison <span aria-hidden="true">↗</span></button></div></section>
     </div>
    </div>
   </div>
@@ -326,17 +369,27 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
   scenes.forEach((scene,i)=>{
    const center=sceneStops[i],fadeIn=smoothstep(center-.17,center-.045,p),fadeOut=i===scenes.length-1?1:1-smoothstep(center+.045,center+.17,p);
    const opacity=Math.min(fadeIn,fadeOut);
-   const local=(p-center)/.17;
+   const reveal=smoothstep(center-.13,center+.025,p);
    let x=0,y=(1-fadeIn)*42-fadeOut*35,scale=.975+opacity*.025,blur=(1-opacity)*7;
-   if(i===0){x=(1-fadeIn)*-42-fadeOut*-28;scale=.97+opacity*.03}
-   if(i===1){x=(1-fadeIn)*55-fadeOut*35;y=(1-fadeIn)*12-fadeOut*28}
-   if(i===2){scale=.91+opacity*.09;y=(1-fadeIn)*30-fadeOut*30;blur=(1-opacity)*9}
-   if(i===3){scale=.94+opacity*.06;y=(1-fadeIn)*25;blur=(1-opacity)*8}
+   if(i===0){x=(1-fadeIn)*-88-fadeOut*-36;scale=.965+opacity*.035;blur=(1-opacity)*5}
+   if(i===1){x=(1-fadeIn)*112-fadeOut*42;y=(1-fadeIn)*8-fadeOut*32;scale=.98+opacity*.02}
+   if(i===2){y=(1-fadeIn)*88-fadeOut*64;scale=.88+opacity*.12;blur=(1-opacity)*10}
+   if(i===3){y=(1-fadeIn)*48;scale=.84+opacity*.16;blur=(1-opacity)*8}
    scene.style.opacity=String(opacity);
    scene.style.visibility=opacity>.002?'visible':'hidden';
    scene.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
    scene.style.filter='blur('+blur+'px)';
    scene.style.pointerEvents=opacity>.85?'auto':'none';
+   const heading=scene.querySelector('h1,h2'),kicker=scene.querySelector('.campaign-kicker'),copy=scene.querySelector('p'),cta=scene.querySelector('.campaign-enter');
+   if(heading){
+    if(i===0){heading.style.clipPath='inset(0 '+((1-reveal)*100)+'% 0 0)';heading.style.opacity=String(.35+.65*reveal)}
+    if(i===1){heading.style.transform='translate3d('+((1-reveal)*74)+'px,0,0)';heading.style.opacity=String(reveal)}
+    if(i===2){heading.style.transform='scale('+(0.88+reveal*.12)+')';heading.style.opacity=String(reveal)}
+    if(i===3){heading.style.letterSpacing=(.24-reveal*.33)+'em';heading.style.opacity=String(reveal)}
+   }
+   if(kicker)kicker.style.opacity=String(smoothstep(center-.16,center-.035,p));
+   if(copy)copy.style.opacity=String(smoothstep(center-.09,center+.04,p));
+   if(cta)cta.style.opacity=String(smoothstep(center-.015,center+.075,p));
   });
  };
  const requestCampaignPaint=()=>{if(!campaignFrame)campaignFrame=requestAnimationFrame(paintCampaign)};
