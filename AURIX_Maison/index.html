@@ -338,11 +338,19 @@ header::before,header::after{content:none!important;display:none!important}
  enter?.addEventListener('click',()=>{
   if(enter.disabled)return;
   enter.disabled=true;
-  if(campaignScroll)campaignScroll.style.overflow='hidden';
   opening?.classList.add('entered');
+  opening?.setAttribute('aria-hidden','true');
   preloader?.classList.remove('waiting','done');
-  const begin=()=>setTimeout(finish,reduce?100:1550);
-  if(document.readyState==='complete')begin();else addEventListener('load',begin,{once:true});
+  const revealMaison=()=>{
+   if(opening){opening.style.pointerEvents='none';opening.style.display='none';}
+   if(campaignScroll)campaignScroll.style.overflowY='auto';
+   document.documentElement.style.overflow='';
+   document.body.style.overflow='';
+   document.body.style.position='';
+   window.scrollTo({top:0,left:0,behavior:'instant'});
+   finish();
+  };
+  window.setTimeout(revealMaison,reduce?0:1200);
  });
  const menu=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
  menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close −':'Menu +'});
