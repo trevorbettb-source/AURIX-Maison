@@ -242,13 +242,15 @@ footer{padding:24px 6vw;display:flex;justify-content:space-between;gap:20px;flex
 }
 </style>
 
-\n<style id="sound-room-film-sequence">
+
+<style id="sound-room-film-sequence">
 .chamber-film-sequence{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .chamber-film-sequence .chamber-background-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1);filter:brightness(.58) saturate(.72) contrast(1.08)}
 .chamber-film-sequence .chamber-background-film.is-active{opacity:.68}
 @media(max-width:700px){.chamber-film-sequence .chamber-background-film{object-position:58% center}.chamber-film-sequence .chamber-background-film.is-active{opacity:.56}}
 @media(prefers-reduced-motion:reduce){.chamber-film-sequence{display:none!important}}
-</style>\n
+</style>
+
 <style id="aurix-three-distinct-film-placements">
 .hero{isolation:isolate}
 .hero>.aurix-section-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2;opacity:.78;filter:brightness(.68) saturate(.78);pointer-events:none}
@@ -338,7 +340,7 @@ buttons.forEach(button=>button.addEventListener('click',()=>{const item=profiles
  const headings=[...document.querySelectorAll('.hero h1,.section-title,.direction-main h2,.chamber-controls h3')];
  headings.forEach(heading=>{
   if(heading.classList.contains('type-reveal'))return;
-  const lines=heading.innerHTML.split(/<br\\s*\\/?\\s*>/i);
+  const lines=heading.innerHTML.split(/<br\s*\/?\s*>/i);
   heading.innerHTML=lines.map((line,i)=>'<span class="type-line" style="--line-delay:'+Math.min(i*145,290)+'ms">'+line+'</span>').join('');
   heading.classList.add('type-reveal');
  });
@@ -391,7 +393,8 @@ if(hero&&object&&matchMedia('(hover:hover) and (pointer:fine)').matches){hero.ad
  apply("deep");
 })();
 </script>
-\n<script id="sound-room-film-sequence-controller">
+
+<script id="sound-room-film-sequence-controller">
 (()=> {
  const films=[...document.querySelectorAll('.chamber-film-sequence video')];
  if(films.length!==2)return;
@@ -420,7 +423,8 @@ if(hero&&object&&matchMedia('(hover:hover) and (pointer:fine)').matches){hero.ad
  });
  films[0].play().catch(()=>{});
 })();
-</script>\n<script src="maison-motion.js" defer></script>
+</script>
+<script src="maison-motion.js" defer></script>
 <script id="aurix-page-navigation">
 (()=> {
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
