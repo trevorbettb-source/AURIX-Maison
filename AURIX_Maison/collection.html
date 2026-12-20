@@ -399,7 +399,6 @@ a{color:inherit;text-decoration:none}
 <footer class="footer"><span>© AURIX · MMXXVI</span><span>Each piece has a story to tell.</span><a href="index.html">Return to the house ↑</a></footer>
 <script>
 (()=>{
- const chapters=[...document.querySelectorAll('.chapter')];
  const stage=document.querySelector('.film-video-stack');
  const bar=document.querySelector('.scroll-progress');
  const nav=document.querySelector('.topbar');
@@ -409,48 +408,67 @@ a{color:inherit;text-decoration:none}
   {src:'./media/aurix-film-3-scene-1.mp4',kicker:'02 · THE DEFINING PIECE',title:'Signature',description:'A personal point of view, expressed through material and detail. Distinctive finishes meet a silhouette that never needs to announce itself.'},
   {src:'./media/aurix-film-3-scene-3.mp4',kicker:'03 · THE ONE-OF-ONE',title:'Bespoke',description:'An idea becomes an object that belongs to one person alone. Your references, your chosen materials, your signature — brought together by the AURIX atelier.'}
  ];
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let active=-1,previousActive=-1,scrollFrame=0,idleTimer=0,scrolling=false;
- const videos=films.map((f,i)=>{
-  const v=document.createElement('video');v.className='film-video';v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.src=f.src;stage.appendChild(v);
-  v.addEventListener('canplay',()=>{v.dataset.ready='true';if(i===active){v.classList.add('ready');if(previousActive>=0)videos[previousActive].classList.remove('ready');if(scrolling)playWhileScrolling()}});
-  v.addEventListener('play',()=>{if(i!==active||!scrolling||reduced)v.pause()});
-  return v;
+ let active=0;
+ let started=false;
+ const videos=films.map((film,index)=>{
+  const video=document.createElement('video');
+  video.className='film-video';
+  video.muted=true;
+  video.defaultMuted=true;
+  video.playsInline=true;
+  video.autoplay=true;
+  video.preload='auto';
+  video.setAttribute('muted','');
+  video.setAttribute('playsinline','');
+  video.setAttribute('aria-hidden','true');
+  video.src=film.src;
+  stage.appendChild(video);
+  video.addEventListener('canplay',()=>{if(index===0&&!started)startFilm(0)});
+  video.addEventListener('ended',()=>{if(index===active)startFilm((active+1)%videos.length)});
+  return video;
  });
- const pauseAll=()=>videos.forEach(v=>{if(!v.paused)v.pause()});
- const playWhileScrolling=()=>{
-  if(reduced||document.hidden||active<0||videos[active].dataset.ready!=='true')return;
-  videos[active].playbackRate=1;videos[active].play().catch(()=>{});
- };
- const loadChapter=n=>{
-  if(n===active)return;
-  const previous=active;previousActive=previous;active=n;
-  if(previous>=0)videos[previous].pause();
-  if(videos[n].dataset.ready==='true'){videos.forEach((v,i)=>v.classList.toggle('ready',i===n));previousActive=-1;}
-  const f=films[n];caption.kicker.textContent=f.kicker;caption.title.textContent=f.title;caption.description.textContent=f.description;caption.index.textContent=String(n+1).padStart(2,'0')+' / 03';
-  chapters.forEach((chapter,i)=>chapter.querySelector('.chapter-copy').classList.toggle('reveal-in',i===n));
-  if(scrolling)playWhileScrolling();
- };
- const nearestChapter=()=>{
-  const mid=innerHeight*.52;let chosen=0,dist=Infinity;
-  chapters.forEach((chapter,i)=>{const r=chapter.getBoundingClientRect();const d=Math.abs(r.top+r.height*.5-mid);if(d<dist){dist=d;chosen=i}});
-  return chosen;
- };
- const onScrollFrame=()=>{
-  scrollFrame=0;
-  const y=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;
+ function updateCaption(index){
+  const film=films[index];
+  caption.kicker.textContent=film.kicker;
+  caption.title.textContent=film.title;
+  caption.description.textContent=film.description;
+  caption.index.textContent=String(index+1).padStart(2,'0')+' / 03';
+ }
+ function startFilm(index){
+  const next=videos[index];
+  if(!next)return;
+  const previous=active;
+  active=index;
+  const begin=()=>{
+   next.currentTime=0;
+   next.play().then(()=>{
+    started=true;
+    next.classList.add('ready');
+    updateCaption(index);
+    if(previous!==index)setTimeout(()=>videos[previous]?.classList.remove('ready'),650);
+   }).catch(()=>{});
+  };
+  if(next.readyState>=3)begin();
+  else{
+   next.addEventListener('canplay',begin,{once:true});
+   next.load();
+  }
+ }
+ videos.forEach((video,index)=>video.addEventListener('playing',()=>{
+  if(index===active)video.classList.add('ready');
+ }));
+ updateCaption(0);
+ const updatePageChrome=()=>{
+  const y=window.scrollY;
+  const max=document.documentElement.scrollHeight-innerHeight;
   bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
   nav.classList.toggle('scrolled',y>60);
-  const next=nearestChapter();if(next!==active)loadChapter(next);
-  scrolling=true;playWhileScrolling();
-  clearTimeout(idleTimer);idleTimer=setTimeout(()=>{scrolling=false;pauseAll()},170);
  };
- addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(onScrollFrame)},{passive:true});
- addEventListener('resize',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(onScrollFrame)},{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll()});
- document.querySelectorAll('.chapter-copy').forEach(el=>el.classList.remove('reveal-in'));
- loadChapter(0);
- })();
+ addEventListener('scroll',updatePageChrome,{passive:true});
+ addEventListener('resize',updatePageChrome,{passive:true});
+ updatePageChrome();
+ // Playback is an autonomous playlist: scrolling never seeks, pauses, reverses or changes clips.
+})();
 </script>
 
 <script id="aurix-one-way-reveal-observer">
