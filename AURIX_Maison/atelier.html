@@ -201,6 +201,32 @@ footer{padding:24px 6vw;display:flex;justify-content:space-between;gap:20px;flex
 }
 </style>
 
+
+<style id="sound-room-button-twist">
+/* Give the listening choices a deliberate 3D turning motion. */
+.dial-options{perspective:900px}
+.dial-option{
+ transform-style:preserve-3d;
+ backface-visibility:visible;
+ transition:transform .8s cubic-bezier(.2,.75,.2,1),color .45s ease,background .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.dial-option:hover{
+ transform:perspective(700px) rotateY(-13deg) rotateX(5deg) translateY(-3px);
+}
+.dial-option:nth-child(2):hover{transform:perspective(700px) rotateY(0deg) rotateX(-6deg) translateY(-3px)}
+.dial-option:nth-child(3):hover{transform:perspective(700px) rotateY(13deg) rotateX(5deg) translateY(-3px)}
+.dial-option[aria-pressed=true]{
+ transform:perspective(700px) rotateY(0deg) rotateX(0deg) translateY(-2px);
+}
+.dial-option:active{
+ transform:perspective(700px) rotateY(180deg) scale(.97);
+ transition-duration:.45s;
+}
+@media(prefers-reduced-motion:reduce){
+ .dial-option,.dial-option:hover,.dial-option:nth-child(2):hover,.dial-option:nth-child(3):hover,.dial-option[aria-pressed=true],.dial-option:active{transform:none!important;transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><a class="wordmark" href="index.html">AURIX</a><nav class="nav"><a href="index.html">Maison</a><a href="collection.html">Collection</a><a href="atelier.html" aria-current="page">Sound Room</a><a href="bespoke.html">Bespoke ↗</a></nav></header>
