@@ -295,19 +295,19 @@
       <div class="box-selection" role="group" aria-label="Choose a presentation box">
         <input type="hidden" id="boxFinish" name="Presentation box" value="Midnight black">
         <button type="button" class="box-option is-selected" data-box-value="Midnight black" aria-pressed="true">
-          <span class="box-film-wrap"><video class="box-film" muted loop playsinline preload="none" aria-label="Midnight black AURIX presentation film"><source src="./media/Midnight%20black.mp4" type="video/mp4"></video></span>
+          <span class="box-film-wrap"><video class="box-film" muted loop playsinline preload="metadata" aria-label="Midnight black AURIX presentation film"><source src="./media/Midnight%20black.mp4" type="video/mp4"></video></span>
           <span class="box-option-copy"><strong>Midnight black</strong><small>Deep black · signature finish</small></span><i>✓</i>
         </button>
         <button type="button" class="box-option" data-box-value="Warm ivory" aria-pressed="false">
-          <span class="box-film-wrap"><video class="box-film" muted loop playsinline preload="none" aria-label="Warm ivory AURIX presentation film"><source src="./media/Warm%20ivory.mp4" type="video/mp4"></video></span>
+          <span class="box-film-wrap"><video class="box-film" muted loop playsinline preload="metadata" aria-label="Warm ivory AURIX presentation film"><source src="./media/Warm%20ivory.mp4" type="video/mp4"></video></span>
           <span class="box-option-copy"><strong>Warm ivory</strong><small>Soft ivory · understated elegance</small></span><i>✓</i>
         </button>
         <button type="button" class="box-option" data-box-value="Deep espresso" aria-pressed="false">
-          <span class="box-film-wrap"><video class="box-film" muted loop playsinline preload="none" aria-label="Deep espresso AURIX presentation film"><source src="./media/Deep%20espresso.mp4" type="video/mp4"></video></span>
+          <span class="box-film-wrap"><video class="box-film" muted loop playsinline preload="metadata" aria-label="Deep espresso AURIX presentation film"><source src="./media/Deep%20espresso.mp4" type="video/mp4"></video></span>
           <span class="box-option-copy"><strong>Deep espresso</strong><small>Rich brown · warm and tactile</small></span><i>✓</i>
         </button>
         <button type="button" class="box-option" data-box-value="Champagne-toned" aria-pressed="false">
-          <span class="box-film-wrap"><video class="box-film" muted loop playsinline preload="none" aria-label="Champagne AURIX presentation film"><source src="./media/Champagne.mp4" type="video/mp4"></video></span>
+          <span class="box-film-wrap"><video class="box-film" muted loop playsinline preload="metadata" aria-label="Champagne AURIX presentation film"><source src="./media/Champagne.mp4" type="video/mp4"></video></span>
           <span class="box-option-copy"><strong>Champagne-toned</strong><small>Muted metallic · considered detail</small></span><i>✓</i>
         </button>
         <button type="button" class="box-option box-option-propose" data-box-value="Let the atelier propose" aria-pressed="false">
@@ -463,6 +463,7 @@ const showStep=index=>{
  if(commissionLayout)commissionLayout.classList.toggle('is-story-step',currentStep===0);
  const storyVideo=document.querySelector('.story-film-video');
  if(storyVideo){if(currentStep===0&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const p=storyVideo.play();if(p&&p.catch)p.catch(()=>{});}else storyVideo.pause();}
+  if(currentStep===3)activateBoxFilms();
 
  stepCounter.textContent=String(currentStep+1).padStart(2,'0')+' / 05';
  stepTitle.textContent=stepNames[currentStep];
@@ -494,16 +495,17 @@ const updateRecord=()=>{
 };
 
 
-// Packaging films: load and play only while the presentation choices are in view.
+// Packaging films: explicitly initialise when the presentation step opens.
 const boxFilms=[...document.querySelectorAll('.box-film')];
-if('IntersectionObserver' in window){
- const boxFilmObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  const video=entry.target;
-  if(entry.isIntersecting){video.load();video.play().catch(()=>{});}
-  else video.pause();
- }),{rootMargin:'120px 0px',threshold:.12});
- boxFilms.forEach(video=>boxFilmObserver.observe(video));
-}else{boxFilms.forEach(video=>{video.load();video.play().catch(()=>{});});}
+function activateBoxFilms(){
+ if(currentStep!==3)return;
+ boxFilms.forEach(video=>{
+  if(!video.dataset.initialised){video.dataset.initialised='true';video.load();}
+  if(video.readyState>=2)video.play().catch(()=>{});
+  else if(!video.dataset.playReady){video.dataset.playReady='true';video.addEventListener('loadeddata',()=>{if(currentStep===3)video.play().catch(()=>{});},{once:true});}
+ });
+}
+boxFilms.forEach(video=>video.addEventListener('error',()=>video.closest('.box-film-wrap')?.classList.add('film-unavailable')));
 
 // Presentation box selection
 const boxChoices=[...document.querySelectorAll('.box-option')];
