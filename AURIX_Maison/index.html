@@ -108,6 +108,11 @@ footer span,footer a:last-child{font-size:8px;letter-spacing:.24em;text-transfor
  .archive-visual img{height:430px}.archive-note{right:10px}.closing{min-height:70vh}footer{flex-wrap:wrap}footer span{order:3;width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
+
+/* Maison header: remove the pale strip completely; let the navigation sit directly over the hero. */
+#header,header#header,header#header.scrolled{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#f5efe5!important}
+#header::before,#header::after,header#header::before,header#header::after{content:none!important;display:none!important}
+#mainNav,#mainNav.open{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
 </style>
 </head>
 <body>
