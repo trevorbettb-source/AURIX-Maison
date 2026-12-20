@@ -111,17 +111,7 @@ a{color:inherit;text-decoration:none}
 
 
 <!-- AURIX cross-page cinematic transition -->
-<style id="aurix-page-transitions">
-@view-transition{navigation:auto}
-::view-transition-group(root){animation-duration:680ms;animation-timing-function:cubic-bezier(.22,.7,.18,1)}
-::view-transition-old(root){animation:aurix-page-out 260ms cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:aurix-page-in 680ms cubic-bezier(.18,.72,.22,1) both}
-@keyframes aurix-page-out{to{opacity:0;transform:scale(1.008)}}
-@keyframes aurix-page-in{from{opacity:0;transform:scale(.992)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){
- ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
-}
-</style>
+
 
 <style id="aurix-clean-scroll-motion">
 /* Scroll-linked chapter reveal: the animation is driven by scroll position,
@@ -354,6 +344,19 @@ a{color:inherit;text-decoration:none}
  }
 }
 </style>
+<style id="aurix-windmill-transitions">
+.aurix-page-windmill{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:0;overflow:hidden;transform:translateZ(0)}
+.aurix-page-windmill::before{content:"";position:absolute;inset:-12%;background:conic-gradient(from 0deg at 50% 50%,#2b241c 0deg 88deg,#e9e1d3 90deg 178deg,#b79a70 180deg 268deg,#403326 270deg 358deg);transform:rotate(0deg) scale(1.12);box-shadow:0 0 90px #17130f30}
+.aurix-page-windmill::after{content:"";position:absolute;width:clamp(54px,8vw,104px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #f4ecdfaa;border-radius:50%;box-shadow:0 0 0 10px #f4ecdf12,0 0 55px #17130f30}
+.aurix-page-windmill.is-out{opacity:1}
+.aurix-page-windmill.is-out::before{animation:aurix-windmill-close .72s cubic-bezier(.7,0,.2,1) both}
+.aurix-page-windmill.is-in{opacity:1;animation:aurix-windmill-fade .92s cubic-bezier(.2,.7,.2,1) .08s both}
+.aurix-page-windmill.is-in::before{transform:rotate(90deg) scale(1.12);animation:aurix-windmill-open .92s cubic-bezier(.2,.7,.2,1) .08s both}
+@keyframes aurix-windmill-close{0%{transform:rotate(-35deg) scale(.72)}55%{transform:rotate(28deg) scale(1.03)}100%{transform:rotate(90deg) scale(1.18)}}
+@keyframes aurix-windmill-open{0%{transform:rotate(-90deg) scale(1.18)}100%{transform:rotate(0deg) scale(.72)}}
+@keyframes aurix-windmill-fade{0%{opacity:1}76%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.aurix-page-windmill,.aurix-page-windmill::before{animation:none!important;display:none!important}}
+</style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -442,6 +445,9 @@ a{color:inherit;text-decoration:none}
  },{threshold:0.01,rootMargin:'0px 0px -4% 0px'});
  [...groups,...chapterItems,archiveTrigger].filter(Boolean).forEach(el=>observer.observe(el));
 })();
+</script>
+<script id="aurix-windmill-navigation">
+(()=>{const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;const key='aurix-windmill-enter';const make=()=>{let el=document.querySelector('.aurix-page-windmill');if(!el){el=document.createElement('div');el.className='aurix-page-windmill';el.setAttribute('aria-hidden','true');document.body.appendChild(el)}return el};if(!reduce&&sessionStorage.getItem(key)==='1'){sessionStorage.removeItem(key);const el=make();el.classList.add('is-in');window.setTimeout(()=>el.remove(),1150)}document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!u.pathname.toLowerCase().endsWith('.html')||(u.pathname===location.pathname&&u.hash))return;if(u.href===location.href)return;e.preventDefault();sessionStorage.setItem(key,'1');const el=make();el.classList.add('is-out');window.setTimeout(()=>{location.href=u.href},680)},true)})();
 </script>
 </body>
 </html>
