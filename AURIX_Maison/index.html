@@ -245,6 +245,11 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
 }
 @media(prefers-reduced-motion:reduce){.campaign-scroll{scroll-behavior:auto}.campaign-scene{filter:none!important;transform:none!important}}
 
+/* First question: render complete typography from frame one; no clipping/mid-reveal */
+.campaign-scene[data-scene="0"]{overflow:visible}
+.campaign-scene[data-scene="0"] .campaign-copy,
+.campaign-scene[data-scene="0"] h1{overflow:visible!important;clip-path:none!important;mask:none!important;-webkit-mask:none!important}
+.campaign-scene[data-scene="0"] h1{opacity:1!important;transform:none!important;animation:none!important;max-width:14ch!important;line-height:.94!important}
 /* AURIX campaign — quiet tension, editorial scale, distinct reveals */
 #aurix-opening{background:#17140f;color:#eee8dd}
 .campaign-stage{background:#17140f}
@@ -388,7 +393,7 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
    scene.style.pointerEvents=opacity>.85?'auto':'none';
    const heading=scene.querySelector('h1,h2'),kicker=scene.querySelector('.campaign-kicker'),copy=scene.querySelector('p'),cta=scene.querySelector('.campaign-enter');
    if(heading){
-    if(i===0){heading.style.clipPath='inset(0 0% 0 0)';heading.style.opacity='1'}
+    if(i===0){heading.style.setProperty('clip-path','none','important');heading.style.setProperty('opacity','1','important');heading.style.setProperty('transform','none','important')}
     if(i===1){heading.style.transform='translate3d('+((1-reveal)*74)+'px,0,0)';heading.style.opacity=String(reveal)}
     if(i===2){heading.style.transform='scale('+(0.88+reveal*.12)+')';heading.style.opacity=String(reveal)}
     if(i===3){heading.style.letterSpacing=(.24-reveal*.33)+'em';heading.style.opacity=String(reveal)}
@@ -401,7 +406,7 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
  const requestCampaignPaint=()=>{if(!campaignFrame)campaignFrame=requestAnimationFrame(paintCampaign)};
  campaignScroll?.addEventListener('scroll',requestCampaignPaint,{passive:true});
  addEventListener('resize',requestCampaignPaint);
- if(scenes.length){paintCampaign()}
+ if(scenes.length){if(campaignScroll)campaignScroll.scrollTop=0;paintCampaign()}
  enter?.addEventListener('click',()=>{
   if(enter.disabled)return;
   enter.disabled=true;
