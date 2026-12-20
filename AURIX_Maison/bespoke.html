@@ -318,8 +318,7 @@ const updateRecord=()=>{
  }
 };
 Object.values(fields).forEach(field=>{if(field)field.addEventListener('input',updateRecord),field.addEventListener('change',updateRecord);});
-const cards=[...document.querySelectorAll('.design-card')],theme=document.getElementById('themeInput');
-cards.forEach(card=>card.addEventListener('click',()=>{cards.forEach(c=>c.setAttribute('aria-pressed',String(c===card)));theme.value=card.dataset.theme;updateRecord();}));
+cards.forEach(card=>card.addEventListener('click',updateRecord));
 updateRecord();showStep(0);
 if(form&&result&&resultText)form.addEventListener('submit',async e=>{
  e.preventDefault();if(!form.reportValidity())return;
