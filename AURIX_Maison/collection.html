@@ -15,8 +15,8 @@
 html{scroll-behavior:smooth;background:var(--ink)}
 body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300}
 a{color:inherit;text-decoration:none}
-.topbar{height:82px;position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid rgba(238,232,220,.12);background:rgba(23,21,16,.42);backdrop-filter:blur(12px);transition:background .35s}
-.topbar.scrolled{background:rgba(23,21,16,.88)}
+.topbar{height:82px;position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:0;background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;transition:background .35s}
+.topbar.scrolled{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important}
 .brand{font:2rem var(--serif);letter-spacing:.2em}
 .top-links{display:flex;gap:2.3rem;align-items:center;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase}
 .top-links a{opacity:.8;transition:opacity .25s}.top-links a:hover{opacity:1}
