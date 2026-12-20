@@ -63,7 +63,7 @@ nav{display:flex;align-items:center;gap:clamp(16px,2.7vw,40px)}nav a{font-size:9
 .film-index{font-size:8px;letter-spacing:.28em;color:var(--champagne);text-transform:uppercase}
 .materials{display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center;background:#d9cbb7}
 .material-image{position:relative;min-height:560px;overflow:hidden;background:#b8a58b}
-.material-image img{width:100%;height:100%;min-height:560px;object-fit:cover;display:block;mix-blend-mode:multiply;opacity:.94}
+.material-image img,.material-image video{width:100%;height:100%;min-height:560px;object-fit:cover;display:block;mix-blend-mode:multiply;opacity:.94}
 .material-copy .display{font-size:clamp(4rem,8vw,7.8rem)}
 .material-copy p{font-size:13px;line-height:2.1;color:#5f5548;max-width:400px;margin:28px 0}
 .destinations{background:var(--paper2)}
@@ -72,7 +72,7 @@ nav{display:flex;align-items:center;gap:clamp(16px,2.7vw,40px)}nav a{font-size:9
 .section-heading p{max-width:270px;font-size:12px;line-height:2;color:#746a5d}
 .destination-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#9d896a55}
 .destination{position:relative;min-height:470px;overflow:hidden;background:#332a20;color:#f3ebdf;display:flex;align-items:flex-end;padding:clamp(25px,4vw,58px);isolation:isolate}
-.destination img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.68) saturate(.75);transition:transform 1.1s var(--ease),filter .8s}
+.destination img,.destination>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.68) saturate(.75);transition:transform 1.1s var(--ease),filter .8s}
 .destination video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;filter:brightness(.72) saturate(.78);transition:opacity .8s,transform 1.1s var(--ease)}
 .destination.film-live video{opacity:1}
 .destination:hover video{transform:scale(1.045)}
@@ -83,7 +83,7 @@ nav{display:flex;align-items:center;gap:clamp(16px,2.7vw,40px)}nav a{font-size:9
 .destination .text-link{font-size:8px}
 .archive{background:#e1d6c5;display:grid;grid-template-columns:.8fr 1.2fr;gap:10vw;align-items:center}
 .archive-visual{position:relative}
-.archive-visual img{display:block;width:100%;height:560px;object-fit:cover;object-position:center}
+.archive-visual img,.archive-visual video{display:block;width:100%;height:560px;object-fit:cover;object-position:center}
 .archive-note{position:absolute;right:-20px;bottom:25px;background:var(--paper2);padding:18px 22px;font:italic 20px var(--serif);box-shadow:0 15px 45px #21190d1a}
 .archive-copy p{max-width:390px;font-size:13px;line-height:2.1;color:#655b4e;margin:28px 0}
 .closing{min-height:78vh;background:#28231d;color:#f0e8da;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 25px;position:relative;overflow:hidden}
@@ -104,7 +104,7 @@ footer span,footer a:last-child{font-size:8px;letter-spacing:.24em;text-transfor
  .section-pad{padding:88px 25px}.intro,.manifesto,.materials,.archive{grid-template-columns:1fr;gap:35px}.intro-copy{grid-column:1;margin-top:0}.display{font-size:clamp(4rem,15vw,6.5rem)}
  .manifesto{min-height:auto}.film-chapter{height:100svh;min-height:650px}.film-caption{display:block;bottom:45px}.film-caption h2{font-size:clamp(4rem,15vw,6.5rem)}.film-caption p{margin-top:20px}
  .material-image,.material-image img{min-height:430px;height:430px}.section-heading{display:block}.section-heading p{margin-top:22px}.destination-grid{grid-template-columns:1fr}.destination{min-height:420px}
- .archive-visual img{height:430px}.archive-note{right:10px}.closing{min-height:70vh}footer{flex-wrap:wrap}footer span{order:3;width:100%}
+ .archive-visual img,.archive-visual video{height:430px}.archive-note{right:10px}.closing{min-height:70vh}footer{flex-wrap:wrap}footer span{order:3;width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
 
@@ -281,18 +281,18 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
  <div class="film-caption"><div><span class="film-index">02 — THE CRAFT</span><h2>Made with<br><em>intention.</em></h2></div><p>Every line, surface and finish is considered. The craft is not an afterthought. It is the point.</p></div>
 </section>
 <section class="materials section-pad" id="materials">
- <div class="material-image reveal"><img src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="AURIX headphones, shown in close detail" loading="lazy"></div>
+ <div class="material-image reveal"><video autoplay muted loop playsinline preload="metadata" aria-label="Champagne silver finish detail"><source src="media/Champagne Silver.mp4" type="video/mp4"></video></div>
  <div class="material-copy"><span class="eyebrow reveal">03 — MATERIALS, CONSIDERED</span><h2 class="display reveal">Feel the<br><em>difference.</em></h2><p class="reveal">From the touch of the cushion to the quiet glow of a metal finish, every material brings its own character. The smallest details are often the ones that stay with you.</p><a class="text-link reveal" href="atelier.html">Enter the Sound Room <span>↗</span></a></div>
 </section>
 <section class="destinations section-pad" id="discover">
  <div class="section-heading"><div><span class="eyebrow reveal">THE AURIX WORLD</span><h2 class="display reveal">Find your<br><em>expression.</em></h2></div><p class="reveal">Two ways into the world of AURIX. Each one reveals a different part of the story.</p></div>
  <div class="destination-grid">
-  <a class="destination reveal" href="atelier.html"><img src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="" loading="lazy"><div><span class="number">01 / THE LISTENING ROOM</span><h3>The<br>Sound Room</h3><span class="text-link">Explore the craft ↗</span></div></a>
+  <a class="destination reveal" href="atelier.html"><video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="media/studio.mp4" type="video/mp4"></video><div><span class="number">01 / THE LISTENING ROOM</span><h3>The<br>Sound Room</h3><span class="text-link">Explore the craft ↗</span></div></a>
   <a class="destination reveal destination-bespoke-film" href="bespoke.html"><img src="media/aurix-film-poster.jpg" alt="" loading="lazy"><video autoplay muted loop playsinline preload="metadata" poster="media/aurix-film-poster.jpg" aria-hidden="true"><source src="media/aurix-discovery-muted.mp4" type="video/mp4"></video><div><span class="number">02 / YOUR ONE OF ONE</span><h3>Bespoke</h3><span class="text-link">Begin a commission ↗</span></div></a>
  </div>
 </section>
 <section class="archive section-pad" id="signature">
- <div class="archive-visual reveal"><img src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="AURIX headphone design detail" loading="lazy"><div class="archive-note">A story in every detail.</div></div>
+ <div class="archive-visual reveal"><video autoplay muted loop playsinline preload="metadata" aria-label="AURIX leather cushion craftsmanship"><source src="media/cushion.mp4" type="video/mp4"></video><div class="archive-note">A story in every detail.</div></div>
  <div class="archive-copy"><span class="eyebrow reveal">THE AURIX SIGNATURE</span><h2 class="display reveal">Made to be<br><em>remembered.</em></h2><p class="reveal">AURIX is more than a listening object. It is a personal piece, shaped by the materials you choose, the details you keep and the story you give it.</p><a class="text-link reveal" href="bespoke.html">Make it your own <span>↗</span></a></div>
 </section>
 <section class="closing">
