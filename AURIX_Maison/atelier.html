@@ -23,18 +23,21 @@ main{max-width:1240px;margin:auto;padding:60px 6vw 100px}.intro{display:grid;gri
 <link rel="stylesheet" href="maison-reframe.css">
 
 <!-- AURIX cross-page cinematic transition -->
-<style id="aurix-page-transitions">
-@view-transition{navigation:auto}
-::view-transition-group(root){animation-duration:680ms;animation-timing-function:cubic-bezier(.22,.7,.18,1)}
-::view-transition-old(root){animation:aurix-page-out 260ms cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:aurix-page-in 680ms cubic-bezier(.18,.72,.22,1) both}
-@keyframes aurix-page-out{to{opacity:0;transform:scale(1.008)}}
-@keyframes aurix-page-in{from{opacity:0;transform:scale(.992)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){
- ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
-}
-</style>
 
+
+<style id="aurix-windmill-transitions">
+.aurix-page-windmill{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:0;overflow:hidden;transform:translateZ(0)}
+.aurix-page-windmill::before{content:"";position:absolute;inset:-12%;background:conic-gradient(from 0deg at 50% 50%,#2b241c 0deg 88deg,#e9e1d3 90deg 178deg,#b79a70 180deg 268deg,#403326 270deg 358deg);transform:rotate(0deg) scale(1.12);box-shadow:0 0 90px #17130f30}
+.aurix-page-windmill::after{content:"";position:absolute;width:clamp(54px,8vw,104px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #f4ecdfaa;border-radius:50%;box-shadow:0 0 0 10px #f4ecdf12,0 0 55px #17130f30}
+.aurix-page-windmill.is-out{opacity:1}
+.aurix-page-windmill.is-out::before{animation:aurix-windmill-close .72s cubic-bezier(.7,0,.2,1) both}
+.aurix-page-windmill.is-in{opacity:1;animation:aurix-windmill-fade .92s cubic-bezier(.2,.7,.2,1) .08s both}
+.aurix-page-windmill.is-in::before{transform:rotate(90deg) scale(1.12);animation:aurix-windmill-open .92s cubic-bezier(.2,.7,.2,1) .08s both}
+@keyframes aurix-windmill-close{0%{transform:rotate(-35deg) scale(.72)}55%{transform:rotate(28deg) scale(1.03)}100%{transform:rotate(90deg) scale(1.18)}}
+@keyframes aurix-windmill-open{0%{transform:rotate(-90deg) scale(1.18)}100%{transform:rotate(0deg) scale(.72)}}
+@keyframes aurix-windmill-fade{0%{opacity:1}76%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.aurix-page-windmill,.aurix-page-windmill::before{animation:none!important;display:none!important}}
+</style>
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html">AURIX</a><a href="collection.html">Return to the collection ↗</a></header>
@@ -71,4 +74,7 @@ main{max-width:1240px;margin:auto;padding:60px 6vw 100px}.intro{display:grid;gri
 (()=>{const state={model:'THE ONE',material:'Black leather',wrapping:'Midnight black'};let step=0;const steps=[...document.querySelectorAll('.step')],bars=[...document.querySelectorAll('.progress span')];function render(){steps.forEach((s,i)=>s.classList.toggle('active',i===step));bars.forEach((b,i)=>b.classList.toggle('active',i<=step));if(step===3){document.getElementById('sum-model').textContent=state.model;document.getElementById('sum-material').textContent=state.material;document.getElementById('sum-wrap').textContent=state.wrapping;document.getElementById('sum-signature').textContent=document.getElementById('signature').value||'Not specified';document.getElementById('summary-title').textContent=state.model;window.scrollTo({top:0,behavior:'smooth'})}}function choose(group,key){document.querySelectorAll('#'+group+' .choice').forEach(b=>{b.classList.toggle('selected',b.dataset.value===state[key])})}document.querySelectorAll('#models .choice').forEach(b=>b.addEventListener('click',()=>{state.model=b.dataset.value;choose('models','model')}));document.querySelectorAll('#materials .choice').forEach(b=>b.addEventListener('click',()=>{state.material=b.dataset.value;choose('materials','material')}));document.querySelectorAll('#wrappings .choice').forEach(b=>b.addEventListener('click',()=>{state.wrapping=b.dataset.value;choose('wrappings','wrapping')}));document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{if(step<3){step++;render()}}));document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>{if(step>0){step--;render()}}));document.getElementById('signature').addEventListener('input',e=>{document.getElementById('sum-signature').textContent=e.target.value||'Not specified'});document.getElementById('send').addEventListener('click',()=>{const name=document.getElementById('customer').value.trim(),email=document.getElementById('email').value.trim();if(!name||!email||!document.getElementById('email').checkValidity()){alert('Please enter your name and a valid email address.');return}const rows=[['Name',name],['Email',email],['Location',document.getElementById('location').value],['Piece',state.model],['Material',state.material],['Presentation',state.wrapping],['Personal detail',document.getElementById('signature').value||'Not specified']];const body=rows.map(([k,v])=>k+': '+v).join('\n');const subject='AURIX private composition enquiry — '+name;window.location.href='mailto:trevorbettb@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});render()})();
 </script>
 <script src="maison-motion.js" defer></script>
+<script id="aurix-windmill-navigation">
+(()=>{const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;const key='aurix-windmill-enter';const make=()=>{let el=document.querySelector('.aurix-page-windmill');if(!el){el=document.createElement('div');el.className='aurix-page-windmill';el.setAttribute('aria-hidden','true');document.body.appendChild(el)}return el};if(!reduce&&sessionStorage.getItem(key)==='1'){sessionStorage.removeItem(key);const el=make();el.classList.add('is-in');window.setTimeout(()=>el.remove(),1150)}document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!u.pathname.toLowerCase().endsWith('.html')||(u.pathname===location.pathname&&u.hash))return;if(u.href===location.href)return;e.preventDefault();sessionStorage.setItem(key,'1');const el=make();el.classList.add('is-out');window.setTimeout(()=>{location.href=u.href},680)},true)})();
+</script>
 </body></html>
