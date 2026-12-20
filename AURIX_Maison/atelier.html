@@ -169,6 +169,38 @@ footer{padding:24px 6vw;display:flex;justify-content:space-between;gap:20px;flex
 .sound-orb,.sound-orb:before,.sound-orb:after,.orb-core,.orb-core:before,.orb-core:after,.orb-sweep{animation:none!important;box-shadow:none!important;transform:none!important}
 @media(max-width:700px){.chamber-typography{min-height:300px}.chamber-typography-title{font-size:clamp(3.2rem,14vw,5rem)}}
 </style>
+
+<style id="sound-room-button-motion">
+/* Quiet, tactile motion for every interactive control in the Sound Room. */
+.dial-option{
+ position:relative;isolation:isolate;overflow:hidden;
+ transition:color .45s ease,background .45s ease,border-color .45s ease,transform .45s cubic-bezier(.2,.75,.2,1),box-shadow .45s ease;
+}
+.dial-option:before{
+ content:"";position:absolute;z-index:-1;inset:0;
+ background:linear-gradient(110deg,transparent 20%,#fff5 48%,transparent 76%);
+ transform:translateX(-130%);transition:transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.dial-option:hover{transform:translateY(-4px);border-color:#d2b98e;color:#f0e7d9;box-shadow:0 12px 30px #0003}
+.dial-option:hover:before{transform:translateX(130%)}
+.dial-option[aria-pressed=true]{transform:translateY(-2px);box-shadow:0 8px 24px #0003,inset 0 0 0 1px #e8d3ad55}
+.dial-option[aria-pressed=true]:before{opacity:.25;transform:translateX(130%)}
+.dial-option:active{transform:translateY(1px) scale(.975);transition-duration:.12s}
+.dial-option:focus-visible,.text-link:focus-visible,.direction-action a:focus-visible,.closing a:focus-visible{
+ outline:1px solid #e0c393;outline-offset:5px;
+}
+.text-link,.direction-action a,.closing a,.nav a:last-child{
+ position:relative;transition:color .35s ease,border-color .35s ease,letter-spacing .35s ease,transform .35s ease;
+}
+.text-link:hover,.direction-action a:hover,.closing a:hover{color:#e2c99f;border-color:#e2c99f;letter-spacing:.24em;transform:translateX(4px)}
+.nav a:last-child:hover{background:#c4a477;color:#211b15;transform:translateY(-2px);box-shadow:0 8px 24px #0003}
+@media(prefers-reduced-motion:reduce){
+ .dial-option,.text-link,.direction-action a,.closing a,.nav a:last-child{transition:none!important}
+ .dial-option:hover,.dial-option:active,.text-link:hover,.direction-action a:hover,.closing a:hover,.nav a:last-child:hover{transform:none!important}
+ .dial-option:before{display:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><a class="wordmark" href="index.html">AURIX</a><nav class="nav"><a href="index.html">Maison</a><a href="collection.html">Collection</a><a href="atelier.html" aria-current="page">Sound Room</a><a href="bespoke.html">Bespoke ↗</a></nav></header>
