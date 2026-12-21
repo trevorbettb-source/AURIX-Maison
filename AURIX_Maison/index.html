@@ -89,8 +89,8 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
 .hero-one .hero-type span{font:clamp(11rem,28vw,35rem)/.72 var(--mono);font-weight:300;letter-spacing:-.13em;color:#e9dfce;white-space:nowrap;text-shadow:0 12px 35px #0006}
 .hero-one .hero-type .left{left:-.06em;top:37%;transform:translateX(var(--left,0));animation:type-arrive-left 1.9s .15s var(--ease) both}
 .hero-one .hero-type .right{right:-.055em;top:37%;font-style:normal;color:#c8ad7d;transform:translateX(var(--right,0));animation:type-arrive-right 1.9s .15s var(--ease) both}
-@keyframes type-arrive-left{from{transform:translateX(-13vw);opacity:0;letter-spacing:-.2em}to{opacity:1}}
-@keyframes type-arrive-right{from{transform:translateX(13vw);opacity:0;letter-spacing:-.2em}to{opacity:1}}
+@keyframes type-arrive-left{from{opacity:0;letter-spacing:-.2em}to{opacity:1;letter-spacing:-.13em}}
+@keyframes type-arrive-right{from{opacity:0;letter-spacing:-.2em}to{opacity:1;letter-spacing:-.13em}}
 .product-window{position:absolute;z-index:3;width:min(63vw,870px);height:75%;display:grid;place-items:center;overflow:hidden;clip-path:inset(0 50% 0 50%);animation:object-window 2.1s .55s var(--ease) forwards}
 @keyframes object-window{to{clip-path:inset(0 0 0 0)}}
 .hero-one .product{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 42px 55px #000b) contrast(1.03);opacity:1;transform:translate3d(0,7vh,0) scale(.78) rotate(-7deg);animation:object-arrive 2.2s .5s var(--ease) forwards;will-change:transform}
@@ -114,6 +114,29 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
  .hero-one .hero-bottom{left:22px;right:22px;bottom:13%}.hero-one .hero-bottom p{max-width:205px;font-size:9px}.hero-handoff{font-size:6px;height:8%}
 }
 
+
+/* MICRO MOTION + SLIDE 01 -> 02 HANDOFF */
+.hero-one{--hero-scroll:0;--hero-exit:0}
+.hero-one .hero-film{transform:translate3d(0,calc(var(--hero-scroll)*-5vh),0) scale(calc(1 + var(--hero-scroll)*.035));transform-origin:center}
+.hero-one .hero-stage{transform:translate3d(0,calc(var(--hero-scroll)*-3vh),0) scale(calc(1 - var(--hero-scroll)*.055));transform-origin:center 48%;transition:none}
+.hero-one .hero-type .left{transform:translate3d(var(--left,0),calc(var(--hero-scroll)*-1.5vh),0) scale(calc(1 - var(--hero-scroll)*.1))}
+.hero-one .hero-type .right{transform:translate3d(var(--right,0),calc(var(--hero-scroll)*1.5vh),0) scale(calc(1 - var(--hero-scroll)*.1))}
+.hero-one .product{transform:translate3d(0,calc(var(--hero-scroll)*-12vh),0) scale(calc(1 - var(--hero-scroll)*.13)) rotate(calc(-1deg + var(--hero-scroll)*3deg))}
+.hero-one .hero-bottom{transform:translate3d(0,calc(var(--hero-scroll)*-24px),0);opacity:calc(1 - var(--hero-scroll)*.7)}
+.hero-one .hero-handoff{opacity:calc(.35 + var(--hero-scroll)*.65);transform:translateY(calc(var(--hero-scroll)*-8px))}
+.micro-system{position:absolute;z-index:6;inset:0;pointer-events:none;color:#d6c39e;font:7px var(--mono);letter-spacing:.2em}
+.micro-tag{position:absolute;left:5.2vw;top:27%;opacity:.72;animation:micro-flicker 5s ease-in-out infinite}
+.micro-dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#d8c49b;box-shadow:0 0 12px #d8c49b;animation:dot-breathe 2.8s ease-in-out infinite}
+.dot-a{left:18%;top:64%}.dot-b{right:21%;top:31%;animation-delay:.7s}.dot-c{right:13%;bottom:25%;animation-delay:1.4s}
+.micro-meter{position:absolute;right:5.2vw;bottom:19%;display:flex;align-items:center;gap:3px;height:18px}
+.micro-meter b{display:block;width:2px;height:5px;background:#c7ad7e;opacity:.7;animation:meter 1.05s ease-in-out infinite alternate}
+.micro-meter b:nth-child(2n){animation-delay:.25s}.micro-meter b:nth-child(3n){animation-delay:.5s}.micro-meter b:nth-child(4n){animation-delay:.75s}
+.micro-cross{position:absolute;left:50%;top:19%;font-size:15px;opacity:.55;animation:cross-turn 14s linear infinite}
+@keyframes dot-breathe{50%{transform:scale(2.2);opacity:.35}}
+@keyframes meter{to{height:16px;opacity:1}}
+@keyframes cross-turn{to{transform:rotate(180deg)}}
+@keyframes micro-flicker{0%,100%{opacity:.4}50%{opacity:.9}}
+@media(max-width:760px){.micro-tag{left:22px;top:24%;font-size:6px}.micro-meter{right:22px;bottom:20%}.micro-cross{top:20%}}
 </style>
 </head>
 <body>
@@ -121,8 +144,8 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
 <header><a class="logo" href="#top">AURIX<small>LA MAISON</small></a><nav id="nav"><a href="#films">Moving image</a><a href="#craft">The making</a><a href="atelier.html">Atelier</a><a href="bespoke.html">Commission ↗</a></nav><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
 <section class="hero hero-one" id="top">
- <div class="hero-film"><video autoplay muted loop playsinline poster="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png"><source src="media/aurix-discovery-muted.mp4" type="video/mp4"></video></div>
- <div class="hero-grids" aria-hidden="true"></div><div class="hero-meta"><span>THE PRIVATE SOUND ATELIER</span><span>NAIROBI / MMXXVI</span></div>
+ <div class="hero-film"><video autoplay muted loop playsinline poster="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png"><source src="media/aurix-film-3-scene-1.mp4" type="video/mp4"></video></div>
+ <div class="hero-grids" aria-hidden="true"></div><div class="micro-system" aria-hidden="true"><span class="micro-tag">SIGNAL / 001</span><i class="micro-dot dot-a"></i><i class="micro-dot dot-b"></i><i class="micro-dot dot-c"></i><span class="micro-meter"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="micro-cross">＋</span></div><div class="hero-meta"><span>THE PRIVATE SOUND ATELIER</span><span>NAIROBI / MMXXVI</span></div>
  <div class="hero-stage"><div class="hero-rings" aria-hidden="true"></div><div class="hero-type" aria-hidden="true"><span class="left">AURI</span><span class="right">X</span></div><div class="product-window"><img class="product" src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="AURIX one-of-one headphones"></div><div class="hero-scan" aria-hidden="true"></div></div>
  <div class="hero-side-note">OBJECT 001 <i></i> A STUDY IN SOUND</div>
  <div class="hero-bottom"><p><strong>Not made to be repeated.</strong>A one-of-one headpiece, commissioned around the person who wears it.</p><div class="scroll-indicator"><i></i> SCROLL TO REVEAL</div></div>
@@ -144,7 +167,7 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,bar=document.getElementById('progress'),manifesto=document.querySelector('.manifesto'),interrupt=document.querySelector('.interruption'),craft=document.querySelector('.one-only'),rail=document.getElementById('filmRail'),sequence=document.querySelector('.film-sequence'),frames=[...document.querySelectorAll('.film-frame')],filmProgress=document.getElementById('filmProgress'),filmNumber=document.getElementById('filmNumber'),nav=document.getElementById('nav'),menu=document.getElementById('menu');let busy=false;
 menu.addEventListener('click',()=>{let o=nav.classList.toggle('open');menu.textContent=o?'CLOSE −':'MENU +';menu.setAttribute('aria-expanded',String(o))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='MENU +'}));
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}}),{threshold:.16});[manifesto,interrupt,craft].forEach(x=>io.observe(x))}else [manifesto,interrupt,craft].forEach(x=>x.classList.add('is-seen'));
-function update(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bar.style.transform='scaleX('+(scrollY/max)+')';const r=sequence.getBoundingClientRect(),travel=sequence.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,travel))),distance=Math.max(0,rail.scrollWidth-innerWidth*.78);rail.style.transform='translate3d('+(-distance*p)+'px,0,0)';frames.forEach((f,i)=>{const c=(i+.5)/frames.length,d=Math.abs(p-c),focus=Math.max(0,1-d*2.2);f.style.transform='scale(' +(.72+focus*.28)+')';f.style.opacity=String(.38+focus*.62)});filmProgress.style.transform='scaleX('+p+')';filmNumber.textContent=String(Math.min(4,Math.floor(p*4)+1)).padStart(2,'0')+' — 04';if(!reduce){const y=Math.min(1,Math.max(0,scrollY/innerHeight));document.querySelector('.hero-type .left').style.setProperty('--left',(-y*22)+'vw');document.querySelector('.hero-type .right').style.setProperty('--right',(y*22)+'vw');document.querySelector('.product').style.transform='translate3d('+(y*-2)+'vw,'+(-y*15)+'vh,0) rotate('+(-1+y*4)+'deg) scale('+(1+y*.2)+')')}busy=false}
+function update(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bar.style.transform='scaleX('+(scrollY/max)+')';const r=sequence.getBoundingClientRect(),travel=sequence.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,travel))),distance=Math.max(0,rail.scrollWidth-innerWidth*.78);rail.style.transform='translate3d('+(-distance*p)+'px,0,0)';frames.forEach((f,i)=>{const c=(i+.5)/frames.length,d=Math.abs(p-c),focus=Math.max(0,1-d*2.2);f.style.transform='scale(' +(.72+focus*.28)+')';f.style.opacity=String(.38+focus*.62)});filmProgress.style.transform='scaleX('+p+')';filmNumber.textContent=String(Math.min(4,Math.floor(p*4)+1)).padStart(2,'0')+' — 04';if(!reduce){const y=Math.min(1,Math.max(0,(innerHeight-document.querySelector('.hero-one').getBoundingClientRect().top)/Math.max(1,innerHeight*.72)));document.querySelector('.hero-one').style.setProperty('--hero-scroll',String(y));document.querySelector('.hero-type .left').style.setProperty('--left',(-y*18)+'vw');document.querySelector('.hero-type .right').style.setProperty('--right',(y*18)+'vw'))}busy=false}
 function onScroll(){if(!busy){requestAnimationFrame(update);busy=true}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',update);update();if(reduce){rail.style.transform='none';frames.forEach(f=>{f.style.transform='none';f.style.opacity='1'})}
 })();
 </script>
