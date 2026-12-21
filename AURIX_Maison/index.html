@@ -27,7 +27,11 @@
 #preloader.loading{pointer-events:auto;opacity:1;visibility:visible;transition:none}
 #preloader.loading .loader-inner{opacity:1}
 #aurix-opening.entered{transition:none;opacity:0;visibility:hidden}
-#preloader.loading .loader-signature{animation:none;clip-path:none!important;opacity:1!important}
+#preloader.loading .loader-signature{animation:aurix-signature-trace 2.8s cubic-bezier(.65,0,.35,1) infinite alternate;clip-path:inset(0 100% 0 0)!important;opacity:1!important}
+#preloader.loading .loader-mark:after{animation:signature-reflection 4.8s ease-in-out infinite}
+#preloader.loading .loader-inner{width:min(50vw,500px)}
+.loader-caption{display:block;margin-top:18px;color:rgba(220,202,171,.58);font-family:'DM Sans',Arial,sans-serif;font-size:8px;letter-spacing:.32em;text-transform:uppercase}
+@keyframes aurix-signature-trace{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
 #preloader.departing .loader-mark:after{animation:none;opacity:0}
 #preloader.departing .loader-signature{animation:none;clip-path:none!important;opacity:1!important}
 #preloader.departing .loader-percentage{opacity:0;transform:translateY(-9px)}
@@ -424,7 +428,7 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
   preloader?.classList.add('loading');
   const percentage=document.getElementById('loaderPercentage');
   const loadingStart=performance.now();
-  const loadingDuration=2960;
+  const loadingDuration=5200;
   const countProgress=now=>{
    const progress=Math.min(1,(now-loadingStart)/loadingDuration);
    if(percentage)percentage.textContent=Math.round(progress*100)+'%';
