@@ -94,7 +94,7 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
 .product-window{position:absolute;z-index:3;width:min(63vw,870px);height:75%;display:grid;place-items:center;overflow:hidden;clip-path:inset(0 50% 0 50%);animation:object-window 2.1s .55s var(--ease) forwards}
 @keyframes object-window{to{clip-path:inset(0 0 0 0)}}
 .hero-one .product{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 42px 55px #000b) contrast(1.03);opacity:1;transform:translate3d(0,7vh,0) scale(.78) rotate(-7deg);animation:object-arrive 2.2s .5s var(--ease) forwards;will-change:transform}
-@keyframes object-arrive{to{transform:translate3d(0,0,0) scale(1) rotate(-1deg)}}
+@keyframes object-arrive{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:drop-shadow(0 42px 55px #000b) contrast(1.03)}}
 .hero-scan{position:absolute;z-index:4;inset:12% 0 10%;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 5.4%,#e7d4b112 5.5% 5.8%,transparent 5.9% 11%);mix-blend-mode:screen;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);animation:scan-drift 13s linear infinite}
 @keyframes scan-drift{to{background-position:0 100vh}}
 .hero-side-note{position:absolute;right:5vw;top:47%;writing-mode:vertical-rl;font:7px var(--mono);letter-spacing:.25em;color:#c7b18d;display:flex;align-items:center;gap:13px}
