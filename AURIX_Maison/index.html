@@ -204,6 +204,8 @@ header::before,header::after{content:none!important;display:none!important}
 html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;position:static!important}
 #aurix-opening.entered{pointer-events:none!important}
 #preloader.done{display:none!important;pointer-events:none!important}
+#preloader.leaving{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.25s ease,visibility 1.25s ease}
+#preloader.leaving .loader-inner{transform:scale(.985);opacity:0;transition:opacity 1.1s ease,transform 1.1s ease}
 /* AURIX — continuous editorial opening */
 #aurix-opening{position:fixed;inset:0;z-index:3000;background:#17140f;color:#eee8dd;overflow:hidden;opacity:1;visibility:visible;transition:opacity 1.15s ease,visibility 1.15s}
 #aurix-opening.entered{opacity:0;visibility:hidden;pointer-events:none}
@@ -419,62 +421,36 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
  campaignScroll?.addEventListener('scroll',requestCampaignPaint,{passive:true});
  addEventListener('resize',requestCampaignPaint);
  if(scenes.length){if(campaignScroll)campaignScroll.scrollTop=0;paintCampaign()}
+ // The loader is now the first screen; the question-led introduction follows it.
+ const percentage=document.getElementById('loaderPercentage');
+ preloader?.classList.remove('waiting','done','departing','leaving');
+ preloader?.classList.add('loading');
+ const loadingStart=performance.now();
+ const loadingDuration=reduce?900:5200;
+ const countProgress=now=>{
+  const progress=Math.min(1,(now-loadingStart)/loadingDuration);
+  if(percentage)percentage.textContent=Math.round(progress*100)+'%';
+  if(progress<1)requestAnimationFrame(countProgress);
+ };
+ requestAnimationFrame(countProgress);
+ window.setTimeout(()=>{
+  if(percentage)percentage.textContent='100%';
+  preloader?.classList.remove('loading');
+  preloader?.classList.add('leaving');
+  window.setTimeout(()=>{finish();},1250);
+ },loadingDuration);
  enter?.addEventListener('click',()=>{
   if(enter.disabled)return;
   enter.disabled=true;
   opening?.classList.add('entered');
   opening?.setAttribute('aria-hidden','true');
-  preloader?.classList.remove('done','waiting','departing');
-  preloader?.classList.add('loading');
-  const percentage=document.getElementById('loaderPercentage');
-  const loadingStart=performance.now();
-  const loadingDuration=5200;
-  const countProgress=now=>{
-   const progress=Math.min(1,(now-loadingStart)/loadingDuration);
-   if(percentage)percentage.textContent=Math.round(progress*100)+'%';
-   if(progress<1&&!reduce)requestAnimationFrame(countProgress);
-  };
-  if(reduce){if(percentage)percentage.textContent='100%';}
-  else requestAnimationFrame(countProgress);
-  const revealMaison=()=>{
-    if(percentage)percentage.textContent='100%';
-    preloader?.classList.remove('loading');
-    preloader?.classList.add('departing');
-    const signature=preloader?.querySelector('.loader-signature');
-    const header=document.querySelector('header');
-    const brandMark=document.querySelector('header .brand img');
-    let flightDuration=0;
-    if(!reduce&&signature&&brandMark){
-     const from=signature.getBoundingClientRect();
-     const to=brandMark.getBoundingClientRect();
-     header?.classList.add('signature-arriving');
-     signature.classList.add('signature-flight-active');
-     signature.style.left=from.left+'px';
-     signature.style.top=from.top+'px';
-     signature.style.width=from.width+'px';
-     signature.style.height=from.height+'px';
-     signature.style.filter='brightness(0) invert(1)';
-     signature.getBoundingClientRect();
-     requestAnimationFrame(()=>{
-      signature.style.left=to.left+'px';
-      signature.style.top=to.top+'px';
-      signature.style.width=to.width+'px';
-      signature.style.height=to.height+'px';
-     });
-     flightDuration=2650;
-    }
-    window.setTimeout(()=>{
-     if(opening){opening.style.pointerEvents='none';opening.style.display='none';}
-     if(campaignScroll)campaignScroll.style.overflowY='auto';
-     document.documentElement.style.overflow='';
-     document.body.style.overflow='';
-     document.body.style.position='';
-     window.scrollTo({top:0,left:0,behavior:'instant'});
-     header?.classList.remove('signature-arriving');
-     finish();
-    },flightDuration);
-   };
-  window.setTimeout(revealMaison,reduce?0:loadingDuration);
+  window.setTimeout(()=>{
+   if(opening){opening.style.pointerEvents='none';opening.style.display='none';}
+   document.documentElement.style.overflow='';
+   document.body.style.overflow='';
+   document.body.style.position='';
+   window.scrollTo({top:0,left:0,behavior:'instant'});
+  },1200);
  });
  const menu=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
  menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close −':'Menu +'});
