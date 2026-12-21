@@ -54,7 +54,7 @@
    const trackX=-(slide*(items.length-1)* (mobile?innerWidth*.76:innerWidth*.29));
    rail.style.setProperty('--ax-track-x',trackX.toFixed(1)+'px');
    section.classList.toggle('ax-film-tabs-open',p>.34);
-   const active=Math.min(items.length-1,Math.floor(p*items.length*1.01));
+   const active=Math.min(items.length-1,Math.floor(slide*items.length));
    items.forEach((item,i)=>{
      item.tab.classList.toggle('is-current',i===active);
      item.tab.style.setProperty('--tab-scale',i===active?'1':'0.92');
