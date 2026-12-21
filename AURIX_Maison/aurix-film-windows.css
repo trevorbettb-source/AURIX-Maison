@@ -64,6 +64,6 @@
  #the-pieces .ax-film-hint{bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){
- #the-pieces .film-stage,#the-pieces .ax-film-interface,#the-pieces .ax-film-track{transform:none!important;opacity:1!important}
+ #the-pieces .film-stage,#the-pieces .ax-film-track{transform:none!important}#the-pieces .ax-film-interface{opacity:0!important}
  #the-pieces .ax-film-tab{transform:none}
 }
