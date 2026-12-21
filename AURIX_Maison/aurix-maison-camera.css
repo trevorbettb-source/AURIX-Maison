@@ -1,0 +1,22 @@
+/* AURIX — continuous Maison camera language */
+#top{--ax-hero-shift:0px}
+#top>video{transform:translate3d(var(--ax-hero-x,0px),var(--ax-hero-y,0px),0) scale(var(--ax-hero-scale,1.025))!important;transform-origin:54% 48%;will-change:transform}
+#top .hero-copy{transform:translate3d(var(--ax-copy-x,0px),var(--ax-copy-y,0px),0);opacity:var(--ax-copy-opacity,1);will-change:transform,opacity}
+#top .hero-scroll{opacity:var(--ax-scroll-opacity,1)}
+#top.ax-rupture:after{opacity:0}
+#philosophy{position:relative;isolation:isolate}
+#philosophy .display{transform:translate3d(var(--ax-intro-x,0px),var(--ax-intro-y,0px),0);will-change:transform}
+.manifesto{clip-path:inset(var(--ax-manifesto-clip,0%) 0);transform:translate3d(var(--ax-manifesto-x,0px),0,0);will-change:clip-path,transform}
+.film-chapter .film-frame{clip-path:inset(var(--ax-film-clip,0%) 0);transform:scale(var(--ax-film-scale,1));will-change:clip-path,transform}
+.film-chapter video{transform:scale(var(--ax-film-video-scale,1.04)) translate3d(var(--ax-film-video-x,0px),0,0);will-change:transform}
+.material-image{transform:translate3d(0,var(--ax-material-y,0px),0) rotate(var(--ax-material-rotate,0deg));will-change:transform}
+.material-image img,.material-image video{transform:scale(var(--ax-material-scale,1));transition:none}
+.closing:before{transform:translate(-50%,-50%) scale(var(--ax-closing-scale,1)) rotate(var(--ax-closing-rotate,0deg));left:50%;top:50%;will-change:transform}
+@media(max-width:760px){
+ #top .hero-copy{transform:translate3d(0,var(--ax-copy-y,0px),0)}
+ #philosophy .display{transform:translate3d(var(--ax-intro-x,0px),var(--ax-intro-y,0px),0)}
+ .manifesto{transform:none;clip-path:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #top>video,#top .hero-copy,#philosophy .display,.manifesto,.film-chapter .film-frame,.film-chapter video,.material-image,.material-image img,.closing:before{transform:none!important;clip-path:none!important;opacity:1!important}
+}
