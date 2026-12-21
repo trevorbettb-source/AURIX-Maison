@@ -137,19 +137,72 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
 @keyframes cross-turn{to{transform:rotate(180deg)}}
 @keyframes micro-flicker{0%,100%{opacity:.4}50%{opacity:.9}}
 @media(max-width:760px){.micro-tag{left:22px;top:24%;font-size:6px}.micro-meter{right:22px;bottom:20%}.micro-cross{top:20%}}
+
+/* NEW OPENING — SIGNAL / NO REPEAT */
+.opening{--opening-scroll:0;position:relative;height:125svh;min-height:780px;max-height:1500px;overflow:hidden;isolation:isolate;background:#171713;color:#eee5d5}
+.opening-film{position:absolute;inset:-5%;z-index:-4;overflow:hidden;transform:translate3d(0,calc(var(--opening-scroll)*-4vh),0) scale(calc(1 + var(--opening-scroll)*.13))}
+.opening-film video{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.31) saturate(.52) sepia(.16);transform:scale(1.08);animation:opening-film-in 3.8s cubic-bezier(.16,.76,.18,1) both}
+@keyframes opening-film-in{from{transform:scale(1.22);filter:brightness(.08) blur(10px) saturate(.2)}to{transform:scale(1.08);filter:brightness(.31) blur(0) saturate(.52) sepia(.16)}}
+.opening-shade{position:absolute;z-index:-3;inset:0;background:linear-gradient(90deg,#151510e8 0%,#1515108c 48%,#15151055 100%),linear-gradient(0deg,#171713 0%,transparent 35%,#17171388 100%)}
+.opening-grid{position:absolute;z-index:-2;inset:0;opacity:.19;background-image:linear-gradient(#d2bd9812 1px,transparent 1px),linear-gradient(90deg,#d2bd9812 1px,transparent 1px);background-size:8.333vw 8.333vw;mask-image:linear-gradient(180deg,#000,transparent 92%)}
+.opening-topline{position:absolute;top:15%;left:5.2vw;right:5.2vw;display:flex;justify-content:space-between;font:8px var(--mono);letter-spacing:.24em;color:#d1bc96}
+.opening-stage{position:absolute;inset:16% 0 17%;display:flex;align-items:center;justify-content:center;transform:scale(calc(1 - var(--opening-scroll)*.13)) translateY(calc(var(--opening-scroll)*-4vh));transform-origin:center;will-change:transform}
+.opening-title{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.69;letter-spacing:-.105em;text-transform:uppercase;filter:drop-shadow(0 18px 30px #0008)}
+.opening-no{font:clamp(11rem,25vw,32rem)/.72 var(--serif);color:#eee5d5;transform:translateX(calc(var(--opening-scroll)*-22vw));animation:opening-no-in 1.5s .2s var(--ease) both}
+.opening-repeat{font:clamp(6.5rem,17.5vw,22rem)/.76 var(--mono);font-weight:300;letter-spacing:-.13em;color:#c6a978;white-space:nowrap;transform:translateX(calc(var(--opening-scroll)*22vw));animation:opening-repeat-in 1.8s .38s var(--ease) both}
+.opening-period{color:#eee5d5}
+@keyframes opening-no-in{from{opacity:0;transform:translateX(-12vw) scaleX(.72);filter:blur(12px)}to{opacity:1;transform:translateX(0) scaleX(1);filter:blur(0)}}
+@keyframes opening-repeat-in{from{opacity:0;transform:translateX(12vw) scaleX(.8);filter:blur(12px)}to{opacity:1;transform:translateX(0) scaleX(1);filter:blur(0)}}
+.opening-orbit{position:absolute;width:min(45vw,650px);aspect-ratio:1;border:1px solid #d2bc9630;border-radius:50%;transform:rotateX(68deg) scale(calc(.72 + var(--opening-scroll)*1.3));opacity:calc(.75 + var(--opening-scroll)*.25);box-shadow:0 0 0 3vw #d2bc9608,0 0 0 6vw #d2bc9606;transition:none}
+.opening-orbit i{position:absolute;inset:12%;border:1px solid #d2bc9620;border-radius:50%}
+.opening-orbit i:nth-child(2){inset:27%}.opening-orbit i:nth-child(3){inset:42%}
+.opening-orbit b{position:absolute;left:50%;top:-5%;width:1px;height:110%;background:linear-gradient(transparent,#d2bc9666,transparent);transform:rotate(38deg);transform-origin:center;animation:orbit-scan 8s linear infinite}
+@keyframes orbit-scan{to{transform:rotate(398deg)}}
+.opening-aside{position:absolute;right:5.2vw;top:48%;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl;font:7px var(--mono);letter-spacing:.22em;color:#c7b38f}
+.opening-aside i{height:50px;width:1px;background:#c6a978}
+.opening-coordinate{position:absolute;left:5.2vw;top:56%;font:7px var(--mono);letter-spacing:.22em;color:#d0bd9c;writing-mode:vertical-rl;transform:rotate(180deg)}
+.opening-signal{position:absolute;z-index:2;left:5.2vw;top:34%;height:24px;display:flex;align-items:center;gap:4px;opacity:.75}
+.opening-signal i{display:block;width:2px;height:6px;background:#c6a978;animation:signal-wave 1.15s ease-in-out infinite alternate}
+.opening-signal i:nth-child(3n){animation-delay:.3s}.opening-signal i:nth-child(2n){animation-delay:.6s}.opening-signal i:nth-child(4n){animation-delay:.9s}
+@keyframes signal-wave{to{height:22px;opacity:.35}}
+.opening-bottom{position:absolute;left:5.2vw;right:5.2vw;bottom:12%;display:flex;justify-content:space-between;align-items:flex-end;gap:25px;opacity:calc(1 - var(--opening-scroll)*.8);transform:translateY(calc(var(--opening-scroll)*-20px))}
+.opening-bottom p{margin:0;font-size:10px;line-height:1.9;color:#cfc3af;max-width:260px}
+.opening-bottom p b{display:inline-block;margin-bottom:9px;font:8px var(--mono);letter-spacing:.2em;color:#c6a978}
+.opening-scroll{display:flex;align-items:center;gap:16px;font:7px var(--mono);letter-spacing:.2em;color:#d7c6a7}
+.opening-scroll i{width:56px;height:1px;background:#c6a978;transform-origin:left;animation:opening-pulse 1.8s ease-in-out infinite}
+@keyframes opening-pulse{50%{transform:scaleX(.25);opacity:.35}}
+.opening-edge{position:absolute;bottom:3.5%;left:5.2vw;right:5.2vw;display:flex;justify-content:space-between;font:6px var(--mono);letter-spacing:.2em;color:#9f9077}
+@media(max-width:760px){
+ .opening{height:112svh;min-height:720px}.opening-topline{top:13%;left:22px;right:22px;font-size:6px;letter-spacing:.12em}.opening-topline span:last-child{max-width:120px;text-align:right}
+ .opening-stage{inset:20% 0 19%}.opening-title{align-items:flex-start;padding-left:7vw}.opening-no{font-size:36vw}.opening-repeat{font-size:19vw;letter-spacing:-.15em}
+ .opening-orbit{width:84vw;left:8vw}.opening-aside{right:15px;font-size:6px}.opening-coordinate{left:22px;font-size:6px;top:61%}
+ .opening-signal{left:22px;top:29%;height:18px}.opening-bottom{left:22px;right:22px;bottom:12%;align-items:flex-end}.opening-bottom p{font-size:9px;max-width:190px}.opening-scroll{font-size:6px;gap:8px;max-width:120px}.opening-scroll i{width:22px}
+ .opening-edge{left:22px;right:22px;bottom:3%}
+}
+@media(prefers-reduced-motion:reduce){.opening-film video{animation:none}.opening-signal i,.opening-orbit b,.opening-scroll i{animation:none}}
+
 </style>
 </head>
 <body>
 <div id="grain" aria-hidden="true"></div><div id="progress"></div>
 <header><a class="logo" href="#top">AURIX<small>LA MAISON</small></a><nav id="nav"><a href="#films">Moving image</a><a href="#craft">The making</a><a href="atelier.html">Atelier</a><a href="bespoke.html">Commission ↗</a></nav><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
-<section class="hero hero-one" id="top">
- <div class="hero-film"><video autoplay muted loop playsinline poster="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png"><source src="media/aurix-film-3-scene-1.mp4" type="video/mp4"></video></div>
- <div class="hero-grids" aria-hidden="true"></div><div class="micro-system" aria-hidden="true"><span class="micro-tag">SIGNAL / 001</span><i class="micro-dot dot-a"></i><i class="micro-dot dot-b"></i><i class="micro-dot dot-c"></i><span class="micro-meter"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="micro-cross">＋</span></div><div class="hero-meta"><span>THE PRIVATE SOUND ATELIER</span><span>NAIROBI / MMXXVI</span></div>
- <div class="hero-stage"><div class="hero-rings" aria-hidden="true"></div><div class="hero-type" aria-hidden="true"><span class="left">AURI</span><span class="right">X</span></div><div class="hero-scan" aria-hidden="true"></div></div>
- <div class="hero-side-note">OBJECT 001 <i></i> A STUDY IN SOUND</div>
- <div class="hero-bottom"><p><strong>Not made to be repeated.</strong>A one-of-one headpiece, commissioned around the person who wears it.</p><div class="scroll-indicator"><i></i> SCROLL TO REVEAL</div></div>
- <div class="hero-handoff" aria-hidden="true"><span>THE STORY CONTINUES</span><i></i></div>
+<section class="opening" id="top" aria-label="AURIX opening experience">
+ <div class="opening-film"><video autoplay muted loop playsinline><source src="media/vecteezy_close-up-view-of-an-audio-speaker-in-dark-tone-setting-with_71999978.mp4" type="video/mp4"></video></div>
+ <div class="opening-shade"></div><div class="opening-grid" aria-hidden="true"></div>
+ <div class="opening-topline"><span>PRIVATE FREQUENCY / 001</span><span>AN OBJECT, NEVER AN EDITION</span></div>
+ <div class="opening-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="opening-stage">
+  <div class="opening-orbit" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div class="opening-title" aria-label="No repeat">
+   <span class="opening-no">NO</span>
+   <span class="opening-repeat">REPEAT<span class="opening-period">.</span></span>
+  </div>
+  <div class="opening-aside"><span>ONE OWNER</span><i></i><span>ONE ORIGINAL</span></div>
+  <div class="opening-coordinate">01° / AURIX / THE ONLY ONE</div>
+ </div>
+ <div class="opening-bottom"><p><b>NOT BUILT FOR THE MANY.</b><br>Every AURIX begins with one person. And ends with one piece.</p><div class="opening-scroll"><span>SCROLL TO BREAK THE SIGNAL</span><i></i></div></div>
+ <div class="opening-edge" aria-hidden="true"><span>EST. IN INTENTION</span><span>MMXXVI</span></div>
 </section>
 <section class="manifesto" id="manifesto"><div class="manifesto-inner"><div class="eyebrow">01 / An object with a point of view</div><h1 class="manifesto-title"><span class="line"><span>Not simply</span></span><span class="line"><span>heard.</span></span><span class="line"><span><em>Recognised.</em></span></span></h1><img class="manifesto-object" src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="" aria-hidden="true"><div class="manifesto-note"><p>AURIX begins with a belief: what you wear to listen should say something before a single note is played. One vision. One creation. Never repeated.</p></div></div></section>
 <section class="interruption"><div class="interrupt-word" aria-hidden="true">ONLY.</div><div class="interrupt-copy">No catalogue can define a piece that has never existed before.</div><div class="interrupt-caption">A break in the familiar / AURIX</div></section>
@@ -167,7 +220,7 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,bar=document.getElementById('progress'),manifesto=document.querySelector('.manifesto'),interrupt=document.querySelector('.interruption'),craft=document.querySelector('.one-only'),rail=document.getElementById('filmRail'),sequence=document.querySelector('.film-sequence'),frames=[...document.querySelectorAll('.film-frame')],filmProgress=document.getElementById('filmProgress'),filmNumber=document.getElementById('filmNumber'),nav=document.getElementById('nav'),menu=document.getElementById('menu');let busy=false;
 menu.addEventListener('click',()=>{let o=nav.classList.toggle('open');menu.textContent=o?'CLOSE −':'MENU +';menu.setAttribute('aria-expanded',String(o))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='MENU +'}));
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}}),{threshold:.16});[manifesto,interrupt,craft].forEach(x=>io.observe(x))}else [manifesto,interrupt,craft].forEach(x=>x.classList.add('is-seen'));
-function update(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bar.style.transform='scaleX('+(scrollY/max)+')';const r=sequence.getBoundingClientRect(),travel=sequence.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,travel))),distance=Math.max(0,rail.scrollWidth-innerWidth*.78);rail.style.transform='translate3d('+(-distance*p)+'px,0,0)';frames.forEach((f,i)=>{const c=(i+.5)/frames.length,d=Math.abs(p-c),focus=Math.max(0,1-d*2.2);f.style.transform='scale(' +(.72+focus*.28)+')';f.style.opacity=String(.38+focus*.62)});filmProgress.style.transform='scaleX('+p+')';filmNumber.textContent=String(Math.min(4,Math.floor(p*4)+1)).padStart(2,'0')+' — 04';if(!reduce){const y=Math.min(1,Math.max(0,(innerHeight-document.querySelector('.hero-one').getBoundingClientRect().top)/Math.max(1,innerHeight*.72)));document.querySelector('.hero-one').style.setProperty('--hero-scroll',String(y));document.querySelector('.hero-type .left').style.setProperty('--left',(-y*18)+'vw');document.querySelector('.hero-type .right').style.setProperty('--right',(y*18)+'vw'))}busy=false}
+function update(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bar.style.transform='scaleX('+(scrollY/max)+')';const r=sequence.getBoundingClientRect(),travel=sequence.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,travel))),distance=Math.max(0,rail.scrollWidth-innerWidth*.78);rail.style.transform='translate3d('+(-distance*p)+'px,0,0)';frames.forEach((f,i)=>{const c=(i+.5)/frames.length,d=Math.abs(p-c),focus=Math.max(0,1-d*2.2);f.style.transform='scale(' +(.72+focus*.28)+')';f.style.opacity=String(.38+focus*.62)});filmProgress.style.transform='scaleX('+p+')';filmNumber.textContent=String(Math.min(4,Math.floor(p*4)+1)).padStart(2,'0')+' — 04';if(!reduce){const opening=document.querySelector('.opening');const y=Math.min(1,Math.max(0,(innerHeight-opening.getBoundingClientRect().top)/Math.max(1,innerHeight*.82)));opening.style.setProperty('--opening-scroll',String(y))}busy=false}
 function onScroll(){if(!busy){requestAnimationFrame(update);busy=true}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',update);update();if(reduce){rail.style.transform='none';frames.forEach(f=>{f.style.transform='none';f.style.opacity='1'})}
 })();
 </script>
