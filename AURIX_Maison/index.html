@@ -151,8 +151,8 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
 .opening-no{font:clamp(11rem,25vw,32rem)/.72 var(--serif);color:#eee5d5;transform:translateX(calc(var(--opening-scroll)*-22vw));animation:opening-no-in 1.5s .2s var(--ease) both}
 .opening-repeat{font:clamp(6.5rem,17.5vw,22rem)/.76 var(--mono);font-weight:300;letter-spacing:-.13em;color:#c6a978;white-space:nowrap;transform:translateX(calc(var(--opening-scroll)*22vw));animation:opening-repeat-in 1.8s .38s var(--ease) both}
 .opening-period{color:#eee5d5}
-@keyframes opening-no-in{from{opacity:0;transform:translateX(-12vw) scaleX(.72);filter:blur(12px)}to{opacity:1;transform:translateX(0) scaleX(1);filter:blur(0)}}
-@keyframes opening-repeat-in{from{opacity:0;transform:translateX(12vw) scaleX(.8);filter:blur(12px)}to{opacity:1;transform:translateX(0) scaleX(1);filter:blur(0)}}
+@keyframes opening-no-in{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+@keyframes opening-repeat-in{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
 .opening-orbit{position:absolute;width:min(45vw,650px);aspect-ratio:1;border:1px solid #d2bc9630;border-radius:50%;transform:rotateX(68deg) scale(calc(.72 + var(--opening-scroll)*1.3));opacity:calc(.75 + var(--opening-scroll)*.25);box-shadow:0 0 0 3vw #d2bc9608,0 0 0 6vw #d2bc9606;transition:none}
 .opening-orbit i{position:absolute;inset:12%;border:1px solid #d2bc9620;border-radius:50%}
 .opening-orbit i:nth-child(2){inset:27%}.opening-orbit i:nth-child(3){inset:42%}
