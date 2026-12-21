@@ -73,18 +73,60 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
  footer{flex-wrap:wrap;padding:28px 22px}footer small:last-child{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* SLIDE 01 — THE OBJECT: one visual system carried into the next chapter */
+.hero-one{height:118svh;min-height:760px;max-height:1400px;background:#211b15;color:#eee4d4;overflow:hidden;isolation:isolate}
+.hero-one .hero-film{z-index:-4;inset:-4%;overflow:hidden}
+.hero-one .hero-film video{object-position:center 48%;filter:brightness(.24) saturate(.48) sepia(.12);transform:scale(1.14);animation:heroFilmFocus 9s var(--ease) both}
+@keyframes heroFilmFocus{0%{transform:scale(1.22);filter:brightness(.12) blur(8px) saturate(.3)}100%{transform:scale(1.02);filter:brightness(.24) blur(0) saturate(.48) sepia(.12)}}
+.hero-one:after{z-index:-2;background:linear-gradient(180deg,#1c1712a8 0%,#1c17122b 38%,#1c1712 88%,#e9e0d1 100%)}
+.hero-grids{position:absolute;inset:0;z-index:-1;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 5px,#d5c19a0c 6px 7px),repeating-linear-gradient(90deg,transparent 0 9.8vw,#d5c19a0b 9.9vw 10vw);mask-image:linear-gradient(180deg,#000,transparent 88%)}
+.hero-one .hero-meta{top:15%;left:5.2vw;right:5.2vw;display:flex;justify-content:space-between;color:#c5ae86;font-size:8px;letter-spacing:.25em}
+.hero-one .hero-stage{inset:9% 0 10%;perspective:1600px}
+.hero-rings{position:absolute;width:min(62vw,900px);aspect-ratio:1;border-radius:50%;border:1px solid #c8ae7c35;box-shadow:0 0 0 3.2vw #c8ae7c08,0 0 0 6.4vw #c8ae7c06,0 0 90px #c8ae7c18;transform:scale(.72) rotateX(68deg);opacity:0;animation:ring-open 2.2s .25s var(--ease) forwards}
+@keyframes ring-open{to{transform:scale(1) rotateX(68deg);opacity:1}}
+.hero-one .hero-type{mix-blend-mode:normal;z-index:1;inset:13% -3% 7%;align-items:center}
+.hero-one .hero-type span{font:clamp(11rem,28vw,35rem)/.72 var(--mono);font-weight:300;letter-spacing:-.13em;color:#e9dfce;white-space:nowrap;text-shadow:0 12px 35px #0006}
+.hero-one .hero-type .left{left:-.06em;top:37%;transform:translateX(var(--left,0));animation:type-arrive-left 1.9s .15s var(--ease) both}
+.hero-one .hero-type .right{right:-.055em;top:37%;font-style:normal;color:#c8ad7d;transform:translateX(var(--right,0));animation:type-arrive-right 1.9s .15s var(--ease) both}
+@keyframes type-arrive-left{from{transform:translateX(-13vw);opacity:0;letter-spacing:-.2em}to{opacity:1}}
+@keyframes type-arrive-right{from{transform:translateX(13vw);opacity:0;letter-spacing:-.2em}to{opacity:1}}
+.product-window{position:absolute;z-index:3;width:min(63vw,870px);height:75%;display:grid;place-items:center;overflow:hidden;clip-path:inset(0 50% 0 50%);animation:object-window 2.1s .55s var(--ease) forwards}
+@keyframes object-window{to{clip-path:inset(0 0 0 0)}}
+.hero-one .product{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 42px 55px #000b) contrast(1.03);opacity:1;transform:translate3d(0,7vh,0) scale(.78) rotate(-7deg);animation:object-arrive 2.2s .5s var(--ease) forwards;will-change:transform}
+@keyframes object-arrive{to{transform:translate3d(0,0,0) scale(1) rotate(-1deg)}}
+.hero-scan{position:absolute;z-index:4;inset:12% 0 10%;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 5.4%,#e7d4b112 5.5% 5.8%,transparent 5.9% 11%);mix-blend-mode:screen;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);animation:scan-drift 13s linear infinite}
+@keyframes scan-drift{to{background-position:0 100vh}}
+.hero-side-note{position:absolute;right:5vw;top:47%;writing-mode:vertical-rl;font:7px var(--mono);letter-spacing:.25em;color:#c7b18d;display:flex;align-items:center;gap:13px}
+.hero-side-note i{height:48px;width:1px;background:#b99b69}
+.hero-one .hero-bottom{bottom:13%;left:5.2vw;right:5.2vw;align-items:flex-end}
+.hero-one .hero-bottom p{max-width:280px;font-size:11px;line-height:1.9;color:#d0c4b1}
+.hero-one .hero-bottom strong{font-size:8px;letter-spacing:.25em}
+.hero-one .scroll-indicator{font-size:7px;color:#d4c29e}
+.hero-handoff{position:absolute;bottom:0;left:0;right:0;height:9%;display:flex;align-items:center;justify-content:center;gap:20px;color:#6f5e47;font:7px var(--mono);letter-spacing:.24em;z-index:5}
+.hero-handoff i{width:54px;height:1px;background:#9b805b;transform-origin:left;animation:handoff-pulse 2s ease-in-out infinite}
+@keyframes handoff-pulse{50%{transform:scaleX(.3);opacity:.4}}
+@media(max-width:760px){
+ .hero-one{height:108svh;min-height:720px}.hero-one .hero-meta{top:13%;left:22px;right:22px;font-size:6px;letter-spacing:.16em}
+ .hero-one .hero-stage{inset:13% 0 14%}.hero-one .hero-type{inset:25% -5% 20%}.hero-one .hero-type span{font-size:33vw}.hero-one .hero-type .left,.hero-one .hero-type .right{top:37%}
+ .product-window{width:100vw;height:63%}.hero-one .product{width:100%;height:100%;transform:translateY(6vh) scale(.72) rotate(-6deg)}
+ .hero-rings{width:88vw}.hero-side-note{right:13px;top:46%;font-size:6px}
+ .hero-one .hero-bottom{left:22px;right:22px;bottom:13%}.hero-one .hero-bottom p{max-width:205px;font-size:9px}.hero-handoff{font-size:6px;height:8%}
+}
+
 </style>
 </head>
 <body>
 <div id="grain" aria-hidden="true"></div><div id="progress"></div>
 <header><a class="logo" href="#top">AURIX<small>LA MAISON</small></a><nav id="nav"><a href="#films">Moving image</a><a href="#craft">The making</a><a href="atelier.html">Atelier</a><a href="bespoke.html">Commission ↗</a></nav><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
-<section class="hero" id="top">
- <div class="hero-film"><video autoplay muted loop playsinline poster="media/aurix-film-poster.jpg"><source src="media/aurix-film.mp4" type="video/mp4"></video></div>
- <div class="hero-meta">An independent sound atelier &nbsp; / &nbsp; Est. MMXXVI</div>
- <div class="hero-stage"><div class="product-aura"></div><div class="hero-type" aria-hidden="true"><span class="left">AU</span><span class="right">RIX</span></div><img class="product" src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="AURIX luxury headphones"></div>
- <div class="product-index">THE OBJECT / 001 — A STUDY IN FORM</div>
- <div class="hero-bottom"><p><strong>One of one.</strong>A singular headpiece, shaped around the person who will wear it.</p><div class="scroll-indicator"><i></i> Enter the world</div></div>
+<section class="hero hero-one" id="top">
+ <div class="hero-film"><video autoplay muted loop playsinline poster="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png"><source src="media/aurix-discovery-muted.mp4" type="video/mp4"></video></div>
+ <div class="hero-grids" aria-hidden="true"></div><div class="hero-meta"><span>THE PRIVATE SOUND ATELIER</span><span>NAIROBI / MMXXVI</span></div>
+ <div class="hero-stage"><div class="hero-rings" aria-hidden="true"></div><div class="hero-type" aria-hidden="true"><span class="left">AURI</span><span class="right">X</span></div><div class="product-window"><img class="product" src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="AURIX one-of-one headphones"></div><div class="hero-scan" aria-hidden="true"></div></div>
+ <div class="hero-side-note">OBJECT 001 <i></i> A STUDY IN SOUND</div>
+ <div class="hero-bottom"><p><strong>Not made to be repeated.</strong>A one-of-one headpiece, commissioned around the person who wears it.</p><div class="scroll-indicator"><i></i> SCROLL TO REVEAL</div></div>
+ <div class="hero-handoff" aria-hidden="true"><span>THE STORY CONTINUES</span><i></i></div>
 </section>
 <section class="manifesto" id="manifesto"><div class="manifesto-inner"><div class="eyebrow">01 / An object with a point of view</div><h1 class="manifesto-title"><span class="line"><span>Not simply</span></span><span class="line"><span>heard.</span></span><span class="line"><span><em>Recognised.</em></span></span></h1><img class="manifesto-object" src="media/AURIX%20Headphones_%20Luxury%20in%20Every%20Detail.png" alt="" aria-hidden="true"><div class="manifesto-note"><p>AURIX begins with a belief: what you wear to listen should say something before a single note is played. One vision. One creation. Never repeated.</p></div></div></section>
 <section class="interruption"><div class="interrupt-word" aria-hidden="true">ONLY.</div><div class="interrupt-copy">No catalogue can define a piece that has never existed before.</div><div class="interrupt-caption">A break in the familiar / AURIX</div></section>
@@ -102,7 +144,7 @@ footer{background:var(--ink);padding:34px 5vw;display:flex;justify-content:space
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,bar=document.getElementById('progress'),manifesto=document.querySelector('.manifesto'),interrupt=document.querySelector('.interruption'),craft=document.querySelector('.one-only'),rail=document.getElementById('filmRail'),sequence=document.querySelector('.film-sequence'),frames=[...document.querySelectorAll('.film-frame')],filmProgress=document.getElementById('filmProgress'),filmNumber=document.getElementById('filmNumber'),nav=document.getElementById('nav'),menu=document.getElementById('menu');let busy=false;
 menu.addEventListener('click',()=>{let o=nav.classList.toggle('open');menu.textContent=o?'CLOSE −':'MENU +';menu.setAttribute('aria-expanded',String(o))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='MENU +'}));
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}}),{threshold:.16});[manifesto,interrupt,craft].forEach(x=>io.observe(x))}else [manifesto,interrupt,craft].forEach(x=>x.classList.add('is-seen'));
-function update(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bar.style.transform='scaleX('+(scrollY/max)+')';const r=sequence.getBoundingClientRect(),travel=sequence.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,travel))),distance=Math.max(0,rail.scrollWidth-innerWidth*.78);rail.style.transform='translate3d('+(-distance*p)+'px,0,0)';frames.forEach((f,i)=>{const c=(i+.5)/frames.length,d=Math.abs(p-c),focus=Math.max(0,1-d*2.2);f.style.transform='scale(' +(.72+focus*.28)+')';f.style.opacity=String(.38+focus*.62)});filmProgress.style.transform='scaleX('+p+')';filmNumber.textContent=String(Math.min(4,Math.floor(p*4)+1)).padStart(2,'0')+' — 04';if(!reduce){const y=Math.min(1,Math.max(0,scrollY/innerHeight));document.querySelector('.hero-type .left').style.setProperty('--left',(-y*17)+'vw');document.querySelector('.hero-type .right').style.setProperty('--right',(y*17)+'vw');document.querySelector('.product').style.transform='translate3d('+(7-y*7)+'vw,'+(-y*12)+'vh,0) rotate('+(-3+y*5)+'deg) scale('+(1-y*.16)+')')}busy=false}
+function update(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bar.style.transform='scaleX('+(scrollY/max)+')';const r=sequence.getBoundingClientRect(),travel=sequence.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,travel))),distance=Math.max(0,rail.scrollWidth-innerWidth*.78);rail.style.transform='translate3d('+(-distance*p)+'px,0,0)';frames.forEach((f,i)=>{const c=(i+.5)/frames.length,d=Math.abs(p-c),focus=Math.max(0,1-d*2.2);f.style.transform='scale(' +(.72+focus*.28)+')';f.style.opacity=String(.38+focus*.62)});filmProgress.style.transform='scaleX('+p+')';filmNumber.textContent=String(Math.min(4,Math.floor(p*4)+1)).padStart(2,'0')+' — 04';if(!reduce){const y=Math.min(1,Math.max(0,scrollY/innerHeight));document.querySelector('.hero-type .left').style.setProperty('--left',(-y*22)+'vw');document.querySelector('.hero-type .right').style.setProperty('--right',(y*22)+'vw');document.querySelector('.product').style.transform='translate3d('+(y*-2)+'vw,'+(-y*15)+'vh,0) rotate('+(-1+y*4)+'deg) scale('+(1+y*.2)+')')}busy=false}
 function onScroll(){if(!busy){requestAnimationFrame(update);busy=true}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',update);update();if(reduce){rail.style.transform='none';frames.forEach(f=>{f.style.transform='none';f.style.opacity='1'})}
 })();
 </script>
